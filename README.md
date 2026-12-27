@@ -1,1 +1,43 @@
-# lac-van-tong-3d
+# Lạc Vân Tông · Loạn Tinh Hải và Hư Thiên Điện
+
+Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhân Tu Tiên*. Địa hình và kiến trúc được dựng lại theo video tham khảo. Các điểm dừng phụ, lời thoại và hoạt động trong game là phần sáng tạo của bản chơi này.
+
+## Du hành
+
+Mở **Địa điểm** và chọn **Hải đồ** để xem vị trí, hướng bay và 18 điểm đến ngoài khơi. Chạm địa danh để dịch chuyển. Chọn **Danh sách** để xem ảnh của cả 43 địa điểm.
+
+| Phím | Thao tác |
+|---|---|
+| W A S D · Shift | Di chuyển và tăng tốc |
+| Kéo chuột · Cuộn | Xoay góc nhìn và thu phóng |
+| Space · E · Q | Cất cánh hoặc hạ cánh, bay lên và hạ thấp |
+| X · Z | Phong Lôi Sí và dịch chuyển khi bay |
+| R · J | Đại Canh Kiếm Trận và chém kiếm |
+| 9 | Về toàn cảnh Hư Thiên Điện |
+| O · M | Về cửa biển và mở danh sách địa điểm |
+| L · K | Luận đạo và nhập định |
+| N · Y · I | Về Vân Đài, đến Thanh Khê và mở sổ phường thị |
+| F · T · U | Đồ họa, ánh sáng và nhạc cá nhân |
+| H · P | Ẩn giao diện và tạm dừng |
+
+Trên điện thoại, vuốt cảnh để xoay, kéo cần bên trái để di chuyển và dùng các nút bên phải để thi triển kỹ năng. Nếu khung hình chưa mượt, chọn **Thấp**.
+
+## Hư Thiên Điện
+
+Bản chơi mở trên biển mây. Chọn **Tam Quan** trong **Địa điểm** để đi bộ lên bốn đoạn cầu thang và qua Vân Kiều tới nội điện. Bay lên cao để ngắm Phản Thiên Thành. Đến gần Hư Thiên Đỉnh và nhấn **R** để khai ấn bằng Đại Canh Kiếm Trận. Lần đầu khai ấn, bạn nhận tối đa 36 tu vi tùy theo phần còn trống trên thanh tu vi. Nhấn **K** để nhập định tại đây và tích lũy 14 tu vi mỗi giây.
+
+Hải đồ có ba chế độ xem gồm Toàn vùng, Trung tâm và Hư Thiên Điện. Ngoài khơi có Bến Nguyệt Nha, Đảo Đào Hoa, Hải Môn, quần đảo Lưu Ly và Vịnh Huyền Kình. Các tên phụ và cơ chế khai ấn là phần sáng tạo của bản game này.
+
+## Các cuộc gặp
+
+- Bến cảng có Lăng Ngọc Linh.
+- Linh đài của Tinh Cung có Lăng Khiếu Phong và Ôn Thanh. Nhập định gần tâm đài để tăng tốc độ tích lũy tu vi.
+- Cánh đông có Vạn Tam Cô ở Đài Vạn Pháp và Lục Đạo Cực Thánh ở Ma nhai.
+
+## Chạy bản web
+
+Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html và game.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chỉ tải khi chuyển về đất liền lần đầu.
+
+Có thể thử bằng lệnh `python -m http.server 8000` trong thư mục này rồi mở http://localhost:8000/. Trên GitHub Pages, chọn nhánh `main` và thư mục gốc `/` làm nguồn xuất bản.
+
+Dữ liệu tu vi và giao dịch lưu trong trình duyệt. Bản công khai không đính kèm video nguồn hoặc nhạc phim. Chọn tệp nhạc từ thiết bị để nghe trong lúc chơi.
