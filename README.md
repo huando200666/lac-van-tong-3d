@@ -1,5 +1,7 @@
 # Lạc Vân Tông · Loạn Tinh Hải và Hư Thiên Điện
 
+[Chơi trên GitHub Pages](https://huando200666.github.io/lac-van-tong-3d/) · [Cài đặt xuất bản](https://github.com/huando200666/lac-van-tong-3d/settings/pages)
+
 Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhân Tu Tiên*. Địa hình và kiến trúc được dựng lại theo video tham khảo. Các điểm dừng phụ, lời thoại và hoạt động trong game là phần sáng tạo của bản chơi này.
 
 ## Du hành
@@ -36,8 +38,8 @@ Hải đồ có ba chế độ xem gồm Toàn vùng, Trung tâm và Hư Thiên 
 
 ## Chạy bản web
 
-Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html và game.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chỉ tải khi chuyển về đất liền lần đầu.
+Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html và game.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, chỉ tải khi về đất liền lần đầu.
 
-Có thể thử bằng lệnh `python -m http.server 8000` trong thư mục này rồi mở http://localhost:8000/. Trên GitHub Pages, chọn nhánh `main` và thư mục gốc `/` làm nguồn xuất bản.
+Có thể thử bằng lệnh `python -m http.server 8000` trong thư mục này rồi mở http://localhost:8000/. Trên GitHub Pages, chọn **Deploy from a branch**, nhánh `gh-pages` và thư mục `/(root)` làm nguồn xuất bản. Khi phát hành bản mới, cập nhật nhánh `gh-pages` từ `main`.
 
 Dữ liệu tu vi và giao dịch lưu trong trình duyệt. Bản công khai không đính kèm video nguồn hoặc nhạc phim. Chọn tệp nhạc từ thiết bị để nghe trong lúc chơi.
