@@ -808,7 +808,7 @@ function hidePanel(restore=false){
 }
 function selectQuality(index,restore=false){
  if(!Number.isInteger(index)||index<0||index>=graphicsProfiles.length)return;
- chosenQuality=index;quality=Math.min(2,index);landZoom=seaScale=1;fastSamples=slowSamples=0;
+ chosenQuality=index;SkyVault.set(index);quality=Math.min(2,index);landZoom=seaScale=1;fastSamples=slowSamples=0;
  loadBias=graphicsProfiles[quality].detail;
  try{localStorage.setItem(qualityKey,String(index))}catch(_){}
  instantFPS=0;performanceSamples=0;performanceTime=0;last=0;
@@ -839,6 +839,7 @@ function sampling(dt){
 
  const label=instantFPS<1?'<1':String(Math.round(instantFPS));
  $('#meter').textContent=label+' FPS';
+ Frontier.recommend(instantFPS);
  const stats=graphicsProfiles[chosenQuality].label+' · '+canvas.width+' × '+canvas.height+' px · '+label+' FPS';
  qbutton.title='Đồ họa '+stats+' · Phím F để đổi';
  performanceTime=performanceSamples=0;
@@ -4458,6 +4459,7 @@ function fallback(){
 async function init(){
  try{
   if(!gl||!window.DecompressionStream)throw Error('WebGL 2');
+  SkyVault.set(chosenQuality);
   scene=program(vs,fs);sky=program(skyV,skyF);
   depthScene=program(vs,'#version 300 es\nprecision highp float;out vec4 frag;void main(){frag=vec4(1.);}');
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);

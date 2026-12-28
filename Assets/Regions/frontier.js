@@ -112,6 +112,8 @@ const Frontier=(()=>{
  function tick(h,dt){
    const x=h.p[0],y=latitude();
    if(x>200&&!loading&&clock>=retry){retry=clock+9;ready().catch(()=>notice('Đang nối lại đường truyền Đông Lĩnh'))}
+   if(x>170)lastEast=clock;
+   if(loaded&&x<155&&clock-lastEast>38){EastView.release();loaded=false;loading=null}
    if(x>=edge)battle(h);
    if(clock<nextCheck)return;
    nextCheck=clock+.13;
@@ -136,7 +138,7 @@ const Frontier=(()=>{
    }
    if(dirty)save()
  }
- let retry=0;
+ let retry=0,lastEast=0;
  function animals(x,y,queue){
    for(const a of actors){
       if(a.model==='person'||gone(a.id)||hypot(a.x-x,a.y-y)>257)continue;
@@ -193,7 +195,7 @@ const Frontier=(()=>{
  let prompt;
  function start(){
    prompt=document.createElement('button');prompt.id='eastPrompt';prompt.hidden=true;prompt.onclick=action;$('#hud').append(prompt);
-   install();
+   install();recommend(0);
    const i=tags.indexOf(new URLSearchParams(location.search).get('vung'));
    if(i>=0)ready().then(()=>preview(i)).catch(()=>notice('Không tải được bản đồ miền đông'))
  }
@@ -359,5 +361,13 @@ const Frontier=(()=>{
    g.beginPath();g.moveTo(0,-10);g.lineTo(7,7);g.lineTo(0,4);g.lineTo(-7,7);g.closePath();g.fillStyle='#70fff4';g.fill()
  }
 
- return {ready,start,tick,preview,action,draw,region,people,animals,mini,cancel,aim,bearing,day,sun,cover,gone,get target(){return target},get resolution(){return opt.resolution??1}}
+ let avg=0,count=0;
+ function recommend(fps){
+    if(fps>0){avg=avg?avg*.74+.26*fps:fps;count++}
+    let q=(navigator.deviceMemory||4)<4||navigator.maxTouchPoints?0:1;
+    if(count>=4)q=avg<24?0:avg<41?Math.min(chosenQuality,1):avg>56?Math.min(chosenQuality+1,3):chosenQuality;
+    const hint='Gợi ý '+graphicsProfiles[q].label+(count>=4?' · đo trong game':' · theo thiết bị');
+    if($('#suggest').textContent!==hint)$('#suggest').textContent=hint
+ }
+ return {recommend,ready,start,tick,preview,action,draw,region,people,animals,mini,cancel,aim,bearing,day,sun,cover,gone,get target(){return target},get resolution(){return opt.resolution??1}}
 })();

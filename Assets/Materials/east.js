@@ -146,12 +146,10 @@ const EastView=(()=>{
    gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,stride,start);if(inst)gl.vertexAttribDivisor(i,1)
  }
  function buffer(type,data,usage=gl.STATIC_DRAW){
-   const b=gl.createBuffer();gl.bindBuffer(type,b);gl.bufferData(type,data,usage);return b
+   const b=gl.createBuffer();owned.add(b);gl.bindBuffer(type,b);gl.bufferData(type,data,usage);return b
  }
- function importKit(bytes){
-   const size=new DataView(bytes).getUint32(12,true);
-   const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,size)));
-   const view=i=>{const q=doc.bufferViews[doc.accessors[i].bufferView];return new Uint8Array(bytes,28+size+q.byteOffset,q.byteLength)};
+ const owned=new Set();
+ function importKit({doc,view}){
    for(const m of doc.meshes){
      const vao=gl.createVertexArray(),p=m.primitives[0];gl.bindVertexArray(vao);
      for(const [i,k] of ['POSITION','NORMAL','COLOR_0','TEXCOORD_0','_SURFACE'].entries()){
@@ -170,10 +168,7 @@ const EastView=(()=>{
    if(!shader)shader=program(V,F);
    for(const path of ['Terrain/mount','Vegetation/forest','Architecture/gong','Architecture/dian','Architecture/steppe','Characters/fauna']){
      if(!jobs.has(path))jobs.set(path,(async()=>{
-       const r=await fetch('./Assets/'+path+'.glb.gz?v=east2');
-       if(!r.ok)throw Error(path+' '+r.status);
-       const b=await r.arrayBuffer();
-       importKit(new Uint8Array(b)[0]===31?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b)
+       importKit(await SkyVault.gltf(path+'.glb.gz'))
      })().catch(e=>{jobs.delete(path);console.warn('Đông Lĩnh',e);throw e}))
    }
    return Promise.all(jobs.values())
@@ -315,7 +310,7 @@ const EastView=(()=>{
    }
    for(const [k,m] of terrain)if(m.used<stamp-2){
      if(spare.length<32)spare.push(m);
-     else{gl.deleteVertexArray(m.vao);gl.deleteBuffer(m.buf)}
+     else{gl.deleteVertexArray(m.vao);gl.deleteBuffer(m.buf);owned.delete(m.buf)}
      terrain.delete(k)
    }
    gl.uniform1i(loc(shader,'land'),0);
@@ -335,5 +330,12 @@ const EastView=(()=>{
    gl.disable(gl.BLEND);gl.depthMask(true);gl.bindVertexArray(null);
    stats={calls,active:terrain.size,spare:spare.length,assets:shapes.size}
  }
- return {ready,draw,get stats(){return stats}}
+ function release(){
+   for(const m of [...shapes.values(),...terrain.values(),...spare])gl.deleteVertexArray(m.vao);
+   for(const b of owned)gl.deleteBuffer(b);
+   if(depthTexture){gl.deleteTexture(depthTexture);gl.deleteFramebuffer(lightFbo)}
+   ebo=depthTexture=lightFbo=null;
+   owned.clear();jobs.clear();shapes.clear();terrain.clear();spare.length=0;stats={}
+ }
+ return {ready,draw,release,get stats(){return stats}}
 })();
