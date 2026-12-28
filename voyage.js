@@ -451,7 +451,7 @@ function strength(h){
 }
 function trailStep(h,before,dt,fast){
  passBy(h,dt);
- if(!h.flying||h.watch||h.inspect||h.cast>=0||h.drop||h.attack>=0){h.quang=null;return}
+ if(!h.flying||h.watch||h.inspect||h.cast>=0||h.drop||h.attack>=0||h.channel>clock){h.quang=null;return}
  const p=[h.p[0],latitude(),h.p[2]],speed=hypot(p[0]-before[0],p[1]-before[1],p[2]-before[2])/dt;
  const active=(fast&&speed>25.2)||speed>45;
  if(!active&&!h.quang)return;
@@ -581,12 +581,12 @@ const fellowColors=[[1,.12,.025],[.55,.313,1],[1,.522,.04],[.18,.915,1],[.9,.94,
 function travelers(eye,t,shift){
  // Staggered groups of distant cultivators sweep through the strait in either direction.
  const lat=eye[1]+shift;
- if(eye[2]>265||abs(eye[0])>510)return;
- for(let g=0;g<12;g++){
+ if(lat<285||eye[2]>215||abs(eye[0])>380||hero.riders)return;
+ for(let g=0;g<4;g++){
     const s=g%2?-1:1;
-    const z=(t*94+g*653+535)%7400-600,travel=s>0?z:4990-z;
+    const z=(t*94+g*1867+815)%7400-600,travel=s>0?z:4990-z;
     if(abs(travel-lat)>385)continue;
-    const group=3+(g%3),f=t*1.03+g*4.59;
+    const group=1+(g%2),f=t*1.03+g*4.59;
     for(let j=0;j<group;j++){
        const dx=(j-(group-1)*.5)*(13+4*sin(f*.83));
        const at=u=>[dx+27*sin(f-u*.9)+7*sin(f*1.76+j*1.679-u),travel+s*(21*cos(3*j+.32*g)-u*94)-shift,108+8.7*cos(j*2.364+u+g)+8*sin(.91*f+j*.617-u*.86)];
@@ -619,14 +619,14 @@ function passBy(h,dt){
  const s=cos(h.heading)>0?1:-1;
  if(abs(sin(h.heading))>.42||clock<(h.nextRiders||0))return;
  h.riders={x:h.p[0],y,z:h.p[2],s,age:0,speed:(h.wings?86.42:34)*(1+dao.stage*.048)};
- h.nextRiders=clock+18
+ h.nextRiders=clock+45
 }
 function procession(eye,shift){
  const group=hero.riders;
  if(!group)return;
  const {x,y,z,s,age,speed}=group;
  const colors=[fellowColors[4],fellowColors[0],fellowColors[2],fellowColors[1]];
- for(let i=0;i<4;i++){
+ for(let i=0;i<2;i++){
     const side=i%2?1:-1,v=speed+[16,12,14,11][i];
     const mark=u=>{
        const t=age-u;

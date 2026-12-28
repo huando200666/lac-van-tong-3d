@@ -13,7 +13,7 @@ Bạn bắt đầu trên bầu trời Thiên Nam, cách cửa biển Loạn Tinh
 3. Giữ độ cao khoảng 90–110 m và bay qua chín cặp tháp sáng. Nhấn **M** hoặc chạm bản đồ nhỏ để xem tiến độ và đổi chiều. Nhân vật chỉ tiến lên khi bạn điều khiển.
 4. Khi tới Loạn Tinh Hải, nhấn **M** để xem 18 địa danh ngoài khơi hoặc **9** để ngắm Hư Thiên Điện. Muốn bay về, mở bản đồ rồi chọn **Chỉ hướng vượt biển**.
 
-Có 25 điểm ở Thiên Nam và 18 điểm ở Loạn Tinh Hải. Chọn điểm cùng vùng để dịch chuyển. Khi chọn điểm có dấu ➤, nhân vật quay về phía đích để bạn tự bay. Các phím di chuyển nhanh cũng áp dụng quy tắc này.
+Có 31 điểm ở Thiên Nam và 18 điểm ở Loạn Tinh Hải. Chọn điểm cùng vùng để dịch chuyển. Khi chọn điểm có dấu ➤, nhân vật quay về phía đích để bạn tự bay. Các phím di chuyển nhanh cũng áp dụng quy tắc này.
 
 Đồ họa tự điều chỉnh độ phân giải 3D khi tốc độ khung hình giảm và phục hồi khi máy chạy ổn định. Mức Thấp ưu tiên tốc độ, giữ chữ và bản đồ nhỏ rõ nét.
 
@@ -24,6 +24,8 @@ Có 25 điểm ở Thiên Nam và 18 điểm ở Loạn Tinh Hải. Chọn đi�
 | Space · E · Q | Cất cánh hoặc hạ cánh, bay lên và hạ thấp |
 | X · Z | Phong Lôi Sí và dịch chuyển khi bay |
 | R · J | Đại Canh Kiếm Trận và chém kiếm |
+| 2, 3, 4, 5 | Vạn Kiếm Quy Tông, Tử Tiêu Thần Lôi, Xích Diệm Lưu Tinh, Huyền Băng Quyết |
+| 6, 7 | Kim Liên Hộ Thể, Thanh Mộc Hồi Xuân |
 | 9 | Về toàn cảnh Hư Thiên Điện |
 | O · M | Căn hướng bay và mở bản đồ |
 | L · K | Luận đạo và nhập định |
@@ -32,6 +34,14 @@ Có 25 điểm ở Thiên Nam và 18 điểm ở Loạn Tinh Hải. Chọn đi�
 | H · P | Ẩn giao diện và tạm dừng |
 
 Trên điện thoại, vuốt cảnh để xoay, kéo cần bên trái để di chuyển và dùng các nút bên phải để thi triển kỹ năng. Nếu khung hình chưa mượt, chọn **Thấp**.
+
+## Sáu sơn môn ở Thiên Nam
+
+Mở **M** để chọn ảnh của Bách Xảo Viện, Cửu Kiếm Môn, Đan Hà Cung, Hàn Nguyệt Cung, Thanh Vân Điện hoặc Tử Tiêu Các. Bạn cũng có thể tự bay từ Lạc Vân Tông. Bách Xảo Viện ở phía tây, Cửu Kiếm Môn ở phía đông. Các tu sĩ Trúc Cơ tự ngự kiếm tuần sơn, ghé sân của môn phái khác và bay về. Trên đất liền đã tắt các đoàn độn quang trang trí. Nhân vật vẫn để lại vệt sáng khi bay nhanh.
+
+- Dùng nút **Pháp thuật** để mở hoặc thu thanh chiêu. Mỗi chiêu có thời gian hồi riêng. Khi mới đến một sơn môn, hướng về vòng sáng giữa sân rồi nhấn **2**, **3**, **4** hoặc **5** để luyện chiêu. Mỗi linh ấn cho tối đa 12 tu vi sau mỗi 14 giây, tùy chỗ trống trên thanh tu vi.
+- Sau khi đáp xuống, dùng **6** rồi nhấn **K** để nhập định. Kim Liên tăng tốc độ tu luyện lên 16 tu vi mỗi giây trong thời gian hiệu lực 8 giây. **7** hồi ngay dịch chuyển Phong Lôi Sí và giảm 3,5 giây hồi các chiêu từ **2** đến **6**.
+- Pháp thuật phục vụ khám phá và tu luyện. Hiện game chưa tính sát thương lên nhân vật khác hoặc hải thú.
 
 ## Hư Thiên Điện
 
@@ -55,7 +65,7 @@ Khi bay nhanh, nhân vật hóa thành tia sáng có đuôi bám theo đường 
 
 ## Chạy bản web
 
-Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html, game.js và voyage.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, tải khi khởi động cùng nhân vật và địa hình. Việc vượt biển không yêu cầu tải lại trang.
+Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html, game.js, voyage.js, thien-nam.js, phap-thuat.js và album.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, tải khi khởi động cùng nhân vật và địa hình. Việc vượt biển không yêu cầu tải lại trang.
 
 Có thể thử bằng lệnh `python -m http.server 8000` trong thư mục này rồi mở http://localhost:8000/. Trên GitHub Pages, chọn **Deploy from a branch**, nhánh `gh-pages` và thư mục `/(root)` làm nguồn xuất bản. Khi phát hành bản mới, cập nhật nhánh `gh-pages` từ `main`.
 
