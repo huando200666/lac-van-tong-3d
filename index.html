@@ -409,7 +409,7 @@ body.touring #compass,body.readBook #compass,body.clean #compass,body.video #com
  #artPanel i{width:33px;height:33px}
  #artPanel span{display:none}
 }
-</style>
+body.clean #mist{background:radial-gradient(ellipse,transparent 55%,#0a142019)}#mist{background:linear-gradient(#07162088,transparent min(16%,100px)),linear-gradient(0deg,#04122688,transparent min(18%,126px))}</style>
 <canvas id="scene" aria-label="Nhập vai tu sĩ Nguyên Anh khám phá Lạc Vân Tông"></canvas>
 <video id="backup" hidden playsinline loop muted controls></video><div id="mist"></div><div id="videoNote" hidden>Đang xem video. Hãy mở tệp bằng Chrome hoặc Edge có bật WebGL 2 để điều khiển nhân vật.</div><header><i>落<br>雲<br>宗</i><div><h1>Lạc Vân Tông</h1><small><span id="here">Thiên Nam</span></small></div></header>
 <div class="tools">
@@ -441,11 +441,11 @@ body.touring #compass,body.readBook #compass,body.clean #compass,body.video #com
 <section hidden id="qualityPanel" aria-labelledby="qlabel">
  <div class="qhead"><h2 id="qlabel">Chất lượng đồ họa</h2><button id="qclose" aria-label="Đóng">×</button></div>
  <div class="qopts" role="group" aria-label="Mức đồ họa">
-  <button id="tier0" type="button"><span class="qmarker"></span><span class="qdesc"><b>Thấp</b><small>Ưu tiên FPS</small></span><span id="px0" class="px"></span></button>
-  <button id="tier1" type="button"><span class="qmarker"></span><span class="qdesc"><b>Trung bình</b><small>Cân bằng tốc độ và độ nét</small></span><span id="px1" class="px"></span></button>
-  <button id="tier2" type="button"><span class="qmarker"></span><span class="qdesc"><b>Cao</b><small>Ưu tiên độ nét và chi tiết xa</small></span><span id="px2" class="px"></span></button>
+  <button id="tier0" type="button"><span class="qmarker"></span><span class="qdesc"><b>Thấp</b><small>Ưu tiên FPS · Giảm chi tiết xa</small></span><span id="px0" class="px"></span></button>
+  <button id="tier1" type="button"><span class="qmarker"></span><span class="qdesc"><b>Trung bình</b><small>Cân bằng độ nét và tầm nhìn</small></span><span id="px1" class="px"></span></button>
+  <button id="tier2" type="button"><span class="qmarker"></span><span class="qdesc"><b>Cao</b><small>Bóng mềm · Tầm nhìn rộng</small></span><span id="px2" class="px"></span></button>
  </div>
- <div class="qfoot"><span>Độ phân giải 3D tự điều chỉnh theo FPS</span><span><kbd>F</kbd> Đổi nhanh</span></div>
+ <div class="qfoot"><span>Tầm nhìn và độ nét tự điều chỉnh theo FPS</span><span><kbd>F</kbd> Đổi nhanh</span></div>
 </section>
 
 <div id="hud">
@@ -522,9 +522,10 @@ Kéo chuột để xoay · Cuộn để thu phóng · <b>C</b> Nhìn về phía 
 <button id="sailSet">Chỉ hướng vượt biển</button><button hidden id="returnSail"></button>
 </div><div id="seaMap" hidden></div><div id="gallery"></div></div></dialog><div id="progress"><div id="line"></div></div>
 <div id="load"><i></i><b>Lạc Vân Tông</b><small>Đang tải Thiên Nam và hải trình · 35 MB…</small></div>
-<script src="./voyage.js?v=son-mon-1"></script>
-<script src="./thien-nam.js?v=son-mon-1"></script>
-<script src="./phap-thuat.js?v=son-mon-1"></script>
-<script src="./album.js?v=son-mon-1"></script>
-<script src="./game.js?v=son-mon-1"></script>
+<script src="./voyage.js?v=van-hai-1"></script>
+<script src="./thien-nam.js?v=van-hai-1"></script>
+<script src="./phap-thuat.js?v=van-hai-1"></script>
+<script src="./album.js?v=van-hai-1"></script>
+<script src="./landscape.js?v=van-hai-1"></script>
+<script src="./game.js?v=van-hai-1"></script>
 </html>

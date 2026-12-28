@@ -15,7 +15,17 @@ Bạn bắt đầu trên bầu trời Thiên Nam, cách cửa biển Loạn Tinh
 
 Có 31 điểm ở Thiên Nam và 18 điểm ở Loạn Tinh Hải. Chọn điểm cùng vùng để dịch chuyển. Khi chọn điểm có dấu ➤, nhân vật quay về phía đích để bạn tự bay. Các phím di chuyển nhanh cũng áp dụng quy tắc này.
 
-Đồ họa tự điều chỉnh độ phân giải 3D khi tốc độ khung hình giảm và phục hồi khi máy chạy ổn định. Mức Thấp ưu tiên tốc độ, giữ chữ và bản đồ nhỏ rõ nét.
+## Đồ họa và hiệu năng
+
+Nhấn **F** để đổi nhanh hoặc mở bảng đồ họa ở phía trên màn hình. Số FPS hiển thị ngay dưới tên mức đang dùng. Trình duyệt lưu lựa chọn cho lần chơi sau.
+
+- **Thấp** giảm tầm nhìn, số chim, hiệu ứng và chi tiết cây xa.
+- **Trung bình** cân bằng tầm nhìn, bóng đổ và độ nét.
+- **Cao** ưu tiên lớp lá, bề mặt vách đá, bóng mềm và phản chiếu trên hồ.
+
+Sương thay đổi theo độ cao, khoảng cách và thời điểm trong ngày. Khi máy chậm, game giảm chi tiết xa và tự điều chỉnh độ phân giải 3D. Giao diện, chữ và bản đồ nhỏ giữ nguyên độ nét. Khi FPS ổn định, độ phân giải sẽ tăng dần.
+
+Bản web sử dụng WebGL 2. Trình duyệt có WEBGL_multi_draw có thể gộp các vùng núi chung vật liệu vào một lệnh vẽ. Thiết bị khác tự dùng từng lệnh riêng. Không cần cài thêm công cụ.
 
 | Phím | Thao tác |
 |---|---|
@@ -65,7 +75,7 @@ Khi bay nhanh, nhân vật hóa thành tia sáng có đuôi bám theo đường 
 
 ## Chạy bản web
 
-Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html, game.js, voyage.js, thien-nam.js, phap-thuat.js và album.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, tải khi khởi động cùng nhân vật và địa hình. Việc vượt biển không yêu cầu tải lại trang.
+Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html, game.js, landscape.js, voyage.js, thien-nam.js, phap-thuat.js và album.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, tải khi khởi động cùng nhân vật và địa hình. Việc vượt biển không yêu cầu tải lại trang.
 
 Có thể thử bằng lệnh `python -m http.server 8000` trong thư mục này rồi mở http://localhost:8000/. Trên GitHub Pages, chọn **Deploy from a branch**, nhánh `gh-pages` và thư mục `/(root)` làm nguồn xuất bản. Khi phát hành bản mới, cập nhật nhánh `gh-pages` từ `main`.
 

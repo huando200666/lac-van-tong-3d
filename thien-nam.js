@@ -329,10 +329,18 @@ const Highlands=(()=>{
     ambient+=vec3(.99,.941,.811)*shineGold*(.31*rim+.93*gloss);
     ambient+=base*shine*(.44+.62*h+.31*rim);
     ambient+=vec3(.097,.14,.192)*rim;
-    float fog=smoothstep(78.,593.,d);
+    float fog=smoothstep(51.,516.,d);
+    float haze=textureLod(grainMap,pt.xy*vec2(.006,.008)-motion.x*.003,1.).r;
+    if(style==19){
+       vec3 grain=textureLod(grainMap,(pt.xy+pt.z*vec2(.38,.19))*.125,log2(max(1.,d*.051))).rgb;
+       ambient*=.855+.167*grain.g+.1*grain.r;
+       ambient=mix(vec3(dot(ambient,vec3(.241,.63,.129))),ambient,.848);
+       ambient=min(ambient,vec3(.79))+.21*(1.-exp(-4.76*max(ambient-.79,vec3(0.))));
+    }
+    fog=max(fog,smoothstep(29.,144.,d)*(1.-smoothstep(-36.,19.,pt.z+haze*16.))*.815);
     fog+=.32*smoothstep(.0,190.,d)*(1.-smoothstep(-47.,45.,pt.z));
     if(m==1.&&style==18)ambient*=.77+.36*field(pt.xy*.29+pt.z*.043);
-    frag=vec4(mix(ambient,brume(),clamp(fog,0.,1.)),1.);return;
+    frag=vec4(mix(ambient,brume()+.112*(haze-.5)*(1.-motion.w),clamp(fog,0.,1.)),1.);return;
  }
  if(style>=14){`)]
  }
@@ -340,7 +348,7 @@ const Highlands=(()=>{
  function sigil(k){const [,x,y,z]=sites[k];return [x,y-7,z+(k===0?10:k===2?7:3.31)]}
  function draw(t,h,e,instance,glow,rune,beam,bolt){
    if(e[1]>690||offshore)return;
-   const q=landZoom<.83?0:quality,far=[438,525,626][q],near=[106,168,224][q];
+   const q=landZoom<.83?0:quality,far=[399,481,558][q],near=[94,137,193][q];
    const dist=(x,y,z)=>hypot(x-e[0],y-e[1],z-e[2]);
    const seen=(x,y,z,r)=>abs(x-e[0])<far+r&&abs(y-e[1])<far+r&&visible([x,y,z,r,r,r],0,false);
    const matrix=(x,y,z,w,d,l)=>[[w,0,0],[0,d,0],[0,0,l],[x,y,z]];
