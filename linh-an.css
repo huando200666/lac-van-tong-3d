@@ -1,0 +1,47 @@
+/* The key legends stay outside the radial dial. */
+#skills button i,#skills #ultimate i,#artPanel button i,#artPanel button.inUse i,body.casting #skills #ultimate i{
+ border:none;background:none;box-shadow:none;overflow:visible;isolation:isolate;
+ transition:transform .2s,filter .18s;
+}
+#skills button i,#artPanel button i{--gem:inherit}
+#skills button,#artPanel button{--gem:#ffe2ad}
+#skills :is(#wings,#ultimate){--gem:#9cead9}
+#skills #blink{--gem:#a4caff}
+#skills i img,#artPanel i img{position:absolute;inset:-5%;width:110%;height:110%;filter:drop-shadow(0 2px 4px #04121ee3);pointer-events:none;user-select:none}
+#skills i kbd,#artPanel i kbd{z-index:4;border-radius:4px;padding:1px 4px;background:#0b2130;border-color:#e4c184cd;box-shadow:0 1px 3px #06171b90}
+#skills i em,#artPanel i em{font:600 15px system-ui;font-style:normal;color:#fff8df;position:absolute;inset:3%;display:grid;place-items:center;text-shadow:0 1px 4px #00101b,0 0 2px #00101b;border-radius:50%;font-variant-numeric:tabular-nums;pointer-events:none}
+#skills .timed i em,#artPanel .timed i em{background:conic-gradient(#061120d4 var(--wait),#06111d63 0)}
+#skills .timed i em:after,#artPanel .timed i em:after{content:"";position:absolute;inset:-4%;border-radius:100%;background:conic-gradient(transparent var(--wait),var(--gem) 0);mask:radial-gradient(closest-side,transparent 88%,#000 91%);filter:drop-shadow(0 0 3px white)}
+#skills #ultimate em{font-size:18px}
+#skills button:not(.timed):is(:hover,:focus-visible,.enabled) i,#artPanel button:not(.timed):is(:hover,:focus-visible) i{filter:drop-shadow(0 0 6px var(--gem)) brightness(1.12);transform:translateY(-2px)}
+:is(#skills,#artPanel) button:not(.timed):is(:hover,:focus-visible) i:after,#skills #ultimate:not(.timed) i:after,#skills #ultimate:not(.timed) i:before{
+ content:"";position:absolute;inset:-7%;border-radius:50%;background:conic-gradient(from 12deg,#fff,transparent 14%,transparent 52%,var(--gem),transparent 73%);
+ mask:radial-gradient(closest-side,transparent 90%,black 95%,transparent 100%);animation:jade-spin 2s linear infinite}
+#skills #ultimate:not(.timed) i:before{inset:-12%;background:repeating-conic-gradient(#ffe3ae 0deg 1.6deg,transparent 2deg 9deg,#ffc660 9deg 14deg,transparent 14deg 30deg);animation:jade-spin 17s linear infinite reverse}
+#skills #ultimate:not(.timed) i:after{animation-duration:5s;border:1px solid #ffdc9073}
+@keyframes jade-spin{to{transform:rotate(360deg)}}
+@media(min-width:1001px) and (min-height:540px){
+ #artPanel{bottom:145px;right:28px;padding:10px 15px 9px;border-radius:3px 19px 3px 19px;background:linear-gradient(106deg,#081622b8,#102634e3);border-color:#f9d58570}
+ #artPanel button{width:clamp(63px,5.1vw,81px);gap:8px}
+ #artPanel i{width:49px;height:49px}
+ #artPanel span{font-size:11px}
+ #skills i{width:57px;height:57px}
+ #skills #ultimate i{width:82px;height:82px}
+ #skills{bottom:22px}
+}
+#effectsQuality{display:flex;align-items:center;gap:6px;padding:10px 0;font:500 12px system-ui;color:#ffedcc}
+#effectsQuality span{margin-right:auto}
+#effectsQuality button{border:1px solid #ffe0a155;color:#ddd;padding:6px 9px;font:500 12px system-ui;border-radius:6px}
+#effectsQuality [aria-pressed="true"]{background:#fce6b5;color:#0d3030}
+@media(prefers-reduced-motion:reduce){#skills i:after,#skills i:before,#artPanel i:after{animation:none!important}}
+
+#skills #wingSkills button i,#skills #wingSkills #wings.enabled i{background:none;border:0;box-shadow:none}
+#skills #wingSkills #blink.timed i{opacity:1}
+@media(min-width:1001px){#artPanel:not([hidden])~#talk{bottom:max(18%,250px)}}
+@media(max-width:1140px) and (min-width:1001px) and (max-height:710px){#artPanel:not([hidden])~#talk:not(.reading){bottom:168px;left:29%}}
+#workshop{max-width:min(390px,89vw);border:1px solid #ebcb87;border-radius:16px;background:#102630;color:#efe8d5;padding:24px}
+#workshop::backdrop{background:#07151bc9}
+#workshop h2{margin:0;font:26px Georgia,serif;color:#ffe0a0}
+#workshop button,#workshop label{display:block;width:100%;padding:12px;border-radius:9px;border:1px solid #ebcb875c;text-align:center;background:#18353f;margin:7px auto;font:600 14px system-ui;cursor:pointer;box-sizing:border-box}
+#workshop input{display:none}
+#workshop button:hover,#workshop label:hover{background:#27565a}

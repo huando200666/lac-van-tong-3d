@@ -4,6 +4,33 @@
 
 Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhân Tu Tiên*. Địa hình và kiến trúc được dựng lại theo video tham khảo. Các điểm dừng phụ, lời thoại và hoạt động trong game là phần sáng tạo của bản chơi này.
 
+## Kiếm tu và linh ấn
+
+Bấm **B** để nhìn gần nhân vật, kéo chuột để xoay và bấm **B** lần nữa để trở về. **H** ẩn hoặc hiện giao diện. Để xem rõ các chiêu, nhấn **N** về sân Vân Đài, hướng về phía trống rồi thử **2–7**. Nhấn **R** để xem 72 linh kiếm kết trận trong 12 giây. Kiếm tự rời lưng khi rút kiếm. Bấm **J** liên tiếp để đổi hướng vung kiếm.
+
+![Kiếm tu trong chế độ chân dung](docs/kiem-tu.jpg)
+
+![Đại Canh Kiếm Trận trên Vân Đài](docs/kiem-tran.jpg)
+
+### Cách đọc biểu tượng
+
+- Mở **Pháp thuật** nếu sáu nút không hiện trên màn hình nhỏ. Thời gian hồi của **2–7** lần lượt là 5, 6, 7, 6, 13 và 15 giây. **7** giảm 3,5 giây cho năm phép đầu và làm mới **Z**.
+- **Z** yêu cầu đang bay và có thời gian hồi 1,55 giây. **J** hiển thị khoảng chờ cho lần chém kế tiếp. **R** hiển thị thời gian còn lại của trận. **X** và **Space** là nút chuyển trạng thái. Sóng bụi chỉ xuất hiện khi chân chạm đất.
+- Trong bảng đồ họa, **Hiệu ứng** mặc định theo mức đồ họa chung. Chọn một mức để đặt riêng mật độ hạt, đường điện và chi tiết phù văn. Chọn lại mức đó để trở về tự động. Chọn **Thấp** nếu nhiều chiêu đồng thời làm giảm FPS.
+
+### Xưởng kiếm tu
+
+[Mở xưởng và tải mẫu GLB](https://huando200666.github.io/lac-van-tong-3d/?xuong). Chọn **Tải mẫu GLB** để lấy mô hình tham chiếu có 24 khớp, 19 phần lưới, trọng số da và một hoạt ảnh đứng yên. Chọn **Thử tệp GLB** để dùng bản chỉnh sửa trong phiên hiện tại. Tệp được đọc ngay trên thiết bị. Mở lại đường dẫn trò chơi bình thường để trở về trang phục mặc định.
+
+- Dùng GLB 2.0 tự chứa, Y hướng lên, đơn vị mét, tối đa 16 MiB, 180.000 đỉnh sau khi tách vật liệu và 240.000 tam giác. Dùng tam giác có chỉ mục, POSITION, NORMAL, COLOR_0 và giữ tên mesh, trục, tỉ lệ và tư thế gốc của mẫu. Áp dụng các phép biến đổi vào mesh trước khi xuất. Dùng màu đỉnh tuyến tính và các vật liệu Silk, Hair, Skin, Gilt, Jade, Rune. Không dùng Draco, meshopt, sparse accessor hoặc liên kết tài nguyên ngoài.
+- Có thể thay riêng từng phần. Game dùng tên mesh để gắn lại vào bộ xương và các điểm gắn có sẵn. Các phần thiếu tiếp tục dùng lưới gốc. Bộ nhập chỉ lấy hình học, pháp tuyến, loại vật liệu và màu đỉnh. Rig tùy ý, hoạt ảnh ngoài và bản đồ ảnh PBR từ tệp chưa được nạp. Phần tà tay áo bổ sung, cánh và hiệu ứng được dựng trong game.
+- Bản chạy dùng bộ đổ bóng WebGL 2 và dữ liệu nhân vật gốc để giữ thời gian tải. Ma trận khớp tay, chân, đầu, kiếm và cánh được tính theo tư thế. Tóc, tà áo, tay áo và ngọc bội dùng bốn chuỗi khớp, mỗi chuỗi năm ma trận. Các trạng thái đi, chạy, bước nhảy lúc cất cánh, tiếp đất, chém, kết ấn, ngự kiếm, mở cánh, dịch chuyển, nhập định và khai trận được trộn khi chơi. Bước nhảy dùng động tác cất cánh hiện có.
+
+### Kiểm thử
+
+Hàm checkSkills trong [tests/skills.mjs](tests/skills.mjs) nhận một trang Playwright mới và URL game đang chạy. Bài thử kiểm soát đồng hồ khung hình, nhấn 11 phím ở ba mức đồ họa, so sánh các thời điểm và kiểm tra hiệu ứng hết hạn. Dùng phiên trình duyệt riêng để tránh thay đổi tiến độ chơi.
+
+
 ## Du hành
 
 Bạn bắt đầu trên bầu trời Thiên Nam, cách cửa biển Loạn Tinh Hải khoảng 5,06 km. Hai bờ cách nhau 4 km. Có thể bay qua theo cả hai hướng.
@@ -75,7 +102,7 @@ Khi bay nhanh, nhân vật hóa thành tia sáng có đuôi bám theo đường 
 
 ## Chạy bản web
 
-Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html, game.js, landscape.js, voyage.js, thien-nam.js, phap-thuat.js và album.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, tải khi khởi động cùng nhân vật và địa hình. Việc vượt biển không yêu cầu tải lại trang.
+Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html, game.js, landscape.js, voyage.js, thien-nam.js, phap-thuat.js, album.js, kiem-tu.js, linh-an.css, linh-an.js, vfx.js, xuong.mjs và thư mục icons. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, tải khi khởi động cùng nhân vật và địa hình. Việc vượt biển không yêu cầu tải lại trang.
 
 Có thể thử bằng lệnh `python -m http.server 8000` trong thư mục này rồi mở http://localhost:8000/. Trên GitHub Pages, chọn **Deploy from a branch**, nhánh `gh-pages` và thư mục `/(root)` làm nguồn xuất bản. Khi phát hành bản mới, cập nhật nhánh `gh-pages` từ `main`.
 

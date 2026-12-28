@@ -786,7 +786,7 @@ function sizeLabel(i){
  return w+' × '+h;
 }
 function describeQuality(){
- const title=graphicsProfiles[quality].label;
+ Seals.sync();const title=graphicsProfiles[quality].label;
  const resolution=sizeLabel(quality);
  qbutton.title='Đồ họa '+title+' · '+resolution+' px · Phím F để đổi';
  qbutton.setAttribute('aria-label','Đồ họa '+title+', '+resolution+' pixel. Mở bảng chọn');
@@ -906,17 +906,22 @@ function direct(p,k,v=Y){
 const Jade=[.085,.99,.628],Mint=[.42,1,.77],Gold=[1,.66,.163],W=[.85,1,.91],Ice=[.16,.69,1],Ink=[.016,.04,.076];
 const lit=(col,amount)=>[...col,amount];
 function pose(hero,t,eye,rt,camUp,sunlight,wind){
- let list={},scaleCast=1,centerCast,shrink=0;
+ let list={},bank=0,scaleCast=1,centerCast,shrink=0;
  function instance(name,m,c=Jade,a=0,mode=0){
     if((mode===2||mode===3)&&a<.0001)return;
+    if(scaleCast>1&&mode===2){
+        const detailed=name==='fret'||name==='fretLite'||name==='tablet'||name==='silkwind';
+        a*=detailed?.93:name==='line'||name==='glow'?.38:.54;
+    }
     if(scaleCast>1)m=[mul(m[0],scaleCast),mul(m[1],scaleCast),mul(m[2],scaleCast),add(centerCast,add(m[3],centerCast,-1),scaleCast)];
     if(shrink>0){
       const k=1-shrink,p=add(hero.p,Z,1.15);
       m=[mul(m[0],k),mul(m[1],k),mul(m[2],k),blend(m[3],p,shrink)];
       if(mode===2||mode===3)a*=k
     }
+    if((mode>=40||mode===9)&&shapes['hero'+name])name='hero'+name;
     const key=mode+'_'+name;
-    if(!list[key])list[key]=[];
+    if(!list[key])list[key]=VFX.batch(bank,key);
     list[key].push(...m[0],...m[1],...m[2],...m[3],c[0],c[1],c[2],a);
  }
  function beam(p,q,w,c,a){
@@ -932,6 +937,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     if(rad<.005||a<.001)return;
     instance(name,compose([bx,by,cross(bx,by),p],RZ(th),sc(rad)),c,a,2)
  }
+ if(hero&&!film)VFX.transient(hero,t,rt,camUp,instance,glow,beam,rune,bolt);
  if(!offshore)Landscape.banks(eye,t,rt,camUp,instance,sunlight);
  const spine=offshore||eye[1]>353?null:guardian(t,hero,eye,instance,glow,rune,beam);
  if(!offshore&&!film)Highlands.draw(t,hero,eye,instance,glow,rune,beam,bolt);
@@ -940,7 +946,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  else if(!offshore&&eye[1]<360)sectPeople(t,hero,eye,instance,glow,rune,beam,bolt);
  else {nearest=null;nameTags.length=0}
  if(hero&&!film)Arts.fx(hero,t,eye,instance,glow,rune);
- const guard=list;list={};
+ const guard=list;list={};bank=1;
  if(hero)shrink=smooth(.06,.93,Voyage.strength(hero));
  if(!hero||shrink>.995)return {list,guard,spine,motion:[t,0,wind,sunlight]};
  function flare(p,r,v,theta,c=Gold){
@@ -955,52 +961,62 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  }
  const age=hero.cast,attack=hero.attack,run=hero.run,air=hero.air;
  const power=curve(0,.72,5.28,6.4,age),charge=curve(.1,.84,3.25,4.19,age),hit=curve(0,.18,.26,.68,attack);
- const swing=sin(hero.step),pace=run*(1-air);
+ const rig=KiemTu.rig(hero),spring=rig.dip,jump=hero.launch>0?sin((1-hero.launch/.425)*Math.PI):0;
+ const blinkPose=curve(0,.056,.149,.57,hero.blink);
+ const swing=sin(hero.step),pace=run*(1-air)*(.714+.286*rig.fast);
+ const reverse=rig.combo===1?-1:1;
+ const slashEase=1-smooth(.331,.479,attack);
  const feet=hero.p,yawBody=hero.heading,breath=sin(t*2.36)*.009;
- const floatHeight=hero.focus*.32+air*(.056*sin(t*2.07)+.041)+abs(swing)*pace*.056;
+ const floatHeight=hero.focus*.32-.124*spring+.081*jump+air*(.056*sin(t*2.07)+.041)+abs(swing)*pace*.056;
  const root=compose(at(add(feet,Z,floatHeight)),RZ(yawBody));
  innerLight(hero,t,root,instance,rune,glow,beam,bolt);
- const lean=air*run*(.358+.263*hero.rush)+.09*pace;
- const body=compose(root,at([0,0,1.066]),RX(-lean),RZ((.14*swing*pace)+(1.03*hit-1.8*curve(.135,.312,.34,.62,attack))),at([0,0,-1.066]));
+ const lean=air*run*(.358+.263*hero.rush)+(.073+.098*rig.fast)*pace+.17*blinkPose+.126*spring+breath;
+ const body=compose(root,at([0,0,1.066]),RX(-lean),RZ((.14*swing*pace)+reverse*slashEase*(1.03*hit-1.8*curve(.135,.312,.34,.62,attack))+.17*rig.spell),at([0,0,-1.066]));
  wingsFX(hero,t,body,root,rt,camUp,instance,glow,beam,rune,flare,bolt);
- instance('body',body,Jade,power*.4);
- instance('head',compose(body,at([0,0,1.6]),RX(lean*.78+.05*charge+breath),RZ(.031*sin(t*.99)),at([0,0,-1.6])),Mint,power*.18);
- instance('tail',body,Ice,power*.26,5);
- instance('robe',root,Jade,power*.44,4);
+ const skull=compose(body,at([0,0,1.6]),RX(lean*.78+.05*charge+breath-.09*hero.focus),RZ(.031*sin(t*.99)),at([0,0,-1.6]));
+ instance('body',body,Jade,power*.4,40);
+ instance('head',skull,Mint,power*.18,45);
+ instance('tail',body,Ice,power*.26,42);
+ instance('robe',root,Jade,power*.44,41);
+ const dst=hypot(...add(eye,hero.p,-1));
+ KiemTu.attire(hero,t,body,skull,root,instance,dst);
  for(let s of [-1,1]){
-    let M=compose(root,at([s*.089,0,.987]),RX(hero.focus*1.16+s*.622*pace*swing-.154*air+(s===1?.21:-.12)*air),RY(-s*(.108+charge*.14)));
-    instance('thigh'+s,M);
-    instance('shin'+s,compose(M,at([0,0,-.49]),RX(-.082-hero.focus*1.83-.29*air-.72*pace*max(0,-s*cos(hero.step)))));
-    instance('sash'+s,compose(root,at([s*.12,0,1.06]),RY(.095*sin(t*2.6+s)),at([-s*.12,0,-1.06])),Jade,power*.42,4);
+    let M=compose(root,at([s*.089,0,.987]),RZ(-s*.91*hero.focus),RX(hero.focus*1.47+s*.622*pace*swing-.154*air+(s===1?.21:-.12)*air+.43*spring+jump*(s===1?.66:.17)+.21*blinkPose),RY(-s*(.108+charge*.14)));
+    instance('thigh'+s,M,W,0,40);
+    instance('shin'+s,compose(M,at([0,0,-.49]),RY(s*.98*hero.focus),RX(-.082-hero.focus*1.68-.29*air-.72*pace*max(0,-s*cos(hero.step))-.83*spring-.51*jump)),W,0,40);
+    instance('sash'+s,compose(root,at([s*.12,0,1.06]),RY(.095*sin(t*2.6+s)),at([-s*.12,0,-1.06])),Jade,power*.42,41);
  }
  let blade,hand;
  for(const s of [-1,1]){
-    const lift=(hero.channel>clock&&s===-1?1.34*smooth(0,.42,hero.channel-clock):0)+hero.focus*.854+(s===1?charge*.99+hit*1.01:.89*power);
-    const spread=.28+air*.18+power*(s===1?.4:.98)+run*.15;
-    const upper=compose(body,at([s*.238,0,1.458]),RY(-s*spread),RX(-.125-s*.49*pace*swing+lift-.39*air*run));
+    const lift=(s===-1?1.18*rig.spell:.62*rig.spell)+.32*spring+.17*jump+hero.focus*.854+(s===1?charge*.99+hit*1.01:.89*power);
+    const spread=.266+air*(.172+.184*hero.span)+power*(s===1?.4:.98)+run*.12-.206*rig.spell;
+    const upper=compose(body,at([s*.238,0,1.458]),RZ(s*(.41*hero.focus+.29*rig.spell)),RY(-s*spread),RX(-.125-s*.49*pace*swing+lift-.39*air*run));
     const lower=compose(upper,at([0,0,-.288]),RX(.373+.127*air+.84*lift+.06*cos(t*2.2)));
-    instance('upper'+s,upper,Ice,.2*power);
-    instance('lower'+s,lower,Jade,.41*power);
+    instance('upper'+s,upper,Ice,.2*power,40);
+    if(dst<15||hero.inspect)instance('cloudSleeve',upper,W,.13*power,43);
+    instance('lower'+s,lower,Jade,.41*power,40);
     const hp=place(lower,0,.006,-.391);
     if(s===1){
         const dir=unit(vec(body,blend([.67,-.71,-.39],[.18,.18,.976],charge)));
-        const swingDir=vec(body,[sin(attack*9.9+1.2),.721,.044]);
+        const swingDir=vec(body,[reverse*sin(attack*9.9+1.2),.721,rig.combo===2?.66*cos(attack*8):.044]);
         blade=direct(hp,blend(dir,swingDir,hit),Y);
-        instance('blade',blade,Jade,power*.21);
+        blade=KiemTu.blade(hero,t,blade,body,root,power,instance,glow,beam);
+        if(rig.draw<.01&&power<.01)continue;
+        const energy=max(rig.draw,power);
         const base=place(blade,0,0,.165),tip=place(blade,0,0,1.25);
-        beam(base,tip,.143,Jade,.43+power*.55);
+        beam(base,tip,.143,Jade,energy*(.32+power*.46));
         for(let k=0;k<market.player.tier;k++){
           let a=2.4*k+4.2*t,phase=(t*.737+k*.31)%1,point=place(blade,.061*cos(a),.061*sin(a),.176+phase);
           glow(point,.12,Gold,sin(Math.PI*phase)*1.4,true);
           beam(add(point,blade[2],-.253),point,.029,Gold,sin(Math.PI*phase)*1.32)
         }
-        beam(base,tip,.036,Mint,.43);
-        glow(base,.22,Jade,.483);
-        glow(tip,.165,Mint,.32+.18*cos(t*4));
-        flare(tip,.112+.065*cos(t*3.1),.66+.23*cos(t*2.83),t*.63,W);
+        beam(base,tip,.036,Mint,energy*.43);
+        glow(base,.22,Jade,.483*energy);
+        glow(tip,.165,Mint,energy*(.32+.18*cos(t*4)));
+        flare(tip,.112+.065*cos(t*3.1),(.66+.23*cos(t*2.83))*energy,t*.63,W);
         for(let i=0;i<8;i++){
            const u=(.17*i+t*.69)%1,pp=place(blade,.036*sin(i+t*4),.039*cos(i+t*4),.183+1.057*u);
-           glow(pp,.049+.063*sin(u*3.14),Mint,.78*sin(u*3.14159),true)
+           glow(pp,.049+.063*sin(u*3.14),Mint,energy*.78*sin(u*3.14159),true)
         }
     }else hand=hp
  }
@@ -1029,45 +1045,46 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  }
  if(attack>=0&&attack<.78){
     const fade=curve(.08,.18,.32,.755,attack);
-    const a=compose(at(hero.cutPos),RZ(hero.cutYaw)),speed=19+market.player.tier*2;
+    const a=compose(at(hero.cutPos),RZ(hero.cutYaw),sc(reverse,1,1)),speed=19+market.player.tier*2;
+    VFX.crescent(a,attack,speed,instance,beam,glow);
     const rush=curve(.03,.14,.285,.597,attack);
     let arcP;
     for(let i=0;i<26;i++){
        let u=i/25,b=2.29-3.04*attack-2.86*u;
        const tip=place(a,1.89*sin(b),.34+1.89*cos(b),1.237-.67*sin(b));
-       if(i)beam(arcP,tip,.12+.077*sin(u*3.14),i<14?Mint:Gold,rush*sin(u*3.14)*1.52);
+       if(i)beam(arcP,tip,.12+.077*sin(u*3.14),i<14?[1,.858,.582]:Gold,rush*sin(u*3.14)*1.52);
        arcP=tip;
-       if(i%3===1)beam(tip,blend(tip,place(a,0,0,1.22),.274),.065,Mint,rush*.65);
+       if(i%3===1)beam(tip,blend(tip,place(a,0,0,1.22),.274),.065,[1,.858,.582],rush*.65);
     }
     const wave=place(a,0,1.34+max(0,attack-.142)*speed,.069);
     for(let j of [-1,1]){
        const r=.87+2.3*attack;
        const q=add(wave,a[0],j*r*.75);
        glow(q,.722,[.96,.757,.442],fade*.246);
-       for(let k=0;k<(quality?13:5);k++){
+       for(let k=0;k<(Seals.level()?13:5);k++){
          const v=(k*.617+attack*1.33)%1;
          let p=add(add(add(q,a[0],v*.69*j),a[1],-v*2.69),Z,.87*v*(1.33+.64*sin(k*6.74)));
-         beam(p,add(p,a[1],-.31),.031,k%2?Mint:Gold,fade*(1-v)*1.7)
+         beam(p,add(p,a[1],-.31),.031,k%2?[1,.858,.582]:Gold,fade*(1-v)*1.7)
        }
     }
-    rune('lotus',place(a,0,0,.061),X,Y,1.1+3.2*attack,.77*attack,Mint,rush*.89);
+    rune('lotus',place(a,0,0,.061),X,Y,1.1+3.2*attack,.77*attack,[1,.858,.582],rush*.89);
     rune('ring',place(a,0,0,.065),X,Y,1.31+3.2*attack,-attack,Gold,rush*1.32);
     for(let i=0;i<3;i++){
        const k=attack-i*.038,m=compose(a,at([0,1.14+max(0,k-.133)*speed,1.04]),RX(.126),RY(.57-k*.78),RZ(1.5+.64*(k-.27)),sc(.8+2.7*k));
-       instance('slash',m,i?Jade:Mint,fade*(i?.55:1.41),2);
+       instance('slash',m,i?Gold:[1,.858,.582],fade*(i?.55:1.41),2);
     }
     const start=place(a,0,1.17+max(0,attack-.133)*speed,1.04);
     for(let i=0;i<2;i++){
        const arc=compose(at(start),RZ(hero.cutYaw),RX(.14),RY(.46-.91*attack),RZ(.19+attack*.396+i*.21),sc(.87+attack*2.98+i*.12));
-       instance('comet',arc,i?Gold:Mint,fade*1.37,2)
+       instance('comet',arc,i?Gold:[1,.858,.582],fade*.63,2)
     }
     for(let j=0;j<36;j++){
        const phi=.07+j*.086,rad=(.83+attack*3.12)*(1+sin(j*3.16)*attack*.65);
        const p=add(start,vec(a,[cos(phi)*rad,rad*sin(phi),sin(j*6.9)*attack*.9+.4*cos(phi)]),1);
-       glow(p,.061+.05*sin(j*2.4),j%2?Mint:Gold,fade,true)
+       glow(p,.061+.05*sin(j*2.4),j%2?[1,.858,.582]:Gold,fade,true)
     }
     flare(start,1.28,fade*.87,attack*1.35);
-    glow(place(a,0,1,1.16),1.39,Jade,fade*.29)
+    glow(place(a,0,1,1.16),1.39,Gold,fade*.29)
  }
  if(age>=0&&age<6.4){
     scaleCast=hero.size;centerCast=add(hero.origin,Z,1.21);
@@ -1079,7 +1096,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     const glowStrength=curve(.08,.46,.52,1.37,age)+curve(4.02,4.55,4.73,5.42,age);
     const floorPos=pos(0,0,.099);
     const phi=age*.273;
-    if(seal>0)instance('glow',[mul(ri,rad*1.83),mul(Z,rad*1.83),fw,add(bo,fw,.16)],Ink,.967*seal,3);
+    if(seal>0)instance('glow',[mul(ri,rad*1.83),mul(Z,rad*1.83),fw,add(bo,fw,.16)],Ink,.48*seal,3);
     glow(hand,.42,Mint,1.41*power);
     glow(pos(0,.4,1.38),3.5,Jade,.27*power+.6*glowStrength);
     rune('sigil',bo,ri,Z,rad,-phi,Gold,seal*1.43);
@@ -1112,6 +1129,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     rune('lotus',target,ri,fw,5.8,-age*.46,Mint,sky*.95);
     rune('gua',target,ri,fw,6.47,-age*.46,Gold,sky*1.12);
     const portal=pos(0,9,height);
+    VFX.heaven(A,age,target,portal,seal,sky,instance,glow,beam,rune);
     for(const f of [1,.64]){
         const r=6.4*f*min(1,sky*2);
         rune('sigil',portal,ri,fw,r,f*age*.82,Gold,sky*1.29);
@@ -1128,7 +1146,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
         rune('ring',target,ri,fw,r,0,j%2?Mint:Gold,blast*(1-flight)*2.13);
         rune('comet',target,ri,fw,r+.251,age*2.4+j*2.094,Gold,blast*(1-flight)*1.34)
       }
-      for(let j=0;j<(quality?46:16);j++){
+      for(let j=0;j<(Seals.level()?46:16);j++){
         const a=2.39996*j,d=(age-4.33-.273*sin(j*8))*1.321;
         if(d<0||d>1)continue;
         const offset=add(mul(ri,cos(a)),fw,sin(a)),lift=d*(1-d)*(7.2+4.6*sin(j));
@@ -1138,16 +1156,17 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
       }
     }
     glow(portal,6.7,Mint,sky*.44);
-    const seed=pos(0,9,16.82-7.29*landing);
-    const giantScale=curve(3.07,3.89,4.95,5.61,age)*7.8;
+    const seed=pos(0,9,14.03-4.5*landing);
+    const giantScale=curve(2.67,3.82,4.99,5.75,age)*7.8;
     if(giantScale>.01){
-       instance('blade',compose(direct(seed,[0,0,-1]),RZ(3.73-.46*age),sc(1.19*giantScale,1.19*giantScale,giantScale)),Jade,.34,1);
+       const skyBlade=compose(direct(seed,[0,0,-1]),RZ(3.73-.46*age),sc(1.29*giantScale,1.29*giantScale,giantScale));
+       instance('blade',skyBlade,Jade,.21,1);instance('inscription',skyBlade,Gold,.32,1);
        for(let i=0;i<5;i++){
          const u=age*2.7+tau*i/5,r=2.63+.62*sin(age*6.31+i);
          const m=compose(at(target),RZ(u+hero.castYaw),sc(r,r,10.67));
          instance('helix',m,i%2?Gold:Mint,.94*sky,2);
          let p=add(portal,vec(A,[cos(u)*4.92,sin(u)*4.92,0]),1);
-         bolt(p,add(target,vec(A,[cos(u+.57)*4,sin(u+.57)*4,0]),1),i%2?Gold:Ice,sky*(.68+.63*sin(age*19+i*4.2)))
+         bolt(p,add(target,vec(A,[cos(u+.57)*4,sin(u+.57)*4,0]),1),i%2?Gold:Ice,sky*(.68+.63*sin(age*8.4+i*4.2)))
        }
        flare(portal,2.71,sky*.76,.11+age*.08,Mint)
        beam(portal,target,2.34,Jade,.41*sky);beam(portal,target,.93,Gold,.461*sky);
@@ -1163,7 +1182,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
         if(life<.004)continue;
         const angle=base+(g===1?-1:1)*((1-u)*1.6+age*(g===2?.873:.34));
         const ray=sum(mul(ri,cos(angle)),mul(Z,sin(angle)));
-        const dist=[5.4,3.71,2.23][g]*u+.46*(1-u);
+        const dist=[5.4,3.91,2.65][g]*u+.46*(1-u);
         const a=base+(1-v)*2.19+age*.411;
         const delta=sum(mul(ri,cos(a)),mul(fw,sin(a)));
         const radius=[6.9,4.6,2.45][g];
@@ -1174,9 +1193,9 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
         const p2=add(add(target,delta,radius*.76),Z,1.72+sin(j)*.23);
         bp=blend(bp,p2,k*k);
         const axis=unit(blend(ray,sum(mul(Z,-1),mul(delta,-.21*k)),v));
-        const S=life*(g===0?1.71:g===1?1.27:1.06);
+        const S=life*(g===0?1.51:g===1?1.14:.9);
         const m=compose(direct(bp,axis,Y),sc(1.33*S,1.37*S,S));
-        instance('spirit',m,Jade,.41,1);
+        instance('spirit',m,Jade,.12,1);
         const tip=place(m,0,0,1.26),end=place(m,0,0,.1);
         glow(end,.42*S,Gold,life*.78,true);
         beam(end,tip,.22*S,Jade,.62);
@@ -1206,9 +1225,9 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
           const end=add(target,vec(A,[r*cos(phi),r*sin(phi),sin(Math.PI*explosion)*(1.33+i*.45)]),1);
           flare(end,1.32,blast*.98,phi,i%2?Jade:Gold)
         }
-        flare(target,7.61,blast*.72,.013,Gold);
+        flare(target,7.61,blast*.37,.013,Gold);
         glow(target,8.15,Jade,.71*blast);
-        glow(target,3.32,W,1.41*blast);
+        glow(target,2.85,W,.92*blast);
         for(let s=0;s<4;s++){
           const r=smooth(4.36+s*.108,5.82+s*.14,age);
           rune('ring',add(target,Z,.12+s*.031),ri,fw,.3+10.71*r,0,s%2===0?Gold:Jade,1.86*blast*(1-r))
@@ -1219,7 +1238,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
            beam(sh,add(sh,Z,span+1.73),.13,Jade,blast*(1-landing*.25))
         }
     }
-    for(let j=0;j<145;j++){
+    for(let j=0;j<63+41*Seals.level();j++){
        const seed=(age*(.31+.06*(j%5))+j*.618)%1,angle=j*2.4+age*.63;
        const r=(1+4.4*seed)*(1+blast);
        const p=pos(cos(angle)*r,(j%6)*.41-.65+blast*6,sin(angle)*r+1.7+seed*1.63);
@@ -1319,7 +1338,7 @@ function thunderfield(phase,seconds,bo,portal,target,ri,fw,seal,sky,blast,rad,bo
     const f=.5+.22*sin(t*9.12+j*1.43),k=blend(a,b,f);
     bolt(a,b,tint,energy*1.22);beam(a,b,.16,tint,.147*energy);
     bolt(k,other,tint,energy*.89);
-    if(quality>0){
+    if(Seals.level()>0){
       const c=blend(k,other,.55);
       bolt(c,blend(b,other,.431),W,energy*.65);
       flare(b,.41+.3*energy,energy*.56,t+j,tint);
@@ -1327,7 +1346,7 @@ function thunderfield(phase,seconds,bo,portal,target,ri,fw,seal,sky,blast,rad,bo
     glow(k,.84,tint,.27*energy,true)
  }
  if(ring>.001){
-   const n=quality===0?8:16;
+   const n=Seals.level()===0?8:16;
    for(let j=0;j<n;j++){
       const a=tau*j/n+.27*phase+.081*cos(t*2+j),u=sin(t*6.1+j*4.423);
       const k=(.146+.85*pow(max(0,u),2))*ring;
@@ -1337,11 +1356,11 @@ function thunderfield(phase,seconds,bo,portal,target,ri,fw,seal,sky,blast,rad,bo
       fork(from,q,side,j%4===0?hot:j%2?violet:blue,k,j);
       bolt(q,orb(bo,ri,Z,rad*1.39,a+tau/n+.14),j%2?blue:hot,k*.88)
    }
-   rune('gua',bo,ri,Z,rad*1.541,t*.117,blue,ring*.75);
-   rune('ring',bo,ri,Z,rad*1.55,t*.41,Gold,ring*.69)
+   rune('gua',bo,ri,Z,rad*1.24,t*.117,hot,ring*.38);
+   rune('ring',bo,ri,Z,rad*1.26,t*.41,Gold,ring*.55)
  }
  if(storm>.001){
-   const count=quality===0?8:15;
+   const count=Seals.level()===0?8:15;
    for(let i=0;i<count;i++){
       const ang=tau*i/count+t*.311;
       const c=i%4===0?hot:i%3===0?violet:blue;
@@ -1358,7 +1377,7 @@ function thunderfield(phase,seconds,bo,portal,target,ri,fw,seal,sky,blast,rad,bo
  // Jagged, independently pulsing sky-to-earth leaders with a white core.
  const reach=max(ring,storm);
  if(reach>.001){
-   const n=quality===0?4:8;
+   const n=Seals.level()===0?4:8;
    function leader(from,to,side,main,alpha,seed,splits){
       const len=hypot(...add(to,from,-1)),count=splits?9:5;
       const row=f=>sin(seed+f*23.719)*.63+sin(seed*1.48-f*17.33)*.37;
@@ -1401,7 +1420,7 @@ function thunderfield(phase,seconds,bo,portal,target,ri,fw,seal,sky,blast,rad,bo
 
 function toggleWings(){
  const h=hero;if(h.cast>=0)return;
- h.meditating=false;if(!h.flying){takeFlight();h.wings=true}
+ Seals.flash(6);h.meditating=false;if(!h.flying){takeFlight(true);h.wings=true}
  else h.wings=!h.wings;
  h.drop=false;h.flash=.52;
 }
@@ -1425,7 +1444,8 @@ function blinkFlight(keys){
  if(L<1.2){h.notice='Có vật cản · Đổi hướng bay';h.noticeTime=1.22;return false}
  if(L<27.99)stop=add(stop,dir,-.41);
  h.meditating=false;h.wings=true;h.flash=.62;h.drop=false;h.launch=0;h.blink=0;h.cool=1.55;
- h.echo=start;h.p=stop;crossing(h);h.viewZ=stop[2];h.floor=surface(...stop);h.heading=Math.atan2(-dir[0],dir[1]);
+ Seals.flash(7);VFX.burst(h,'blink',start,stop);
+ h.echo=start;h.blinkEnd=stop.slice();h.p=stop;crossing(h);h.viewZ=stop[2];h.floor=surface(...stop);h.heading=Math.atan2(-dir[0],dir[1]);
  h.notice='Phong Lôi Sí  ·  '+Math.round(hypot(...add(stop,start,-1)))+' m';h.noticeTime=1.02;
  return true
 }
@@ -1440,6 +1460,7 @@ function wingsFX(h,t,body,root,rt,camUp,instance,glow,beam,rune,flare,bolt){
  for(const s of [-1,1]){
     const M=compose(body,at([s*.089,-.177,1.413]),sc(s,1,1),RZ(-.094-.237*k-.089*boost),RY(-flap+.081*k-1.66*(1-grow)),sc(grow));
     instance('feathers',M,Jade,storm,9);
+    VFX.wing(M,root,t,s,h,grow,instance,glow,beam);
     const rootGem=place(M,.436,-.62,.34);
     glow(rootGem,.792*grow,amber,.614+storm*.37);
     glow(rootGem,.289*grow,W,.74);
@@ -1474,7 +1495,7 @@ function wingsFX(h,t,body,root,rt,camUp,instance,glow,beam,rune,flare,bolt){
     }
  }
  if(h.blink>=0&&h.blink<.73){
-    const c=1-h.blink/.73,from=add(h.echo,Z,1),to=add(h.p,Z,1);
+    const c=(1-h.blink/.73)*.42,from=add(h.echo,Z,1),to=add(h.blinkEnd||h.p,Z,1);
     const dir=unit(add(to,from,-1)),lt=unit(cross(dir,Z)),vt=unit(cross(lt,dir));
     for(let j=0;j<15;j++){
        const phi=j*2.4+t*.94,offset=mul(add(mul(lt,cos(phi)),vt,sin(phi)),.5+(j%5)*.27);
@@ -2225,7 +2246,7 @@ function crossing(h){
  const swap=!offshore&&v>originLine+45?1:offshore&&v<originLine-45?-1:0;
  if(swap){
     const seen=new Set();
-    for(const p of [h.p,h.origin,h.from,h.echo,h.cutPos]){
+    for(const p of [h.p,h.origin,h.from,h.echo,h.blinkEnd,h.cutPos]){
       if(!p||seen.has(p))continue;
       seen.add(p);p[1]-=swap*oceanSpan
     }
@@ -3243,16 +3264,17 @@ function placeHero(i){
  hero={p:[x,y,z],yaw:heading,heading,tilt,zoom:i===0?7.1:i===33?13.38:i>=37?9:i===25?10.2:i===23?6.14:i>=25?5.54:4.85,air:+flying,flying,drop:false,launch:0,
  focus:0,meditating:false,ascent:0,wings:i===23,span:+(i===23),flash:0,rush:0,blink:-1,cool:0,noticeTime:0,step:0,run:0,attack:-1,cast:-1,floor,viewZ:z,place:i,origin:[x,y,z],castYaw:heading};
 }
-function takeFlight(){
+function takeFlight(fromWing=false){
  const h=hero;
  if(h.cast>=0)return;
+ if(!fromWing)Seals.flash(8);
  h.meditating=false;if(h.flying){h.drop=!h.drop;h.launch=0}
  else {h.flying=true;h.launch=.425;h.drop=false}
 }
 function castArray(){
  const h=hero;
  if(h.cast>=0)return;
- h.meditating=false;h.castTime=0;h.size=1.62+dao.stage*.078+market.player.tier*.0972;h.attack=-1;h.cast=0;h.castYaw=h.yaw;h.from=h.p.slice();h.origin=h.from.slice();
+ Seals.flash(10);h.meditating=false;h.castTime=0;h.size=1.62+dao.stage*.078+market.player.tier*.0972;h.attack=-1;h.cast=0;h.castYaw=h.yaw;h.from=h.p.slice();h.origin=h.from.slice();
  h.launch=0;h.drop=false;
  let amt=0;
  while(amt<7.56&&!barrier(h.p[0],h.p[1],h.p[2]+1.84+amt,h.p[2]+2.1+amt))amt+=.18;
@@ -3260,7 +3282,7 @@ function castArray(){
 }
 function slash(){
  if(hero.cast>=0||hero.attack>=0&&hero.attack<.48)return;
- hero.meditating=false;hero.attack=0;hero.cutPos=hero.p.slice();hero.cutYaw=hero.yaw;
+ Seals.flash(9);KiemTu.attack(hero);hero.meditating=false;hero.attack=0;hero.cutPos=hero.p.slice();hero.cutYaw=hero.yaw;
 }
 function turnBody(to,dt){
  const a=to-hero.heading;
@@ -3284,7 +3306,8 @@ function flyUp(dz){
  let z=min(462,max(offshore||p[1]>=northCape?.29:-53.45,p[2]+dz));
  if((offshore||p[1]>=northCape)&&dz<0)h.floor=surface(p[0],p[1],p[2]+.025);
  if(dz<0&&h.floor!==null&&z<=h.floor+.025){
-    z=h.floor+.021;h.drop=false;h.flying=false;h.wings=false;h.launch=0;
+    z=h.floor+.021;VFX.burst(h,'land',[p[0],p[1],z]);KiemTu.landing(h);
+    h.drop=false;h.flying=false;h.wings=false;h.launch=0;
  }else if(dz<0&&z<=-53.45)h.drop=false;
  p[2]=z;
 }
@@ -3292,7 +3315,8 @@ function moveHero(dt,keys,worldTime=0){
  if(!dt)return;
  const before=[hero.p[0],latitude(),hero.p[2]];
  walkOrFly(dt,keys,worldTime);
- Arts.update(hero);
+ Arts.update(hero);VFX.retire(hero);
+ KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
 }
 function walkOrFly(dt,keys,worldTime=0){
@@ -3378,15 +3402,21 @@ function heroCamera(aspect,light){
     const hub=place(angle,0,0,1.21),scale=h.size;
     const center=add(hub,add(blend(t1,t2,b),hub,-1),scale),ep=add(center,add(blend(close,far,b),blend(t1,t2,b),-1),1+.77*(scale-1));
     target=blend(target,center,k);eye=blend(eye,ep,k);
-    f+=(17.64-1.16*b-f)*k;
+    f+=(14.16-.74*b-f)*k;
     f*=1-k*(1-min(1,max(.62,aspect)/.998));
     light+=(.92-light)*curve(.12,1.22,5.23,6.39,a)*.89;
  }
  const spell=h.cast<0&&!h.inspect?Arts.mood(h):0;
  if(spell>.001){
-    eye=add(eye,vec(M,[1.1,-4.15,3.46]),spell);
-    target=add(target,vec(M,[0,2.6,.95]),spell);light+=(.53-light)*spell*.49;
+    eye=add(eye,vec(M,[3.7,-4.78,6.18]),spell);
+    target=add(target,vec(M,[0,4.37,1.05]),spell);light+=(.82-light)*spell*.69;
     f*=1-.157*spell
+ }
+ const selfCast=h.cast<0&&!h.inspect?(h.arts||[]).reduce((k,a)=>a.i<4?k:max(k,curve(0,.75,min(2.01,a.end-a.start-.87),a.end-a.start,clock-a.start)),0)*(1-spell):0;
+ if(selfCast>.001){
+    eye=add(eye,vec(M,[1.53,-1.89,2.98]),selfCast);
+    target=add(target,Z,.23*selfCast);f*=1-selfCast*.12;
+    light+=(.78-light)*selfCast*.49
  }
  const flow=Voyage.strength(h);
  if(flow>.001){
@@ -3441,8 +3471,12 @@ async function mainland(action){
 }
 
 async function preparePlayer(){
- const bytes=Highlands.enrich(Voyage.geometry(await inflateAsset('character'),shapes),shapes);
- heroProgram=program(...Highlands.shaders(...Voyage.shaders(knightV,knightF)));
+ let bytes=JadeMesh.enrich(Highlands.enrich(Voyage.geometry(await inflateAsset('character'),shapes),shapes),shapes);
+ if(new URLSearchParams(location.search).has('xuong')){
+   const studio=await import('./xuong.mjs?v=kiem-tu-1');
+   bytes=await studio.choose(bytes,shapes)
+ }
+ heroProgram=program(...KiemTu.shaders(...VFX.shaders(...Highlands.shaders(...Voyage.shaders(knightV,knightF)))));
  Voyage.setupFX();
  heroVao=gl.createVertexArray();gl.bindVertexArray(heroVao);
  const offset=new Uint32Array(bytes,0,1)[0];
@@ -3476,6 +3510,9 @@ function drawPlayer(eye,fx,aspect,light,ritual){
  gl.uniform2f(loc(pr,'lens'),fx,fx*aspect);gl.uniform4fv(loc(pr,'motion'),motion);
  gl.bindBuffer(gl.ARRAY_BUFFER,heroInstances);
  if(spine)gl.uniform3fv(loc(pr,'spine[0]'),spine);
+ if(!film)KiemTu.send(pr);
+ const anchor=film||!hero?O:hero.p;
+ gl.uniform4f(loc(pr,'shelter'),anchor[0],anchor[1],anchor[2]+1.06,ritual);
  if(Object.keys(guard).length)drawSet(guard);
  if(ritual>.02)gl.clear(gl.DEPTH_BUFFER_BIT);
  if(!film)drawSet(list);
@@ -3486,10 +3523,14 @@ function drawPlayer(eye,fx,aspect,light,ritual){
     const [part,name]=key.split('_');
 
     const low=quality===0||(offshore?seaScale<.88:landZoom<.88);
-    const trim=low||quality===1&&(!hero||!hero.inspect)&&['body','robe','lower1','lower-1','blade','tail'].includes(name);
+    const trim=(list!==guard&&hero&&!hero.inspect&&hypot(...add(eye,hero.p,-1))>10)||low||quality===1&&(!hero||!hero.inspect)&&['body','robe','lower1','lower-1','blade','tail'].includes(name);
     const lite=trim&&name!=='tide'&&name!=='sigil'&&name!=='ring'&&!(hero&&hero.inspect&&name==='head')&&shapes['econ'+name];
     const lowerCost=(!offshore&&list===guard&&(low||quality===1&&!name.startsWith('visage'))||low&&['line','thunder','comet','helix'].includes(name))&&shapes['light'+name];
     const [offset,size]=lowerCost||lite||shapes[name];
+    if(off+instances.length>heroBatch.length){
+       const grown=new Float32Array(Math.max(heroBatch.length*2,off+instances.length));
+       grown.set(heroBatch);heroBatch=grown;gl.bufferData(gl.ARRAY_BUFFER,heroBatch.byteLength,gl.DYNAMIC_DRAW)
+    }
     heroBatch.set(instances,off);
     batches.push([Number(part),offset,size,off,instances.length/16]);off+=instances.length
  }
@@ -3914,7 +3955,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)savePath()}
 let lastHudAt=-1,hudOwner=null,lastCast=false;
 function hud(){
  if(hero===hudOwner&&playing&&lastMap!==-Infinity&&!hero.noticeTime&&hero.cast<0&&!lastCast&&clock-lastHudAt>=0&&clock-lastHudAt<.06)return;
- lastHudAt=clock;hudOwner=hero;lastCast=hero.cast>=0;Arts.refresh(hero);
+ lastHudAt=clock;hudOwner=hero;lastCast=hero.cast>=0;Arts.refresh(hero);Seals.refresh(hero);
  if(!bookPanel.hidden)renderBook();
  const h=hero,casting=h.cast>=0;
  const txt=(q,v)=>{const el=$(q);if(el.textContent!==v)el.textContent=v};
@@ -3931,7 +3972,7 @@ function hud(){
  document.body.classList.toggle('casting',casting);
  $('#fly').setAttribute('aria-label',flight+' (Space)');
  txt('#wingName',Voyage.strength(h)>.68?'Độn quang':h.wings?'Thu cánh':'Phong Lôi Sí');
- txt('#blinkName',h.cool>0?h.cool.toFixed(1)+' s':'Dịch chuyển');
+ txt('#blinkName','Dịch chuyển');
  $('#wings').classList.toggle('enabled',!!h.wings);
  $('#blink').classList.toggle('dim',h.cool>0||!h.flying);
  const msg=h.watch?'Đang bay cùng Thanh Long · Di chuyển để rời':h.noticeTime>0?h.notice:!dao.saveOK?'Tu vi chỉ được giữ trong lần mở này':'';
@@ -4101,7 +4142,8 @@ function showVisitors(eye,fx,aspect){
  const allow=bookPanel.hidden&&hero.cast<0&&!hero.inspect&&!hero.watch;
  const seen=[];
  const product=(p,v)=>p[0]*v[0]+p[1]*v[1]+p[2]*v[2];
- if(allow){
+ const focusOnSpell=hero.attack>=0||hero.blink>=0||hero.arts?.some(a=>clock-a.start<Math.min(3.6,a.end-a.start));
+ if(allow&&!focusOnSpell){
     nameTags.sort((a,b)=>a.dst-b.dst);
     const width=innerWidth>610?168:133;
     for(const {npc,feet,i,plan} of nameTags){
@@ -4417,5 +4459,5 @@ async function init(){
    }
  }
 }
-Arts.install();
+Arts.install();Seals.install();
 window.addEventListener('DOMContentLoaded',init);
