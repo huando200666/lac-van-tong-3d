@@ -349,7 +349,7 @@ out vec2 uv;
 void main(){uv=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(uv,1.,1.);}`;
 const skyF=`#version 300 es
 precision highp float;
-uniform float night,ritual;
+uniform float night,ritual,seaHaze;
 in vec2 uv;uniform float time,wind;
 out vec4 frag;
 
@@ -407,6 +407,10 @@ void main(){
     sunrise+=halo*(.414*pow(max(w,0.),14.)+.448*pow(max(w,0.),220.));
     sunrise+=vec3(1.,.957,.85)*smoothstep(.99949,.99971,w);
     frag.rgb=mix(frag.rgb,mix(sunrise,blue,smoothstep(.49,1.,night)),high);
+ }
+ if(seaHaze>0.){
+    vec3 horizon=mix(mix(vec3(.815,.897,.975),vec3(.105,.176,.32),night),vec3(.912,.644,.512),.66*dusk);
+    frag.rgb=mix(frag.rgb,horizon,seaHaze*(1.-smoothstep(-.001,.079,v.z)));
  }
  frag.rgb*=mix(vec3(1.),vec3(.42,.55,.64),ritual);
 }`;
@@ -792,10 +796,15 @@ function direct(p,k,v=Y){
 const Jade=[.085,.99,.628],Mint=[.42,1,.77],Gold=[1,.66,.163],W=[.85,1,.91],Ice=[.16,.69,1],Ink=[.016,.04,.076];
 const lit=(col,amount)=>[...col,amount];
 function pose(hero,t,eye,rt,camUp,sunlight,wind){
- let list={},scaleCast=1,centerCast;
+ let list={},scaleCast=1,centerCast,shrink=0;
  function instance(name,m,c=Jade,a=0,mode=0){
     if((mode===2||mode===3)&&a<.0001)return;
     if(scaleCast>1)m=[mul(m[0],scaleCast),mul(m[1],scaleCast),mul(m[2],scaleCast),add(centerCast,add(m[3],centerCast,-1),scaleCast)];
+    if(shrink>0){
+      const k=1-shrink,p=add(hero.p,Z,1.15);
+      m=[mul(m[0],k),mul(m[1],k),mul(m[2],k),blend(m[3],p,shrink)];
+      if(mode===2||mode===3)a*=k
+    }
     const key=mode+'_'+name;
     if(!list[key])list[key]=[];
     list[key].push(...m[0],...m[1],...m[2],...m[3],c[0],c[1],c[2],a);
@@ -814,12 +823,13 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     instance(name,compose([bx,by,cross(bx,by),p],RZ(th),sc(rad)),c,a,2)
  }
  const spine=offshore||eye[1]>353?null:guardian(t,hero,eye,instance,glow,rune,beam);
- if(!film)openSea(t,hero,eye,instance,glow,rune,beam);
+ if(!film){openSea(t,hero,eye,instance,glow,rune,beam);Voyage.sceneObjects(t,hero,eye,instance,glow,rune,beam)}
  if(offshore&&eye[1]+oceanSpan>=3370)seaScene(t,hero,eye,instance,glow,rune,beam,bolt);
  else if(!offshore&&eye[1]<360)sectPeople(t,hero,eye,instance,glow,rune,beam,bolt);
  else {nearest=null;nameTags.length=0}
  const guard=list;list={};
- if(!hero)return {list,guard,spine,motion:[t,0,wind,sunlight]};
+ if(hero)shrink=smooth(.06,.93,Voyage.strength(hero));
+ if(!hero||shrink>.995)return {list,guard,spine,motion:[t,0,wind,sunlight]};
  function flare(p,r,v,theta,c=Gold){
     if(v<=.001)return;
     instance('star',compose([rt,camUp,Z,p],RZ(theta),sc(r,r*.76,r)),c,v,2);
@@ -3148,6 +3158,12 @@ function flyUp(dz){
  p[2]=z;
 }
 function moveHero(dt,keys,worldTime=0){
+ if(!dt)return;
+ const before=[hero.p[0],latitude(),hero.p[2]];
+ walkOrFly(dt,keys,worldTime);
+ Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
+}
+function walkOrFly(dt,keys,worldTime=0){
  if(hero.watch){followDragon(worldTime);return}
  if(!dt)return;
  const h=hero,p=h.p;
@@ -3234,6 +3250,12 @@ function heroCamera(aspect,light){
     f*=1-k*(1-min(1,max(.62,aspect)/.998));
     light+=(.92-light)*curve(.12,1.22,5.23,6.39,a)*.89;
  }
+ const flow=Voyage.strength(h);
+ if(flow>.001){
+    eye=add(eye,vec(M,[1.86*min(1,aspect),-5.5*cos(h.tilt),2.7+3.1*sin(h.tilt)]),flow);
+    target[2]+=.34*flow;
+    f*=1-.105*flow
+ }
  const open=curve(.06,.96,5.58,6.36,h.cast);
  const guarded=blend(safeCamera(anchor,eye),eye,open),ratio=hypot(...add(guarded,anchor,-1))/hypot(...add(eye,anchor,-1));
  if(ratio<.995){
@@ -3281,8 +3303,9 @@ async function mainland(action){
 }
 
 async function preparePlayer(){
- const bytes=await inflateAsset('character');
- heroProgram=program(knightV,knightF);
+ const bytes=Voyage.geometry(await inflateAsset('character'),shapes);
+ heroProgram=program(...Voyage.shaders(knightV,knightF));
+ Voyage.setupFX();
  heroVao=gl.createVertexArray();gl.bindVertexArray(heroVao);
  const offset=new Uint32Array(bytes,0,1)[0];
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
@@ -3293,7 +3316,7 @@ async function preparePlayer(){
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint8Array(bytes,offset+4),gl.STATIC_DRAW);
  heroInstances=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,heroInstances);
- heroBatch=new Float32Array(49152);
+ heroBatch=new Float32Array(65536);
  gl.bufferData(gl.ARRAY_BUFFER,heroBatch.byteLength,gl.DYNAMIC_DRAW);
  for(let j=3;j<8;j++){
     gl.enableVertexAttribArray(j);gl.vertexAttribDivisor(j,1)
@@ -3397,10 +3420,15 @@ function render(now=performance.now()){
    gl.uniform1f(loc(p,'night'),tone);gl.uniform1f(loc(p,'ritual'),ritual);
    for(const [name,v] of Object.entries({eye,forward,right,up}))gl.uniform3fv(loc(p,name),v);
    gl.uniform2f(loc(p,'lens'),fx,fx*aspect);
-   if(p===sky)gl.drawArrays(gl.TRIANGLES,0,3);
+   if(p===sky){
+     const haze=film?0:offshore?1:smooth(5,186,eye[1]);
+     gl.uniform1f(loc(sky,'seaHaze'),haze);
+     gl.drawArrays(gl.TRIANGLES,0,3)
+   }
    else world(eye,w,h,fx);
  }
- drawPlayer(eye,fx,aspect,tone,ritual);if(!film)showVisitors(eye,fx,aspect);
+ drawPlayer(eye,fx,aspect,tone,ritual);
+ if(!film){Voyage.lights(eye,fx,aspect,tone);showVisitors(eye,fx,aspect)}
  if((playing||moveKeys.size||night!==desired)&&!document.hidden)redraw();
 }
 views.push(['Thanh Long',[-18,-189,18],[0,-110,32],21,.29]);
@@ -3518,7 +3546,7 @@ $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():docume
 if(!document.fullscreenEnabled)$('#fs').style.display='none';
 
 if(navigator.maxTouchPoints)
- $('#hint').innerHTML='<b>Nguyên Anh · Thanh Trúc Phong Kiếm</b><br>Kéo cần trái để di chuyển, kéo xa để tăng tốc. Vuốt trên cảnh để xoay góc nhìn. Chụm hoặc tách hai ngón để thu phóng.<br>Chạm <b>Cất cánh</b> hoặc <b>Hạ cánh</b>. Giữ mũi tên để đổi độ cao. Chọn <b>Phong Lôi Sí</b> để tăng tốc, chạm <b>Dịch chuyển</b> để lướt xa. Chọn <b>Tu sĩ</b> để về Vân Đài, chạm <b>Trò chuyện</b> khi đến gần.<br>Chạm thanh tu vi để nhập định hoặc đột phá. Vân Đài và chính điện giúp tụ linh nhanh gấp đôi.<br>Chạm <b>Đại Canh Kiếm Trận</b> để triệu hồi 72 phi kiếm. Chọn <b>Thanh Long</b> để gặp linh thú. Bay gần rồng để mở kết giới. Chạm vào <b>Nguyên Anh</b> để ngắm nhân vật.';
+ $('#hint').innerHTML='<b>Nguyên Anh · Thanh Trúc Phong Kiếm</b><br>Kéo cần trái để di chuyển. Đẩy hết cần khi bay để hóa độn quang. Trên bản đồ nhỏ, thuyền xanh là phi thuyền, mặt đỏ là hải thú. Vuốt trên cảnh để xoay góc nhìn. Chụm hoặc tách hai ngón để thu phóng.<br>Chạm <b>Cất cánh</b> hoặc <b>Hạ cánh</b>. Giữ mũi tên để đổi độ cao. Chọn <b>Phong Lôi Sí</b> để tăng tốc, chạm <b>Dịch chuyển</b> để lướt xa. Chọn <b>Tu sĩ</b> để về Vân Đài, chạm <b>Trò chuyện</b> khi đến gần.<br>Chạm thanh tu vi để nhập định hoặc đột phá. Vân Đài và chính điện giúp tụ linh nhanh gấp đôi.<br>Chạm <b>Đại Canh Kiếm Trận</b> để triệu hồi 72 phi kiếm. Chọn <b>Thanh Long</b> để gặp linh thú. Bay gần rồng để mở kết giới. Chạm vào <b>Nguyên Anh</b> để ngắm nhân vật.';
 const chartButton=$('#chartButton'),seaMap=$('#seaMap'),galleryPanel=$('#gallery');
 let chartView=false;
 const chartLabels=['Cửa biển','Bến cảng','Thủy phố','Thiên Lam','Tinh Cung','Vạn Pháp','Ma nhai','Tinh đảo','Hư Thiên Điện','Tam Quan','Vân Kiều','Hư Thiên Đỉnh','Thành ngược','Nguyệt Nha','Đào Hoa','Hải Môn','Lưu Ly','Huyền Kình'];
@@ -3684,6 +3712,7 @@ function updateCompass(){
    g.save();g.translate(u,-v);g.scale(1/scale,1/scale);g.rotate(.785);
    g.fillStyle='#14383c';rect(0,0,6.7,6.7);g.fillStyle='#f7d687';rect(0,0,4.2,4.2);g.restore()
  }
+ Voyage.paintTraffic(g,x,lat,scale,r,clock);
  g.restore();g.lineWidth=1.3;circle(0,0,69.5,'#0000','#e3c17b');
  for(let i=0;i<48;i++){
    g.rotate(Math.PI/24);g.fillStyle=i%3?'#f1deac77':'#ffe0a0';rect(0,-66.4,i%3?.64:1.35,i%3?2.3:4.3)
@@ -3756,7 +3785,7 @@ function hud(){
  txt('#skillTitle',casting?phase:'Đại Canh Kiếm Trận');
  document.body.classList.toggle('casting',casting);
  $('#fly').setAttribute('aria-label',flight+' (Space)');
- txt('#wingName',h.wings?'Thu cánh':'Phong Lôi Sí');
+ txt('#wingName',Voyage.strength(h)>.68?'Độn quang':h.wings?'Thu cánh':'Phong Lôi Sí');
  txt('#blinkName',h.cool>0?h.cool.toFixed(1)+' s':'Dịch chuyển');
  $('#wings').classList.toggle('enabled',!!h.wings);
  $('#blink').classList.toggle('dim',h.cool>0||!h.flying);
@@ -4229,7 +4258,7 @@ async function init(){
   $('#load small').textContent='Đang dựng núi và mở hải trình…';
   prepareTerrain(grid);setup(landData);makeShadow();makeMirror();landReady=true;
   ready=true;goto(0);
-  Object.assign(hero,{p:[0,-135,96],origin:[0,-135,96],heading:0,yaw:0,viewZ:96,zoom:7.1,tilt:.49,notice:navigator.maxTouchPoints?'Đẩy cần về trước · Chạm tên đích để xoay hướng':'W · Bay thẳng    X · Mở cánh    Shift · Tăng tốc    O · Định hướng',noticeTime:6});
+  Object.assign(hero,{p:[0,-135,96],origin:[0,-135,96],heading:0,yaw:0,viewZ:96,zoom:7.1,tilt:.49,notice:navigator.maxTouchPoints?'Đẩy hết cần để hóa độn quang · Chạm tên đích để xoay hướng':'W · Bay    X · Mở cánh    Shift · Hóa độn quang    O · Định hướng',noticeTime:6});
   lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
  }catch(e){console.warn(e);fallback();
    if(gl&&window.DecompressionStream){

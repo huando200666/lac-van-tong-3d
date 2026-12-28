@@ -39,6 +39,14 @@ Chọn **Tam Quan** trong **Địa điểm** để đi bộ lên bốn đoạn c
 
 Hải đồ có ba chế độ xem gồm Toàn vùng, Trung tâm và Hư Thiên Điện. Ngoài khơi có Bến Nguyệt Nha, Đảo Đào Hoa, Hải Môn, quần đảo Lưu Ly và Vịnh Huyền Kình. Các tên phụ và cơ chế khai ấn là phần sáng tạo của bản game này.
 
+## Độn quang, phi thuyền và hải thú
+
+Khi bay nhanh, nhân vật hóa thành tia sáng có đuôi bám theo đường bay. Giữ **Shift** khi bay hoặc đẩy cần ảo hết về phía trước. Mở **Phong Lôi Sí** để chuyển từ vệt xanh lam sang xanh ngọc pha vàng. Giảm tốc để hiện lại nhân vật. Khi tăng tốc dọc tuyến tháp sáng ở độ cao trên 66 m, bạn có thể gặp một nhóm tu sĩ vượt lên.
+
+- Biểu tượng thuyền xanh nhạt trên bản đồ nhỏ chỉ vị trí và hướng của phi thuyền. Mười chiếc bay tuần hoàn giữa hai bờ, thường ở độ cao 110–160 m. Để bay cùng thuyền, nhả **Shift** khi tới gần.
+- Mặt đỏ có sừng đánh dấu hải thú. Gần đôi tháp cuối, nhìn sang phải để tìm Bích Hải Giao Long. Từ Vịnh Huyền Kình, bay về phía Thiên Tinh Thành để gặp Tử Ma Chương và Lôi Dực Côn.
+- Các sinh vật và phi thuyền là cảnh động của bản khám phá. Chưa có chiến đấu với hải thú hoặc cơ chế lên tàu.
+
 ## Các cuộc gặp
 
 - Bến cảng có Lăng Ngọc Linh.
@@ -47,7 +55,7 @@ Hải đồ có ba chế độ xem gồm Toàn vùng, Trung tâm và Hư Thiên 
 
 ## Chạy bản web
 
-Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html và game.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, tải khi khởi động cùng nhân vật và địa hình. Việc vượt biển không yêu cầu tải lại trang.
+Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html, game.js và voyage.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, tải khi khởi động cùng nhân vật và địa hình. Việc vượt biển không yêu cầu tải lại trang.
 
 Có thể thử bằng lệnh `python -m http.server 8000` trong thư mục này rồi mở http://localhost:8000/. Trên GitHub Pages, chọn **Deploy from a branch**, nhánh `gh-pages` và thư mục `/(root)` làm nguồn xuất bản. Khi phát hành bản mới, cập nhật nhánh `gh-pages` từ `main`.
 
