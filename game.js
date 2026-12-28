@@ -500,7 +500,7 @@ function submitTiles(n){
     multiDraw.multiDrawElementsWEBGL(gl.TRIANGLES,batchSizes,0,gl.UNSIGNED_INT,batchOffsets,0,n);
  }else for(let j=0;j<n;j++)gl.drawElementsInstanced(gl.TRIANGLES,batchSizes[j],gl.UNSIGNED_INT,batchOffsets[j],1)
 }
-let scene,depthScene,sky,shadow,selected=0,aim=[0,0,0],dist=0,yaw=0,pitch=0,lens=1,right,up,forward,frame=0,ready=false;
+let liteScene,normalScene,scene,depthScene,sky,shadow,selected=0,aim=[0,0,0],dist=0,yaw=0,pitch=0,lens=1,right,up,forward,frame=0,ready=false;
 const uniforms=new WeakMap();
 function loc(p,x){if(!uniforms.has(p))uniforms.set(p,{});const u=uniforms.get(p);if(!(x in u))u[x]=gl.getUniformLocation(p,x);return u[x]}
 function setup(a){
@@ -708,11 +708,12 @@ function drawGeo(pass){
       if(approx>[49,83,142][quality]**2)b=3;
     }
     if(quality===0&&levels.length===4&&approx>4900)b=3;
+    if(id===-1&&quality===0){if(approx>441)b=Math.max(2,b);if(approx>1225)b=3}
     if(!reflected)box.band=b;
     const feature=levels.length===1;
 
     const cutoff=startFar*(box.distant ? .962 : 1.04);
-    const far=box.farCount!==undefined&&approx>cutoff*cutoff&&(b===3||feature);
+    const far=box.farCount!==undefined&&approx>(quality===0&&id===-1?cutoff*cutoff*.46:cutoff*cutoff)&&(b===3||feature);
     if(!reflected)box.distant=far;
     const size=far?box.farCount:box[6+b],offset=far?box.farStart:box.slot[b];
     if(!size)continue;
@@ -723,7 +724,7 @@ function drawGeo(pass){
     total+=size;triangles+=size/3
    }
    if(total){batchSizes[ranges]=total;batchOffsets[ranges++]=start*4}
-   submitTiles(ranges);
+   VisibleGeometry.submit(entry,ranges);
   }else{
    const m=id===-50?(focus[2]>25||focus[1]>-98?3:2-quality):0;
    const size=levels?levels[m]:e;
@@ -739,17 +740,17 @@ function world(eye,w,h,fx){if(offshore||eye[1]>833||abs(eye[0])>700||eye[1]< -84
  gl.uniform1i(loc(scene,'preset'),quality);
  const range=graphicsProfiles[quality].range;
  const lake=Math.hypot(eye[0]+96,eye[1]+39,eye[2]-13);
- const reflect=landZoom>.82&&eye[2]>13.1&&lake<range&&visible([-96,-39,13,44,35,1],0,false);
+ const reflect=scene!==liteScene&&landZoom>.82&&eye[2]>13.1&&lake<range&&visible([-96,-39,13,44,35,1],0,false);
  gl.uniform2f(loc(scene,'viewport'),w,h);
  gl.uniform1f(loc(scene,'lakeOn'),reflect?Math.min(1,(range-lake)/16):0);
- if(reflect&&(!lastReflection||!playing||clock-lastReflection>[.091,.055,.028][quality]||clock<lastReflection)){
+ if(reflect&&(!lastReflection||!playing||clock-lastReflection>[.091,.055,.028,.02][quality]||clock<lastReflection)){
    lastReflection=clock;
    makeMirror();
    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
    gl.bindFramebuffer(gl.FRAMEBUFFER,mirrorFbo);gl.viewport(0,0,mw,mh);
    gl.clearColor(.72-.58*night,.85-.64*night,.94-.52*night,1);
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);drawGeo(2);
-   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,mirror);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,Cinema.target);gl.bindTexture(gl.TEXTURE_2D,mirror);
    gl.viewport(0,0,w,h)
  }
  drawGeo(0)
@@ -777,7 +778,7 @@ let strength=levels[mode],filmTime=0;
 
 function setAtmosphere(pr){
  gl.uniform1f(loc(pr,'time'),film?filmTime:clock);
- gl.uniform1f(loc(pr,'wind'),strength);
+ gl.uniform1f(loc(pr,'wind'),strength*Frontier.climate()[2]);SilkRoad.bind(pr);
 }
 function viewAt(eye,target,f){
  aim=target.slice();
@@ -3593,6 +3594,7 @@ function render(now=performance.now()){
  }
  w=gl.drawingBufferWidth||w;h=gl.drawingBufferHeight||h;
  if(!w||!h)return;
+ Cinema.begin(w,h);
  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  let tone=night,ritual=0;
  if(!film){
@@ -3608,6 +3610,7 @@ function render(now=performance.now()){
  if(film&&aspect<.9)fx*=1.16;
  if(!film)fx=lens*1.77778/Math.max(.62,aspect);
  frustum(eye,fx,fx*aspect);
+ scene=!film&&quality===0?liteScene:normalScene;
  for(const p of [scene,sky]){
    gl.useProgram(p);setAtmosphere(p);
    gl.uniform1f(loc(p,'night'),tone);gl.uniform1f(loc(p,'ritual'),ritual);
@@ -3624,6 +3627,7 @@ function render(now=performance.now()){
  if(!film)Frontier.draw(eye,fx,aspect,tone);
  drawPlayer(eye,fx,aspect,tone,ritual);
  if(!film){Voyage.lights(eye,fx,aspect,tone);showVisitors(eye,fx,aspect)}
+ Cinema.resolve(fx,aspect,tone,ritual);
  if((playing||moveKeys.size||night!==desired)&&!document.hidden)redraw();
 }
 views.push(['Thanh Long',[-18,-189,18],[0,-110,32],21,.29]);
@@ -4460,7 +4464,8 @@ async function init(){
  try{
   if(!gl||!window.DecompressionStream)throw Error('WebGL 2');
   SkyVault.set(chosenQuality);
-  scene=program(vs,fs);sky=program(skyV,skyF);
+  normalScene=scene=program(vs,SilkRoad.mainland(fs));sky=program(skyV,SilkRoad.heavens(skyF));
+  liteScene=program(vs,ValleyLite(fs));
   depthScene=program(vs,'#version 300 es\nprecision highp float;out vec4 frag;void main(){frag=vec4(1.);}');
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   maxDimension=Math.min(3840,gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
@@ -4468,7 +4473,7 @@ async function init(){
 
   const [_,landData,grid]=await Promise.all([preparePlayer(),inflateAsset('data'),inflateAsset('terrain')]);
   $('#load small').textContent='Đang dựng núi và mở hải trình…';
-  Landscape.textures(gl,[scene,sky,heroProgram]);
+  Landscape.textures(gl,[scene,sky,heroProgram,liteScene]);
   prepareTerrain(grid);setup(landData);makeShadow();makeMirror();landReady=true;
   ready=true;goto(0);
   Object.assign(hero,{p:[34,-135,42],origin:[34,-135,42],heading:.206,yaw:.206,viewZ:42,zoom:10.8,tilt:.19,notice:navigator.maxTouchPoints?'Đẩy hết cần để hóa độn quang · Chạm tên đích để xoay hướng':'W · Bay    X · Mở cánh    Shift · Hóa độn quang    O · Định hướng',noticeTime:6});

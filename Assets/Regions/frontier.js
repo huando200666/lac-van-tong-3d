@@ -18,16 +18,33 @@ const Frontier=(()=>{
  const day=t=>.055+.925*RangeLand.s(.15,-.65,cos(t*.0097-1.64));
  const sun=()=>film||lightMode?[-.789,.512,.324]:unit([sin(light()),.52,.34+.44*cos(light())]);
  const skies=['Trong','Mây','Mưa','Sương','Giông','Gió','Tuyết'];
+ const skiesByZone=[
+   [0,1,3,0,2,0,1,0,4,0],[0,1,5,0,2,3,1,0,4,0],[0,5,0,0,1,5,0,2,5,0],
+   [0,5,0,3,0,5,2,0,1,0],[0,1,3,5,0,4,1,0,2,0],[0,1,2,0,1,0,3,0,2,0],
+   [0,1,0,2,0,1,0,0,4,0],[0,0,1,2,0,1,0,0,4,0],[0,1,6,3,0,6,0,1,3,0],
+   [3,1,4,0,3,1,0,6,3,0],[0,1,3,6,0,2,0,1,6,0],[0,0,5,0,4,5,0,1,0,0],
+   [0,1,0,3,0,1,2,0,4,0],[0,1,4,0,5,1,2,0,4,0],[1,3,0,6,1,0,1,0,3,1]
+ ];
+ const humidity=[0,.14,.59,1,.75,.05,.45],coverages=[0,1,.98,.83,1.46,.24,.62];
+ function belt(){return idx>=0?idx:offshore&&hero?.p[1]>305?14:offshore||atSea()?13:12}
+ function forecast(shift=0){return skiesByZone[belt()][(floor(clock/58)+shift+10)%10]}
+ function transition(list){
+    if(opt.weather>=0)return list[opt.weather];
+    const a=RangeLand.s(0,5,clock%58),b=list[forecast(-1)];return b+(list[forecast()]-b)*a
+ }
+ function climate(){
+    if(film)return [0,0,1,0];
+    return [transition(humidity),weather()===4?max(0,cos(clock*1.1))**125:0,transition([1,1.12,1.41,.6,1.82,2.3,1.16]),weather()]
+ }
  function weather(){
    if(opt.weather>=0)return opt.weather;
-   const k=floor(clock/58);
-   return [0,idx===2?5:1,0,idx===8?6:3,0,1,2,0,4,0][k%10]||0
+   return forecast()
  }
- function cover(){return ([0,1,.98,.83,1.46,.24,.62][weather()])*(opt.clouds??1)}
+ function cover(){return transition(coverages)*(opt.clouds??1)}
  function draw(eye,fx,aspect,tone){
    if(!loaded||eye[0]<170)return;
-   const q=chosenQuality,w=weather(),wet=[0,.14,.59,1,.75,.05,.45][w];
-   EastView.draw(eye,fx,aspect,tone,{q,wet,clouds:(opt.clouds??1)*(.67+.26*wet),water:opt.water??1,storm:w===4?max(0,cos(clock*1.1))**95:0,sun:sun(),gust:(w===5?2.8:1)*strength,grade:opt.grade??1,shadow:opt.shadow??(q!==0),grass:opt.grass??[.15,.55,1,1.55][q],distance:[470,652,826,1070][q]*(opt.distance??1)*max(.78,landZoom)})
+   const q=chosenQuality,w=weather(),wet=climate()[0];
+   EastView.draw(eye,fx,aspect,tone,{q,wet,clouds:(opt.clouds??1)*(.67+.26*wet),water:opt.water??1,storm:w===4?max(0,cos(clock*1.1))**95:0,sun:sun(),gust:climate()[2]*strength,grade:opt.grade??1,shadow:opt.shadow??(q!==0),grass:opt.grass??[.15,.55,1,1.55][q],distance:[470,652,826,1070][q]*(opt.distance??1)*max(.78,landZoom)})
  }
  const tags=['dong-linh','bien-canh','mo-lan','thanh-dien','thien-mon','ngoai-thanh','hoang-thanh','dai-tan','thien-van','bi-canh','linh-thu','vo-danh'];
  function setPosition(x,y,z,tilt){
@@ -147,8 +164,17 @@ const Frontier=(()=>{
    }
  }
  function people(t,h,eye,instance,glow,rune,beam){
-   if(!loaded||h.p[0]<edge||offshore)return;
    const [x,y,z]=h.p,level=opt.fx??[.34,.67,1,1.2][chosenQuality];
+   const w=weather(),rain=w===2||w===4;
+   if(rain||w===6||idx===2||idx===7||idx===8||w===5||(!offshore&&idx<0&&night>.65)){
+      for(let j=0;j<(rain?118:46)*level;j++){
+        let a=j*13.23,u=floor(x/18)*18+22*sin(a)+4*cos(t+a),v=floor(y/19)*19+26*cos(a*3.1)+5*sin(t+a);
+        const p=[u,v,z+19-((rain?t*21:t*1.2)+j*17)%23];
+        if(rain)beam(p,add(p,[.18*climate()[2],.05,-1.2],1),.018,W,.28);
+        else glow(p,.09,idx===7?[1,.52,.58]:w===6?W:night>.65?[.98,1,.51]:Gold,.69,true)
+      }
+   }
+   if(!loaded||h.p[0]<edge||offshore)return;
    for(const a of actors){
       if(a.model!=='person'||hypot(a.x-x,a.y-y,a.z-z)>95)continue;
       let q=t*.41+a.x*.73,u=a.x+(a.walk?2.7*cos(q):0),v=a.y+(a.walk?2.7*sin(q):0);
@@ -181,15 +207,7 @@ const Frontier=(()=>{
         glow(sum(p,[r*cos(v),r*sin(v),(t*2+j*13)%10]),.16+flash*.3,j%2?Mint:Gold,.83,true)
       }
    }
-   const w=weather(),rain=w===2||w===4;
-   if(rain||w===6||idx===2||idx===7||idx===8){
-      for(let j=0;j<(rain?118:46)*level;j++){
-        let a=j*13.23,u=floor(x/18)*18+22*sin(a)+4*cos(t+a),v=floor(y/19)*19+26*cos(a*3.1)+5*sin(t+a);
-        const p=[u,v,z+19-((rain?t*21:t*1.2)+j*17)%23];
-        if(rain)beam(p,add(p,[.18,.05,-1.2],1),.018,W,.28);
-        else glow(p,.09,idx===7?[1,.52,.58]:w===6?W:Gold,.69,true)
-      }
-   }
+
  }
  function eyeRight(){return right}
  let prompt;
@@ -369,5 +387,5 @@ const Frontier=(()=>{
     const hint='Gợi ý '+graphicsProfiles[q].label+(count>=4?' · đo trong game':' · theo thiết bị');
     if($('#suggest').textContent!==hint)$('#suggest').textContent=hint
  }
- return {recommend,ready,start,tick,preview,action,draw,region,people,animals,mini,cancel,aim,bearing,day,sun,cover,gone,get target(){return target},get resolution(){return opt.resolution??1}}
+ return {climate,weather,get settings(){return opt},recommend,ready,start,tick,preview,action,draw,region,people,animals,mini,cancel,aim,bearing,day,sun,cover,gone,get target(){return target},get resolution(){return opt.resolution??1}}
 })();

@@ -165,7 +165,7 @@ const EastView=(()=>{
  }
  function ready(){
    Provinces.init();
-   if(!shader)shader=program(V,F);
+   if(!shader)shader=program(V,SilkRoad.east(F));
    for(const path of ['Terrain/mount','Vegetation/forest','Architecture/gong','Architecture/dian','Architecture/steppe','Characters/fauna']){
      if(!jobs.has(path))jobs.set(path,(async()=>{
        importKit(await SkyVault.gltf(path+'.glb.gz'))
@@ -175,6 +175,16 @@ const EastView=(()=>{
  }
  const n=chunk/step,inds=[];
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){let k=i+(n+1)*j;inds.push(k,k+1,k+n+2,k,k+n+2,k+n+1)}
+ // Keep the fine perimeter of every distant patch. Border fans match both resolutions.
+ const fine=inds.length;
+ for(let j=0;j<n;j+=2)for(let i=0;i<n;i+=2){
+   const a=i+(n+1)*j,b=a+2,d=a+(n+1)*2,c=d+2;
+   if(i&&j&&j<n-2&&i<n-2)inds.push(a,b,c,a,c,d);
+   else{
+     const edge=[a,...(!j?[a+1]:[]),b,...(i===n-2?[b+n+1]:[]),c,...(j===n-2?[d+1]:[]),d,...(!i?[a+n+1]:[]),a];
+     for(let k=1;k<edge.length;k++)inds.push(a+n+2,edge[k-1],edge[k])
+   }
+ }
  let ebo;
  const mesh=new Float32Array((n+1)**2*9);
  function tile(x,y){
@@ -262,7 +272,7 @@ const EastView=(()=>{
        lightFbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,lightFbo);
        gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,depthTexture,0);
        gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
-       gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+       gl.bindFramebuffer(gl.FRAMEBUFFER,Cinema.target)
     }
     gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,null);
     gl.uniform1i(loc(shader,'shadowDepth'),7);uniform('shadowPower',+options.shadow);
@@ -279,7 +289,7 @@ const EastView=(()=>{
         gl.bufferData(gl.ARRAY_BUFFER,m.data.subarray(0,m.n*11),gl.DYNAMIC_DRAW);
         gl.drawElementsInstanced(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0,m.n);m.upload=stamp
       }
-      gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+      gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,Cinema.target);
       gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);uniform('pass',0)
     }
     gl.bindTexture(gl.TEXTURE_2D,depthTexture);gl.activeTexture(gl.TEXTURE0)
@@ -289,7 +299,7 @@ const EastView=(()=>{
    stamp++;settings=options;offset=offshore?oceanSpan:0;
    const [x,b,z]=eye,y=b+offset;
    eyePos=[x,y,z];range=options.distance;
-   gl.useProgram(shader);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
+   gl.useProgram(shader);SilkRoad.bind(shader);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
    const uniform=(k,...args)=>gl['uniform'+args.length+'f'](loc(shader,k),...args);
    for(const [key,u] of Object.entries({eye:eyePos,right,forward,up,sun:options.sun}))uniform(key,...u);
    for(const [key,u] of Object.entries({t:clock,gust:options.gust,wet:options.wet,night:tone,cloud:options.clouds,flow:options.water,grade:options.grade,storm:options.storm,farZ:range}))uniform(key,u);
@@ -305,8 +315,13 @@ const EastView=(()=>{
      const d=hypot(x-a-80,y-v-80);
      if(d>range+114||!seen(a+80,v+80,118,81,212))continue;
      const obj=tile(a,v);
-     tiles.push(obj);
+     obj.coarse=d>225+options.q*49;tiles.push(obj);
      landscape(a,v,d)
+   }
+   if(hero?.flying){
+     const ahead=range+chunk*.86;
+     const a=edge+floor((x+forward[0]*ahead-edge)/chunk)*chunk,b=floor((y+forward[1]*ahead)/chunk)*chunk;
+     if(a>=edge)tile(a,b)
    }
    for(const [k,m] of terrain)if(m.used<stamp-2){
      if(spare.length<32)spare.push(m);
@@ -316,7 +331,8 @@ const EastView=(()=>{
    gl.uniform1i(loc(shader,'land'),0);
    shadowPass(eyePos,options,uniform);
    gl.uniform1i(loc(shader,'land'),1);
-   for(const obj of tiles){gl.bindVertexArray(obj.vao);gl.drawElements(gl.TRIANGLES,inds.length,gl.UNSIGNED_SHORT,0);triangles+=inds.length/3}
+   for(const obj of tiles){gl.bindVertexArray(obj.vao);const m=obj.coarse?inds.length-fine:fine;
+     gl.drawElements(gl.TRIANGLES,m,gl.UNSIGNED_SHORT,obj.coarse?fine*2:0);triangles+=m/3}
    gl.uniform1i(loc(shader,'land'),0);
    let calls=0;
    function flush(m){
