@@ -316,9 +316,41 @@ body.casting #marketButtons{display:none}
 @media(max-height:600px){#seaMap{max-width:min(92%,96vh)}}
 @media(max-width:412px){.chartmenu button{padding:6px 7px}}
 
+
+#compass{position:fixed;z-index:3;top:90px;right:22px;width:154px;pointer-events:auto;color:#ffe8b5;display:grid;justify-items:center;user-select:none;filter:drop-shadow(0 3px 6px #00151b48)}
+#compass button,#voyage button{display:block;cursor:pointer;line-height:1.32;color:inherit;touch-action:manipulation}
+#radarButton{position:relative;display:block;border:1px solid #e7c98f;border-radius:50%;width:144px;height:144px;background:#0c252ff2;padding:0}
+#radar{position:static;display:block;inset:auto;width:100%;height:100%;border-radius:50%;cursor:pointer}
+#heightReadout{position:absolute;left:50%;transform:translateX(-50%);bottom:1%;padding:2px 8px;border-radius:16px;background:#0f2835;white-space:nowrap;border:1px solid #fdd6897a;font:11px system-ui;color:#fff4cc}
+#navFocus{margin-top:5px;min-width:140px;max-width:100%;border:1px solid #dfbf7f9c;background:linear-gradient(130deg,#102c37f5,#0b242df2);border-radius:10px 4px;padding:6px 8px;box-shadow:0 2px 8px #08162225}
+#navFocus b{display:block;font: bold 14px Georgia,serif;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#navFocus>span{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;font:11px system-ui;color:#b7ffec}
+#sailArrow{width:13px;height:13px;fill:#ffdb81;flex-shrink:0}
+#turnHint{color:#fff4cb;white-space:nowrap}
+#navFocus:hover,#radarButton:hover,#voyage button:hover{border-color:#fcdf91;background-color:#154954}
+#voyage{display:flex;gap:12px;align-items:center;justify-content:space-between;color:#ffdf9d;border:1px solid #ffe69733;margin:0 0 15px;padding:12px 14px;border-radius:10px;background:linear-gradient(106deg,#143b46,#102832)}
+#voyage strong{font:600 16px Georgia,serif}
+#voyage small{display:block;font:12px/1.45 system-ui;color:#d0e6e1;margin-top:5px}
+#voyage button{background:#14383f;border:1px solid #ffe6ab70;padding:8px 10px;border-radius:8px;font:13px Georgia,serif}
+#voyageRail{display:flex;flex:1;min-width:140px;gap:7px;align-items:center;font:11px system-ui;color:#fff6de}
+#voyageRail span{position:relative;display:block;height:3px;background:#759293;flex:1;border-radius:10px}
+#wakeLine{position:absolute;width:0;left:0;height:3px;background:#f1cf8d}
+#wakeLine:after{content:"";border-radius:50%;display:block;position:absolute;top:-3px;right:-4px;width:9px;height:9px;background:#ffd17b;box-shadow:0 0 7px #ffda71}
+#gallery .farTrip span:before{content:'➤ ';color:#f9cf81}
+#gallery .farTrip{border-color:#d5b66b7a}
+body.touring #compass,body.readBook #compass,body.clean #compass,body.video #compass,body.casting #compass,body:has(#qualityPanel:not([hidden])) #compass,body:has(#musicBox:not([hidden])) #compass{display:none}
+@media(max-width:1010px){#compass{top:79px;right:14px;width:132px}#navFocus{min-width:128px}#radarButton{width:122px;height:122px}#navFocus b{font-size:13px}}
+@media(max-width:820px){#voyage{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px}#voyage>div:first-child,#voyageRail{grid-column:1/-1}#voyage button{font-size:12px;padding:6px}#voyage strong{font-size:14px}}
+@media(max-width:680px),(max-height:530px){#compass{top:62px;right:10px;width:114px}#radarButton{width:103px;height:103px}#heightReadout{font-size:9px}#navFocus{min-width:102px;padding:5px}#navFocus b{font-size:12px}#navFocus>span{gap:3px;margin-top:3px;font-size:10px}#turnHint{display:none}#statusFlight{max-width:min(70vw,355px);text-align:center}}
+@media(max-width:471px){#compass{right:7px;top:92px;width:99px}#radarButton{width:96px;height:96px}#navFocus{min-width:96px}#navFocus b{font-size:11.5px}}
+@media(max-height:490px){#compass{top:54px;right:10px;width:96px}#radarButton{width:78px;height:78px}#navFocus{margin-top:1px;min-width:92px}#navFocus b{font-size:11px}}
+@media(max-height:375px){#radarButton{width:68px;height:68px}#compass{right:9px;top:51px}#heightReadout{display:none}#navFocus{padding:2px 4px}}
+
+@media(max-width:471px) and (max-height:490px){#compass{top:83px}}
+#retryMap{margin:12px;padding:7px 14px;background:#e9cc8e;color:#15313e;border-radius:12px}
 </style>
 <canvas id="scene" aria-label="Nhập vai tu sĩ Nguyên Anh khám phá Lạc Vân Tông"></canvas>
-<video id="backup" hidden playsinline loop muted controls></video><div id="mist"></div><div id="videoNote" hidden>Đang xem video. Hãy mở tệp bằng Chrome hoặc Edge có bật WebGL 2 để điều khiển nhân vật.</div><header><i>落<br>雲<br>宗</i><div><h1>Lạc Vân Tông</h1><small><span id="here">Hư Thiên Điện</span></small></div></header>
+<video id="backup" hidden playsinline loop muted controls></video><div id="mist"></div><div id="videoNote" hidden>Đang xem video. Hãy mở tệp bằng Chrome hoặc Edge có bật WebGL 2 để điều khiển nhân vật.</div><header><i>落<br>雲<br>宗</i><div><h1>Lạc Vân Tông</h1><small><span id="here">Thiên Nam</span></small></div></header>
 <div class="tools">
 <button id="quality" title="Chọn đồ họa (F)" aria-expanded="false" aria-controls="qualityPanel">
  <svg class="tiersIcon" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg>
@@ -352,10 +384,14 @@ body.casting #marketButtons{display:none}
   <button id="tier1" type="button"><span class="qmarker"></span><span class="qdesc"><b>Trung bình</b><small>Cân bằng tốc độ và độ nét</small></span><span id="px1" class="px"></span></button>
   <button id="tier2" type="button"><span class="qmarker"></span><span class="qdesc"><b>Cao</b><small>Ưu tiên độ nét và chi tiết xa</small></span><span id="px2" class="px"></span></button>
  </div>
- <div class="qfoot"><span>Độ phân giải 3D theo cửa sổ</span><span><kbd>F</kbd> Đổi nhanh</span></div>
+ <div class="qfoot"><span>Độ phân giải 3D tự điều chỉnh theo FPS</span><span><kbd>F</kbd> Đổi nhanh</span></div>
 </section>
 
 <div id="hud">
+<aside id="compass" aria-label="Bản đồ nhỏ">
+<button id="radarButton" title="Mở bản đồ (M)" aria-label="Mở bản đồ"><canvas id="radar" width="304" height="304"></canvas><span id="heightReadout"></span></button>
+<button id="navFocus" aria-label="Xoay về hướng tuyến bay"><b id="sailName">Loạn Tinh Hải</b><span><svg id="sailArrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 18 19 10 15 2 19Z"/></svg><span id="navDist"></span><span id="turnHint"></span></span></button>
+</aside>
 <div id="marketButtons">
  <button id="marketOpen" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10v11h18V10M1 10l3-7h16l3 7M2 10q3 4 6 0 4 4 8 0 3 4 6 0M8 10l1-7m7 7-1-7M9 21v-6h6v6"/></svg>Phường thị <kbd>I</kbd></button>
  <button id="marketGo" title="Dịch chuyển đến phường thị Thanh Khê">Đến <kbd>Y</kbd></button>
@@ -404,7 +440,7 @@ body.casting #marketButtons{display:none}
 <div id="pauseMsg" hidden>Đã tạm dừng<button id="resume">Tiếp tục</button></div>
 
 <div hidden id="hint">
-<b>9</b> Hư Thiên Điện · <b>O</b> Ra biển · <b>I</b> Sổ phường thị · <b>Y</b> Đến Thanh Khê<br>
+<b>O</b> Xoay về đích · <b>M</b> Bản đồ · <b>9</b> Hư Thiên Điện · <b>I</b> Sổ phường thị · <b>Y</b> Đến Thanh Khê<br>
 <b>Thanh Trúc Phong Kiếm</b> · <b>U</b> Nhạc nền<br>
 <b>K</b> Nhập định hoặc đột phá · <b>N</b> Gặp tu sĩ · <b>L</b> Trò chuyện<br>
 Tu vi tăng khi du hành, luyện kiếm trận hay nhập định. Tụ linh nhanh gấp đôi tại Vân Đài.<br>
@@ -416,7 +452,11 @@ Kéo chuột để xoay · Cuộn để thu phóng · <b>C</b> Nhìn về phía 
 <b>M</b> Địa điểm · <b>Home</b> Về Vân đài · <b>V</b> Du ngoạn hoặc nhập vai<br>
 <b>F</b> Đồ họa · <b>T</b> Ánh sáng · <b>P</b> Tạm dừng · <b>H</b> Ẩn hoặc hiện giao diện</div>
 <nav aria-label="Khám phá"><button id="guardian" title="Bay theo hoặc rời Thanh Long (G)"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 8 11 7 15 4 12Q3 23 11 21L14 27H18L21 21Q29 23 28 12L25 15 24 11 28 4 21 10 16 7 11 10Z M8 15l5 2m11-2-5 2M16 11l-1 2 1 3 1-3Z M13 23q-6 4-11-1m17 1q6 4 11-1"/></svg>Thanh Long <kbd>G</kbd></button><button id="meet" title="Về Vân Đài gặp các tu sĩ (N)">Tu sĩ <kbd>N</kbd></button><button id="tour" title="Du ngoạn tự động"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5Q4 3 6 4L20 11Q22 12 20 13L6 20Q4 21 4 19Z"/></svg>Du ngoạn</button><div id="quick"></div><button id="openAtlas" title="Chọn một trong 43 địa điểm (M)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Địa điểm</button><button id="returnHome">Nhập vai</button><button id="filmSwitch" hidden type="button">Xem video</button></nav>
-<dialog id="atlas" aria-labelledby="atlasTitle"><div id="inside"><h2 id="atlasTitle">Dịch chuyển <button type="button" id="chartButton" aria-pressed="false">Hải đồ</button><button id="closeAtlas" aria-label="Đóng">×</button></h2><div id="seaMap" hidden></div><div id="gallery"></div></div></dialog><div id="progress"><div id="line"></div></div>
-<div id="load"><i></i><b>Lạc Vân Tông</b><small>Đang mở Hư Thiên Điện…</small></div>
-<script src="./game.js"></script>
+<dialog id="atlas" aria-labelledby="atlasTitle"><div id="inside"><h2 id="atlasTitle">Địa điểm <button type="button" id="chartButton" aria-pressed="false">Hải đồ</button><button id="closeAtlas" aria-label="Đóng">×</button></h2><div id="voyage">
+<div><strong id="sailText">Vượt biển tới Loạn Tinh Hải</strong><small>Tự bay theo tháp sáng. Nên giữ độ cao 90–110 m.<br>➤ Chỉ hướng bay · Các điểm cùng vùng cho phép dịch chuyển.</small></div>
+<div id="voyageRail">Thiên Nam<span><i id="wakeLine"></i></span>Loạn Tinh Hải</div>
+<button id="sailSet">Chỉ hướng vượt biển</button><button hidden id="returnSail"></button>
+</div><div id="seaMap" hidden></div><div id="gallery"></div></div></dialog><div id="progress"><div id="line"></div></div>
+<div id="load"><i></i><b>Lạc Vân Tông</b><small>Đang tải Thiên Nam và hải trình · 35 MB…</small></div>
+<script src="./game.js?v=hai-trinh-1"></script>
 </html>

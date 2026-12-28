@@ -6,7 +6,16 @@ Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhâ
 
 ## Du hành
 
-Mở **Địa điểm** và chọn **Hải đồ** để xem vị trí, hướng bay và 18 điểm đến ngoài khơi. Chạm địa danh để dịch chuyển. Chọn **Danh sách** để xem ảnh của cả 43 địa điểm.
+Bạn bắt đầu trên bầu trời Thiên Nam, cách cửa biển Loạn Tinh Hải khoảng 5,06 km. Hai bờ cách nhau 4 km. Có thể bay qua theo cả hai hướng.
+
+1. Nhấn **O** hoặc chạm tên đích dưới bản đồ nhỏ để xoay theo tuyến bay. Mũi tên xanh là hướng nhìn. Dấu vàng chỉ hướng cần đi. Bản đồ luôn hướng bắc lên trên.
+2. Giữ **W** để bay. Nhấn **X** mở Phong Lôi Sí và giữ **Shift** để tăng tốc. Trên điện thoại, mở cánh rồi kéo cần trái hết về phía trước.
+3. Giữ độ cao khoảng 90–110 m và bay qua chín cặp tháp sáng. Nhấn **M** hoặc chạm bản đồ nhỏ để xem tiến độ và đổi chiều. Nhân vật chỉ tiến lên khi bạn điều khiển.
+4. Khi tới Loạn Tinh Hải, nhấn **M** để xem 18 địa danh ngoài khơi hoặc **9** để ngắm Hư Thiên Điện. Muốn bay về, mở bản đồ rồi chọn **Chỉ hướng vượt biển**.
+
+Có 25 điểm ở Thiên Nam và 18 điểm ở Loạn Tinh Hải. Chọn điểm cùng vùng để dịch chuyển. Khi chọn điểm có dấu ➤, nhân vật quay về phía đích để bạn tự bay. Các phím di chuyển nhanh cũng áp dụng quy tắc này.
+
+Đồ họa tự điều chỉnh độ phân giải 3D khi tốc độ khung hình giảm và phục hồi khi máy chạy ổn định. Mức Thấp ưu tiên tốc độ, giữ chữ và bản đồ nhỏ rõ nét.
 
 | Phím | Thao tác |
 |---|---|
@@ -16,7 +25,7 @@ Mở **Địa điểm** và chọn **Hải đồ** để xem vị trí, hướng
 | X · Z | Phong Lôi Sí và dịch chuyển khi bay |
 | R · J | Đại Canh Kiếm Trận và chém kiếm |
 | 9 | Về toàn cảnh Hư Thiên Điện |
-| O · M | Về cửa biển và mở danh sách địa điểm |
+| O · M | Căn hướng bay và mở bản đồ |
 | L · K | Luận đạo và nhập định |
 | N · Y · I | Về Vân Đài, đến Thanh Khê và mở sổ phường thị |
 | F · T · U | Đồ họa, ánh sáng và nhạc cá nhân |
@@ -26,7 +35,7 @@ Trên điện thoại, vuốt cảnh để xoay, kéo cần bên trái để di 
 
 ## Hư Thiên Điện
 
-Bản chơi mở trên biển mây. Chọn **Tam Quan** trong **Địa điểm** để đi bộ lên bốn đoạn cầu thang và qua Vân Kiều tới nội điện. Bay lên cao để ngắm Phản Thiên Thành. Đến gần Hư Thiên Đỉnh và nhấn **R** để khai ấn bằng Đại Canh Kiếm Trận. Lần đầu khai ấn, bạn nhận tối đa 36 tu vi tùy theo phần còn trống trên thanh tu vi. Nhấn **K** để nhập định tại đây và tích lũy 14 tu vi mỗi giây.
+Chọn **Tam Quan** trong **Địa điểm** để đi bộ lên bốn đoạn cầu thang và qua Vân Kiều tới nội điện. Bay lên cao để ngắm Phản Thiên Thành. Đến gần Hư Thiên Đỉnh và nhấn **R** để khai ấn bằng Đại Canh Kiếm Trận. Lần đầu khai ấn, bạn nhận tối đa 36 tu vi tùy theo phần còn trống trên thanh tu vi. Nhấn **K** để nhập định tại đây và tích lũy 14 tu vi mỗi giây.
 
 Hải đồ có ba chế độ xem gồm Toàn vùng, Trung tâm và Hư Thiên Điện. Ngoài khơi có Bến Nguyệt Nha, Đảo Đào Hoa, Hải Môn, quần đảo Lưu Ly và Vịnh Huyền Kình. Các tên phụ và cơ chế khai ấn là phần sáng tạo của bản game này.
 
@@ -38,7 +47,7 @@ Hải đồ có ba chế độ xem gồm Toàn vùng, Trung tâm và Hư Thiên 
 
 ## Chạy bản web
 
-Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html và game.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, chỉ tải khi về đất liền lần đầu.
+Dùng trình duyệt có WebGL 2 và DecompressionStream. Giữ các tệp .bin bên cạnh index.html và game.js. Máy chủ cần trả các tệp .bin nguyên vẹn. Dữ liệu Thiên Nam chia thành hai tệp `data-…-1.bin` và `data-…-2.bin`, tải khi khởi động cùng nhân vật và địa hình. Việc vượt biển không yêu cầu tải lại trang.
 
 Có thể thử bằng lệnh `python -m http.server 8000` trong thư mục này rồi mở http://localhost:8000/. Trên GitHub Pages, chọn **Deploy from a branch**, nhánh `gh-pages` và thư mục `/(root)` làm nguồn xuất bản. Khi phát hành bản mới, cập nhật nhánh `gh-pages` từ `main`.
 
