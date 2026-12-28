@@ -4,6 +4,14 @@
 
 Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhân Tu Tiên*. Địa hình và kiến trúc được dựng lại theo video tham khảo. Các điểm dừng phụ, lời thoại và hoạt động trong game là phần sáng tạo của bản chơi này.
 
+## Đại thế giới · Miền đông
+
+Nhấn **F2** hoặc chọn **Đại thế giới** dưới la bàn, chọn mốc rồi bấm **Dẫn đường**. Dùng **O** để xoay theo chỉ dẫn, **X** mở cánh, **W + Shift** bay nhanh, **E / Q** đổi độ cao và **L** tương tác. **F** đổi giữa bốn mức đồ họa. Phím **M** vẫn mở danh sách điểm đến và hải đồ.
+
+[Thảo nguyên Mộ Lan](https://huando200666.github.io/lac-van-tong-3d/?vung=mo-lan) · [Hoàng cung Đại Tấn](https://huando200666.github.io/lac-van-tong-3d/?vung=dai-tan) · [Thiên Vân Tiên Sơn](https://huando200666.github.io/lac-van-tong-3d/?vung=thien-van) · [Bản đồ, ảnh, số đo và hướng dẫn triển khai](docs/dai-the-gioi.md)
+
+![Đại Tấn Hoàng Thành](docs/scene-6.jpg)
+
 ## Kiếm tu và linh ấn
 
 Bấm **B** để nhìn gần nhân vật, kéo chuột để xoay và bấm **B** lần nữa để trở về. **H** ẩn hoặc hiện giao diện. Để xem rõ các chiêu, nhấn **N** về sân Vân Đài, hướng về phía trống rồi thử **2–7**. Nhấn **R** để xem 72 linh kiếm kết trận trong 12 giây. Kiếm tự rời lưng khi rút kiếm. Bấm **J** liên tiếp để đổi hướng vung kiếm.

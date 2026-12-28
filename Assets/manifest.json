@@ -1,0 +1,934 @@
+{
+ "court": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 529008,
+  "metres": [
+   14.83,
+   9.14,
+   11.21
+  ],
+  "triangles": 5736,
+  "materials": [
+   "stone",
+   "wood",
+   "gold",
+   "light",
+   "tile"
+  ]
+ },
+ "courtFar": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 73560,
+  "metres": [
+   14.49,
+   9.14,
+   10.91
+  ],
+  "triangles": 804,
+  "materials": [
+   "stone",
+   "wood",
+   "light",
+   "tile",
+   "gold"
+  ]
+ },
+ "jade": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 529008,
+  "metres": [
+   14.83,
+   9.14,
+   11.21
+  ],
+  "triangles": 5736,
+  "materials": [
+   "stone",
+   "wood",
+   "gold",
+   "light",
+   "tile"
+  ]
+ },
+ "jadeFar": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 73560,
+  "metres": [
+   14.49,
+   9.14,
+   10.91
+  ],
+  "triangles": 804,
+  "materials": [
+   "stone",
+   "wood",
+   "light",
+   "tile",
+   "gold"
+  ]
+ },
+ "inn": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 529008,
+  "metres": [
+   14.83,
+   9.14,
+   11.21
+  ],
+  "triangles": 5736,
+  "materials": [
+   "stone",
+   "wood",
+   "gold",
+   "light",
+   "tile"
+  ]
+ },
+ "innFar": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 73560,
+  "metres": [
+   14.49,
+   9.14,
+   10.91
+  ],
+  "triangles": 804,
+  "materials": [
+   "stone",
+   "wood",
+   "light",
+   "tile",
+   "gold"
+  ]
+ },
+ "villa": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 529008,
+  "metres": [
+   14.83,
+   9.14,
+   11.21
+  ],
+  "triangles": 5736,
+  "materials": [
+   "stone",
+   "wood",
+   "gold",
+   "light",
+   "tile"
+  ]
+ },
+ "villaFar": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 73560,
+  "metres": [
+   14.49,
+   9.14,
+   10.91
+  ],
+  "triangles": 804,
+  "materials": [
+   "stone",
+   "wood",
+   "light",
+   "tile",
+   "gold"
+  ]
+ },
+ "pavilion": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 469032,
+  "metres": [
+   14.83,
+   9.14,
+   11.21
+  ],
+  "triangles": 5148,
+  "materials": [
+   "stone",
+   "wood",
+   "gold",
+   "tile",
+   "light"
+  ]
+ },
+ "pavilionFar": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 57648,
+  "metres": [
+   14.49,
+   9.14,
+   10.91
+  ],
+  "triangles": 648,
+  "materials": [
+   "stone",
+   "wood",
+   "tile",
+   "gold"
+  ]
+ },
+ "eave": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 313176,
+  "metres": [
+   14.65,
+   4.08,
+   10.61
+  ],
+  "triangles": 3620,
+  "materials": [
+   "tile",
+   "gold",
+   "wood",
+   "light"
+  ]
+ },
+ "eaveFar": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 28680,
+  "metres": [
+   14.32,
+   3.77,
+   10.32
+  ],
+  "triangles": 364,
+  "materials": [
+   "tile",
+   "gold"
+  ]
+ },
+ "post": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 12240,
+  "metres": [
+   0.86,
+   5,
+   0.82
+  ],
+  "triangles": 120,
+  "materials": [
+   "wood",
+   "gold"
+  ]
+ },
+ "doors": {
+  "path": "Architecture/dian.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Vân",
+  "bytes": 49368,
+  "metres": [
+   3,
+   4,
+   0.31
+  ],
+  "triangles": 484,
+  "materials": [
+   "wood",
+   "gold"
+  ]
+ },
+ "block": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 1224,
+  "metres": [
+   1,
+   1,
+   1
+  ],
+  "triangles": 12,
+  "materials": [
+   "stone"
+  ]
+ },
+ "timber": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 1224,
+  "metres": [
+   1,
+   1,
+   1
+  ],
+  "triangles": 12,
+  "materials": [
+   "wood"
+  ]
+ },
+ "rail": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 22032,
+  "metres": [
+   8.44,
+   1.7,
+   0.38
+  ],
+  "triangles": 216,
+  "materials": [
+   "stone",
+   "gold"
+  ]
+ },
+ "railFar": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 9792,
+  "metres": [
+   8.29,
+   1.26,
+   0.29
+  ],
+  "triangles": 96,
+  "materials": [
+   "stone"
+  ]
+ },
+ "wall": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 59160,
+  "metres": [
+   12.21,
+   16.15,
+   4.63
+  ],
+  "triangles": 580,
+  "materials": [
+   "stone",
+   "silk",
+   "gold"
+  ]
+ },
+ "wallFar": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 11016,
+  "metres": [
+   12.21,
+   16.15,
+   4.63
+  ],
+  "triangles": 108,
+  "materials": [
+   "stone"
+  ]
+ },
+ "stair": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 29376,
+  "metres": [
+   10,
+   5.04,
+   12.01
+  ],
+  "triangles": 288,
+  "materials": [
+   "stone"
+  ]
+ },
+ "lamp": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 21624,
+  "metres": [
+   1.56,
+   5.07,
+   1.35
+  ],
+  "triangles": 212,
+  "materials": [
+   "stone",
+   "wood",
+   "light",
+   "gold"
+  ]
+ },
+ "urn": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 79488,
+  "metres": [
+   3.26,
+   2.72,
+   2.44
+  ],
+  "triangles": 808,
+  "materials": [
+   "gold"
+  ]
+ },
+ "arch": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 337656,
+  "metres": [
+   21.97,
+   18.1,
+   10.81
+  ],
+  "triangles": 3860,
+  "materials": [
+   "stone",
+   "silk",
+   "tile",
+   "gold",
+   "wood",
+   "light"
+  ]
+ },
+ "archFar": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 53160,
+  "metres": [
+   21.66,
+   18.1,
+   10.54
+  ],
+  "triangles": 604,
+  "materials": [
+   "stone",
+   "silk",
+   "tile",
+   "gold"
+  ]
+ },
+ "span": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 120960,
+  "metres": [
+   40.2,
+   7.91,
+   8.31
+  ],
+  "triangles": 1728,
+  "materials": [
+   "stone",
+   "gold"
+  ]
+ },
+ "spanFar": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 78336,
+  "metres": [
+   40.2,
+   7.68,
+   8.28
+  ],
+  "triangles": 768,
+  "materials": [
+   "stone"
+  ]
+ },
+ "ropeway": {
+  "path": "Architecture/gong.glb.gz",
+  "type": "Architecture",
+  "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+  "bytes": 132600,
+  "metres": [
+   40.15,
+   2.73,
+   4.04
+  ],
+  "triangles": 1300,
+  "materials": [
+   "wood",
+   "stone"
+  ]
+ },
+ "yurt": {
+  "path": "Architecture/steppe.glb.gz",
+  "type": "Architecture",
+  "region": "Mộ Lan • chợ ven sông",
+  "bytes": 163200,
+  "metres": [
+   11.67,
+   8.04,
+   11.68
+  ],
+  "triangles": 1600,
+  "materials": [
+   "wood",
+   "stone",
+   "gold"
+  ]
+ },
+ "yurtFar": {
+  "path": "Architecture/steppe.glb.gz",
+  "type": "Architecture",
+  "region": "Mộ Lan • chợ ven sông",
+  "bytes": 61608,
+  "metres": [
+   10.92,
+   8.04,
+   10.64
+  ],
+  "triangles": 604,
+  "materials": [
+   "wood",
+   "stone",
+   "gold"
+  ]
+ },
+ "pennant": {
+  "path": "Architecture/steppe.glb.gz",
+  "type": "Architecture",
+  "region": "Mộ Lan • chợ ven sông",
+  "bytes": 11160,
+  "metres": [
+   5.28,
+   11.28,
+   0.48
+  ],
+  "triangles": 204,
+  "materials": [
+   "wood",
+   "gold",
+   "silk"
+  ]
+ },
+ "watch": {
+  "path": "Architecture/steppe.glb.gz",
+  "type": "Architecture",
+  "region": "Mộ Lan • chợ ven sông",
+  "bytes": 332352,
+  "metres": [
+   7.97,
+   15.16,
+   7.91
+  ],
+  "triangles": 3808,
+  "materials": [
+   "wood",
+   "tile",
+   "gold",
+   "light"
+  ]
+ },
+ "watchFar": {
+  "path": "Architecture/steppe.glb.gz",
+  "type": "Architecture",
+  "region": "Mộ Lan • chợ ven sông",
+  "bytes": 47856,
+  "metres": [
+   7.59,
+   15.16,
+   7.57
+  ],
+  "triangles": 552,
+  "materials": [
+   "wood",
+   "tile",
+   "gold"
+  ]
+ },
+ "totem": {
+  "path": "Architecture/steppe.glb.gz",
+  "type": "Architecture",
+  "region": "Mộ Lan • chợ ven sông",
+  "bytes": 44064,
+  "metres": [
+   5.22,
+   15.49,
+   4.72
+  ],
+  "triangles": 432,
+  "materials": [
+   "stone",
+   "gold",
+   "crystal"
+  ]
+ },
+ "altar": {
+  "path": "Architecture/steppe.glb.gz",
+  "type": "Architecture",
+  "region": "Mộ Lan • chợ ven sông",
+  "bytes": 106080,
+  "metres": [
+   16.8,
+   2.4,
+   16.8
+  ],
+  "triangles": 1040,
+  "materials": [
+   "stone",
+   "gold",
+   "crystal"
+  ]
+ },
+ "skiff": {
+  "path": "Architecture/steppe.glb.gz",
+  "type": "Architecture",
+  "region": "Mộ Lan • chợ ven sông",
+  "bytes": 11088,
+  "metres": [
+   12,
+   2.75,
+   3.08
+  ],
+  "triangles": 208,
+  "materials": [
+   "wood",
+   "gold"
+  ]
+ },
+ "coffer": {
+  "path": "Architecture/steppe.glb.gz",
+  "type": "Architecture",
+  "region": "Mộ Lan • chợ ven sông",
+  "bytes": 6120,
+  "metres": [
+   1.57,
+   1.24,
+   1.09
+  ],
+  "triangles": 60,
+  "materials": [
+   "wood",
+   "gold"
+  ]
+ },
+ "wolf": {
+  "path": "Characters/fauna.glb.gz",
+  "type": "Characters",
+  "region": "Mộ Lan • Linh Thú",
+  "bytes": 31680,
+  "metres": [
+   0.66,
+   1.73,
+   2.45
+  ],
+  "triangles": 568,
+  "materials": [
+   "hide",
+   "stone",
+   "light"
+  ]
+ },
+ "stag": {
+  "path": "Characters/fauna.glb.gz",
+  "type": "Characters",
+  "region": "Mộ Lan • Linh Thú",
+  "bytes": 38208,
+  "metres": [
+   1.23,
+   2.54,
+   2.45
+  ],
+  "triangles": 632,
+  "materials": [
+   "hide",
+   "stone",
+   "light"
+  ]
+ },
+ "idol": {
+  "path": "Characters/fauna.glb.gz",
+  "type": "Characters",
+  "region": "Mộ Lan • Linh Thú",
+  "bytes": 61464,
+  "metres": [
+   2.68,
+   3.72,
+   2.51
+  ],
+  "triangles": 860,
+  "materials": [
+   "hide",
+   "stone",
+   "light",
+   "gold"
+  ]
+ },
+ "rock": {
+  "path": "Terrain/mount.glb.gz",
+  "type": "Terrain",
+  "region": "Đông Lĩnh • Thiên Vân",
+  "bytes": 4416,
+  "metres": [
+   1.88,
+   1.37,
+   1.92
+  ],
+  "triangles": 120,
+  "materials": [
+   "stone"
+  ]
+ },
+ "isle": {
+  "path": "Terrain/mount.glb.gz",
+  "type": "Terrain",
+  "region": "Đông Lĩnh • Thiên Vân",
+  "bytes": 44112,
+  "metres": [
+   2.13,
+   1,
+   2.15
+  ],
+  "triangles": 1120,
+  "materials": [
+   "stone"
+  ]
+ },
+ "isleFar": {
+  "path": "Terrain/mount.glb.gz",
+  "type": "Terrain",
+  "region": "Đông Lĩnh • Thiên Vân",
+  "bytes": 17880,
+  "metres": [
+   2.13,
+   1,
+   2.13
+  ],
+  "triangles": 292,
+  "materials": [
+   "stone"
+  ]
+ },
+ "crystal": {
+  "path": "Terrain/mount.glb.gz",
+  "type": "Terrain",
+  "region": "Đông Lĩnh • Thiên Vân",
+  "bytes": 20400,
+  "metres": [
+   2.25,
+   3.68,
+   2.25
+  ],
+  "triangles": 200,
+  "materials": [
+   "crystal"
+  ]
+ },
+ "pond": {
+  "path": "Terrain/mount.glb.gz",
+  "type": "Terrain",
+  "region": "Đông Lĩnh • Thiên Vân",
+  "bytes": 204,
+  "metres": [
+   1,
+   0,
+   1
+  ],
+  "triangles": 2,
+  "materials": [
+   "lake"
+  ]
+ },
+ "cascade": {
+  "path": "Terrain/mount.glb.gz",
+  "type": "Terrain",
+  "region": "Đông Lĩnh • Thiên Vân",
+  "bytes": 8712,
+  "metres": [
+   1,
+   1,
+   0.2
+  ],
+  "triangles": 252,
+  "materials": [
+   "cascade"
+  ]
+ },
+ "cloud": {
+  "path": "Terrain/mount.glb.gz",
+  "type": "Terrain",
+  "region": "Đông Lĩnh • Thiên Vân",
+  "bytes": 204,
+  "metres": [
+   1,
+   0,
+   1
+  ],
+  "triangles": 2,
+  "materials": [
+   "mist"
+  ]
+ },
+ "shade": {
+  "path": "Terrain/mount.glb.gz",
+  "type": "Terrain",
+  "region": "Đông Lĩnh • Thiên Vân",
+  "bytes": 204,
+  "metres": [
+   1,
+   0,
+   1
+  ],
+  "triangles": 2,
+  "materials": [
+   "shade"
+  ]
+ },
+ "pine": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 68424,
+  "metres": [
+   8.96,
+   9.37,
+   7.19
+  ],
+  "triangles": 1532,
+  "materials": [
+   "wood",
+   "leaves"
+  ]
+ },
+ "pineFar": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 9384,
+  "metres": [
+   8.04,
+   8.08,
+   6.85
+  ],
+  "triangles": 132,
+  "materials": [
+   "wood",
+   "leaves"
+  ]
+ },
+ "bloom": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 68424,
+  "metres": [
+   9.25,
+   9.66,
+   7.39
+  ],
+  "triangles": 1532,
+  "materials": [
+   "wood",
+   "leaves"
+  ]
+ },
+ "bloomFar": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 9384,
+  "metres": [
+   8.13,
+   8.55,
+   7.24
+  ],
+  "triangles": 132,
+  "materials": [
+   "wood",
+   "leaves"
+  ]
+ },
+ "bamboo": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 57456,
+  "metres": [
+   4.74,
+   10.16,
+   3.83
+  ],
+  "triangles": 1080,
+  "materials": [
+   "wood",
+   "leaves"
+  ]
+ },
+ "bambooFar": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 36720,
+  "metres": [
+   4.56,
+   10.16,
+   4.01
+  ],
+  "triangles": 504,
+  "materials": [
+   "wood",
+   "leaves"
+  ]
+ },
+ "tuft": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 4896,
+  "metres": [
+   2.2,
+   0.96,
+   1.76
+  ],
+  "triangles": 48,
+  "materials": [
+   "grass"
+  ]
+ },
+ "herb": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 16704,
+  "metres": [
+   2.05,
+   1.1,
+   1.43
+  ],
+  "triangles": 336,
+  "materials": [
+   "grass",
+   "light"
+  ]
+ }
+}

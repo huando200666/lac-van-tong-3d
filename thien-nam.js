@@ -49,7 +49,7 @@ const Highlands=(()=>{
  }
  function peak(x,y,r,z,k,kind=0){
    peaks.push([x,y,r,z,k,kind]);
-   block(x,y,z,r*.98,r*.98,-61,true);
+   if(x<816)block(x,y,z,r*.98,r*.98,-61,true);
    if(kind===1){
       pieces.push(['hDisc',x,y,z+.32,r*.97,r*.97,5,k,0,r,0]);
       block(x,y,z+.32,r*.97,r*.97,z-6,true)
@@ -358,6 +358,7 @@ const Highlands=(()=>{
    }
    let count=0;
    for(const [x,y,r,z,k,kind] of peaks){
+      if(x>=816)continue;
       if(abs(x-e[0])>far+r||abs(y-e[1])>far+r||!visible([x,y,(z-55)/2,r*1.43,r*1.43,(z+66)/2],0,false))continue;
       let d=dist(x,y,z)-r;
       if(d>far||!kind&&r<14&&d>near*1.67)continue;
@@ -365,6 +366,7 @@ const Highlands=(()=>{
       if(kind&&d<near)instance('glow',[mul(X,r*.92),mul(Y,r*.91),Z,[x,y,z+.393]],Ink,.21,3)
    }
    for(const [mesh,x,y,z,w,d,l,k,a,r,detail] of pieces){
+      if(x>=816)continue;
       if(!seen(x,y,z,r))continue;
       const range=dist(x,y,z);
       if(range>far+r*.18||detail===3&&range>near||detail===2&&range>near*1.58)continue;
@@ -391,6 +393,7 @@ const Highlands=(()=>{
       }
    }
    for(const [x,y,z,r,n,k,angle] of flora){
+      if(x>=816)continue;
       if(abs(e[0]-x)>near*2.48||abs(e[1]-y)>near*2.48||dist(x,y,z)>near*2.48||!visible([x,y,z+3*r,5*r,5*r,6*r],0,false))continue;
       if(++count>[120,238,390][q])break;
       const kind=dist(x,y,z)>near*1.6&&n!=='sakura0'?'cedar':n;
@@ -442,6 +445,7 @@ const Highlands=(()=>{
  function chart(g,x,y,scale,r){
    if(offshore||y>420)return;
    for(const [a,b,w,z,k,kind] of peaks){
+     if(a>=816)continue;
      if(abs(a-x)>r+w||abs(b-y)>r+w)continue;
      g.beginPath();g.arc(a,-b,w,0,6.284);g.fillStyle=kind?'#bba979':k===3?'#9cc3dd':'#427862';g.fill();
      g.beginPath();g.arc(a,-b,w*.74,0,6.284);g.fillStyle=kind?'#ded2b1':k===3?'#cbe6fa':'#639577';g.fill()

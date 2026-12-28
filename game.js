@@ -411,7 +411,8 @@ out vec2 uv;
 void main(){uv=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(uv,1.,1.);}`;
 const skyF=`#version 300 es
 precision highp float;
-uniform float night,ritual,seaHaze,time,wind;
+uniform float night,ritual,seaHaze,time,wind,cloudCover;
+uniform vec3 directionSun;
 uniform sampler2D grainMap,peaksMap;
 uniform vec3 eye,forward,up,right;
 uniform vec2 lens;
@@ -421,14 +422,14 @@ void main(){
  vec3 v=normalize(forward+right*uv.x/lens.x+up*uv.y/lens.y);
  float dusk=pow(max(0.,sin(3.14159*night)),4.);
  float elev=sqrt(smoothstep(-.016,.81,v.z));
- float solar=max(dot(v,normalize(vec3(-.74,.48,.38))),0.);
+ float solar=max(dot(v,directionSun),0.);
  vec3 horizon=mix(mix(vec3(.826,.89,.938),vec3(.116,.182,.31),night),vec3(.933,.664,.499),.71*dusk);
  vec3 zenith=mix(mix(vec3(.135,.387,.652),vec3(.012,.025,.096),night),vec3(.27,.255,.452),.83*dusk);
  vec3 sky=mix(horizon,zenith,elev);
  vec2 q=v.xy/max(.045,v.z+.114);
  vec2 uv0=q*vec2(.215,.322)-vec2(.0043,.0012)*wind*time;
  vec2 layer=texture(grainMap,uv0).rb;
- float density=layer.r*.79+.21*texture(grainMap,uv0*.47+layer.g*.039).r;
+ float density=cloudCover*.19+layer.r*.79+.21*texture(grainMap,uv0*.47+layer.g*.039).r;
  vec3 milk=mix(vec3(1.,.991,.958),vec3(.28,.355,.52),night);
  milk=mix(milk,vec3(1.,.736,.522),.74*dusk);
  sky=mix(sky,milk,smoothstep(.365,.785,density)*smoothstep(.026,.36,v.z)*.82);
@@ -464,7 +465,7 @@ void main(){
    vec3 edge=m*vec3(.207,.204,.161)+vec3(.051,.024,-.011)-eye.z/vec3(1750.,1140.,738.);
    float valley=smoothstep(-.084,.154,h+eye.z*.00081);
    vec3 mask=smoothstep(vec3(-.0045),vec3(.0045),edge-h);
-   float dist=dot(mask,vec3(.139,.177,.215))*valley;
+   float dist=dot(mask,vec3(.139,.177,.215))*valley*(eye.x>815.?.56:1.);
    float crag=textureLod(grainMap,vec2(az*43.,h*2.45+az*3.),.9).g;
    crag+=.68*(textureLod(grainMap,vec2(az*17.,h*1.12),.9).b-.5);
    vec3 stone=mix(vec3(.145,.248,.319),vec3(.028,.055,.129),night);
@@ -477,6 +478,7 @@ void main(){
      sky+=vec3(.117,.104,.098)*(vapor.r+.38*vapor.y-.55)*smoothstep(0.,.21,-v.z)*(1.-seaHaze)*(1.-.72*night);
    }
  }
+ sky=mix(sky,milk*.83,clamp(cloudCover*.29,0.,.5));
  frag=vec4(sky*mix(vec3(1.),vec3(.42,.55,.64),ritual),1.);
 }
 `;
@@ -578,22 +580,24 @@ function visible(box,i,mirror){
 const graphicsProfiles=[
  {label:'Thấp',scale:.75,longest:1280,pixels:1280*800,detail:.48,mirror:320,range:48},
  {label:'Trung bình',scale:1,longest:1920,pixels:1920*1200,detail:.88,mirror:608,range:80},
- {label:'Cao',scale:1.25,longest:3840,pixels:3840*2160,detail:1.66,mirror:1024,range:112}
+ {label:'Cao',scale:1.25,longest:3840,pixels:3840*2160,detail:1.66,mirror:1024,range:112},
+ {label:'Ultra',scale:1.36,longest:3840,pixels:3840*2160,detail:1.75,mirror:1024,range:1120}
 ];
 const qualityKey='LacVanTong.ThienNam.graphics.v2';
 let elapsedNPC=0,seaScale=1,slowSamples=0,fastSamples=0;
 let quality=(navigator.maxTouchPoints||innerWidth<700)?0:1,focus=[0,0,0],magnification=1,triangles=0,instantFPS=0;
 try{
  const saved=localStorage.getItem(qualityKey);
- if(['0','1','2'].includes(saved))quality=Number(saved);
+ if(['0','1','2','3'].includes(saved))quality=Number(saved);
 }catch(_){}
+let chosenQuality=quality;quality=Math.min(2,quality);
 let loadBias=graphicsProfiles[quality].detail;
 let maxDimension=3840;
 function frameSize(i){
- const adaptive=i===quality?(offshore?seaScale:landZoom):1;
+ const adaptive=i===chosenQuality?(offshore?seaScale:landZoom):1;
  const p=graphicsProfiles[i];
  const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);
- const scale=Math.min(p.scale*(devicePixelRatio||1),Math.min(maxDimension,p.longest)/Math.max(w,h),Math.sqrt(p.pixels/(w*h)));
+ const scale=Math.min(Frontier.resolution*p.scale*(devicePixelRatio||1),Math.min(maxDimension,p.longest)/Math.max(w,h),Math.sqrt(p.pixels/(w*h)));
  return [Math.max(1,Math.round(w*scale*adaptive)),Math.max(1,Math.round(h*scale*adaptive))];
 }
 
@@ -780,19 +784,19 @@ function viewAt(eye,target,f){
  const [x,y,z]=add(eye,aim,-1);yaw=Math.atan2(x,-y);dist=Math.hypot(x,y,z);pitch=Math.asin(z/dist);lens=f/18;
 }
 const optPanel=$('#qualityPanel'),qbutton=$('#quality');
-const optButtons=[0,1,2].map(i=>$('#tier'+i));
+const optButtons=[0,1,2,3].map(i=>$('#tier'+i));
 function sizeLabel(i){
  const [w,h]=frameSize(i);
  return w+' × '+h;
 }
 function describeQuality(){
- Seals.sync();const title=graphicsProfiles[quality].label;
- const resolution=sizeLabel(quality);
+ Seals.sync();const title=graphicsProfiles[chosenQuality].label;
+ const resolution=sizeLabel(chosenQuality);
  qbutton.title='Đồ họa '+title+' · '+resolution+' px · Phím F để đổi';
  qbutton.setAttribute('aria-label','Đồ họa '+title+', '+resolution+' pixel. Mở bảng chọn');
  $('#qname').textContent=title;
- for(let i=0;i<3;i++){
-   optButtons[i].setAttribute('aria-pressed',String(i===quality));
+ for(let i=0;i<4;i++){
+   optButtons[i].setAttribute('aria-pressed',String(i===chosenQuality));
    $('#px'+i).textContent=sizeLabel(i);
  }
 }
@@ -804,7 +808,7 @@ function hidePanel(restore=false){
 }
 function selectQuality(index,restore=false){
  if(!Number.isInteger(index)||index<0||index>=graphicsProfiles.length)return;
- quality=index;landZoom=seaScale=1;fastSamples=slowSamples=0;
+ chosenQuality=index;quality=Math.min(2,index);landZoom=seaScale=1;fastSamples=slowSamples=0;
  loadBias=graphicsProfiles[quality].detail;
  try{localStorage.setItem(qualityKey,String(index))}catch(_){}
  instantFPS=0;performanceSamples=0;performanceTime=0;last=0;
@@ -835,7 +839,7 @@ function sampling(dt){
 
  const label=instantFPS<1?'<1':String(Math.round(instantFPS));
  $('#meter').textContent=label+' FPS';
- const stats=graphicsProfiles[quality].label+' · '+canvas.width+' × '+canvas.height+' px · '+label+' FPS';
+ const stats=graphicsProfiles[chosenQuality].label+' · '+canvas.width+' × '+canvas.height+' px · '+label+' FPS';
  qbutton.title='Đồ họa '+stats+' · Phím F để đổi';
  performanceTime=performanceSamples=0;
 }
@@ -844,7 +848,7 @@ function openPanel(){
  stopMovement();$('#hint').hidden=true;
  describeQuality();
  optPanel.hidden=false;qbutton.setAttribute('aria-expanded','true');
- optButtons[quality].focus({preventScroll:true})
+ optButtons[chosenQuality].focus({preventScroll:true})
 }
 function connectQuality(){
  qbutton.onclick=()=>optPanel.hidden?openPanel():hidePanel(true);
@@ -854,8 +858,8 @@ function connectQuality(){
   btn.onkeydown=e=>{
    if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(e.key)){
     e.preventDefault();
-    const advance=e.key==='ArrowDown'||e.key==='ArrowRight'?1:2;
-    optButtons[(i+advance)%3].focus({preventScroll:true});
+    const advance=e.key==='ArrowDown'||e.key==='ArrowRight'?1:3;
+    optButtons[(i+advance)%4].focus({preventScroll:true});
    }
   }
  });
@@ -938,14 +942,15 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     instance(name,compose([bx,by,cross(bx,by),p],RZ(th),sc(rad)),c,a,2)
  }
  if(hero&&!film)VFX.transient(hero,t,rt,camUp,instance,glow,beam,rune,bolt);
- if(!offshore)Landscape.banks(eye,t,rt,camUp,instance,sunlight);
- const spine=offshore||eye[1]>353?null:guardian(t,hero,eye,instance,glow,rune,beam);
- if(!offshore&&!film)Highlands.draw(t,hero,eye,instance,glow,rune,beam,bolt);
- if(!film){openSea(t,hero,eye,instance,glow,rune,beam);Voyage.sceneObjects(t,hero,eye,instance,glow,rune,beam)}
+ if(!offshore&&eye[0]<1130)Landscape.banks(eye,t,rt,camUp,instance,sunlight);
+ const spine=offshore||eye[0]>815||eye[1]>353?null:guardian(t,hero,eye,instance,glow,rune,beam);
+ if(!offshore&&!film&&eye[0]<1390)Highlands.draw(t,hero,eye,instance,glow,rune,beam,bolt);
+ if(!film&&eye[0]<1350){openSea(t,hero,eye,instance,glow,rune,beam);Voyage.sceneObjects(t,hero,eye,instance,glow,rune,beam)}
  if(offshore&&eye[1]+oceanSpan>=3370)seaScene(t,hero,eye,instance,glow,rune,beam,bolt);
- else if(!offshore&&eye[1]<360)sectPeople(t,hero,eye,instance,glow,rune,beam,bolt);
+ else if(!offshore&&eye[0]<816&&eye[1]<360)sectPeople(t,hero,eye,instance,glow,rune,beam,bolt);
  else {nearest=null;nameTags.length=0}
  if(hero&&!film)Arts.fx(hero,t,eye,instance,glow,rune);
+ if(hero&&!film)Frontier.people(t,hero,eye,instance,glow,rune,beam);
  const guard=list;list={};bank=1;
  if(hero)shrink=smooth(.06,.93,Voyage.strength(hero));
  if(!hero||shrink>.995)return {list,guard,spine,motion:[t,0,wind,sunlight]};
@@ -2209,7 +2214,7 @@ let offshore=false;
 const oceanSpan=5100, northCape=202, southReef=oceanSpan-898, originLine=1670;
 const latitude=()=>hero.p[1]+(offshore?oceanSpan:0);
 const sectorAt=v=>v<=northCape?0:v>=southReef?2:1;
-const atSea=()=>!!hero&&sectorAt(latitude())===1;
+const atSea=()=>!!hero&&hero.p[0]<816&&sectorAt(latitude())===1;
 const marine=i=>i>=25&&i<43;
 const targetXY=i=>[positions[i][0],positions[i][1]+(marine(i)?oceanSpan:0)];
 let destinationId=25,previousZone=0,lastMap=-Infinity,landZoom=1;
@@ -2237,13 +2242,14 @@ function passFloor(x,y,z,hi,block){
 }
 function axisBlocked(x,y,z,air){
  const v=y+(offshore?oceanSpan:0);
+ if(x>=816)return x>11800||v< -1900||v>7350;
  if(v< -900||v>oceanSpan+900||abs(x)>900)return true;
  if(v<northCape&&abs(x)>840)return true;
  return v>=northCape&&v<southReef&&(!air||z<.28)
 }
 function crossing(h){
  const v=latitude();
- const swap=!offshore&&v>originLine+45?1:offshore&&v<originLine-45?-1:0;
+ const swap=h.p[0]>=816?(offshore?-1:0):!offshore&&v>originLine+45?1:offshore&&v<originLine-45?-1:0;
  if(swap){
     const seen=new Set();
     for(const p of [h.p,h.origin,h.from,h.echo,h.blinkEnd,h.cutPos]){
@@ -2252,6 +2258,7 @@ function crossing(h){
     }
     offshore=swap===1;nearest=selectedMonk=null;nameTags.length=0
  }
+ if(h.p[0]>=816)return;
  const zone=sectorAt(v);
  if(zone!==previousZone){
     if(zone===1){
@@ -2268,8 +2275,9 @@ function crossing(h){
     previousZone=zone;lastMap=-Infinity
  }
 }
-function routeNeeded(i){return !!hero&&(atSea()||(latitude()>=southReef)!==marine(i))}
+function routeNeeded(i){if(hero&&hero.p[0]>=816)return marine(i);return !!hero&&(atSea()||(latitude()>=southReef)!==marine(i))}
 function bearing(){
+ if(Frontier.target)return Frontier.bearing();
  const [x,y]=targetXY(destinationId),lat=latitude();
  let tx=x,ty=y;
  if(routeNeeded(destinationId)){
@@ -2282,6 +2290,7 @@ function bearing(){
  return {dx:tx-hero.p[0],dy:ty-lat,d:hypot(x-hero.p[0],y-lat),lat}
 }
 function steer(i){
+ Frontier.cancel();
  closeAtlas();if(!bookPanel.hidden)toggleLedger(false);
  if(!gameReady())return;
  exitPortrait();destinationId=i;
@@ -2293,6 +2302,7 @@ function steer(i){
  h.noticeTime=4;lastMap=-Infinity;redraw()
 }
 function pointCourse(){
+ if(Frontier.target)return Frontier.aim();
  if(film&&hero)resumeRoam();
  if(!hero)return;
  const z=sectorAt(latitude());
@@ -3231,6 +3241,7 @@ function tileAt(x,y){
  return i<0||i>=1536||j<0||j>=1920?-1:offsets[j*1536+i]
 }
 function surface(x,y,maxZ){
+ if(x>=816)return Provinces.hit(x,y+(offshore?oceanSpan:0),-100,maxZ,false);
  if(offshore)return seaFloor(x,y,-9,maxZ,false);
  if(y>=northCape)return passFloor(x,y,-9,maxZ,false);
  if(abs(x)>240||y< -377)return Highlands.hit(x,y,-60,maxZ,false);
@@ -3243,6 +3254,7 @@ function surface(x,y,maxZ){
  return null
 }
 function barrier(x,y,a,b){
+ if(x>=816)return Provinces.hit(x,y+(offshore?oceanSpan:0),a,b,true);
  if(offshore)return seaFloor(x,y,a,b,true);
  if(y>=northCape)return passFloor(x,y,a,b,true);
  if(abs(x)>240||y< -377)return Highlands.hit(x,y,a,b,true);
@@ -3304,7 +3316,7 @@ function flyUp(dz){
  const h=hero,p=h.p;
  if(dz>0&&barrier(p[0],p[1],p[2]+1.84,p[2]+dz+1.87)){h.launch=0;return}
  let z=min(462,max(offshore||p[1]>=northCape?.29:-53.45,p[2]+dz));
- if((offshore||p[1]>=northCape)&&dz<0)h.floor=surface(p[0],p[1],p[2]+.025);
+ if((offshore||p[0]>=816||p[1]>=northCape)&&dz<0)h.floor=surface(p[0],p[1],p[2]+.025);
  if(dz<0&&h.floor!==null&&z<=h.floor+.025){
     z=h.floor+.021;VFX.burst(h,'land',[p[0],p[1],z]);KiemTu.landing(h);
     h.drop=false;h.flying=false;h.wings=false;h.launch=0;
@@ -3315,6 +3327,7 @@ function moveHero(dt,keys,worldTime=0){
  if(!dt)return;
  const before=[hero.p[0],latitude(),hero.p[2]];
  walkOrFly(dt,keys,worldTime);
+ Frontier.tick(hero,dt);
  Arts.update(hero);VFX.retire(hero);
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
@@ -3567,11 +3580,11 @@ function render(now=performance.now()){
    viewAt(eye,target,f);filmTime=t;targetNight=light;
    $('#line').style.transform='scaleX('+((clock%cycle)/cycle)+')';
  }
- const desired=lightMode?(lightMode-1)*.5:targetNight;
+ const desired=lightMode?(lightMode-1)*.5:film?targetNight:Frontier.day(clock);
  if(film&&!lightMode||Math.abs(desired-night)<.001)night=desired;
  else night+=(desired-night)*(1-Math.exp(-5*Math.min(dt,.15)));
 
- let [w,h]=frameSize(quality);
+ let [w,h]=frameSize(chosenQuality);
  if(canvas.width!==w||canvas.height!==h){
    if(canvas.width!==w)canvas.width=w;
    if(canvas.height!==h)canvas.height=h;
@@ -3600,12 +3613,14 @@ function render(now=performance.now()){
    for(const [name,v] of Object.entries({eye,forward,right,up}))gl.uniform3fv(loc(p,name),v);
    gl.uniform2f(loc(p,'lens'),fx,fx*aspect);
    if(p===sky){
-     const haze=film?0:offshore?1:smooth(5,186,eye[1]);
+     gl.uniform1f(loc(sky,"cloudCover"),film?0:Frontier.cover());gl.uniform3fv(loc(sky,"directionSun"),Frontier.sun());
+     const haze=film?0:eye[0]>816?.21:offshore?1:smooth(5,186,eye[1]);
      gl.uniform1f(loc(sky,'seaHaze'),haze);
      gl.drawArrays(gl.TRIANGLES,0,3)
    }
    else world(eye,w,h,fx);
  }
+ if(!film)Frontier.draw(eye,fx,aspect,tone);
  drawPlayer(eye,fx,aspect,tone,ritual);
  if(!film){Voyage.lights(eye,fx,aspect,tone);showVisitors(eye,fx,aspect)}
  if((playing||moveKeys.size||night!==desired)&&!document.hidden)redraw();
@@ -3646,6 +3661,7 @@ function closeAtlas(){
  if($('#atlas').open)$('#atlas').close()
 }
 function goto(i){
+ Frontier.cancel();
  if(film&&hero)resumeRoam();
  if(routeNeeded(i)){steer(i);return}
  if(!landReady&&!marine(i))return mainland(()=>goto(i));
@@ -3837,9 +3853,9 @@ function updateCompass(){
  if(now-lastMap<(quality===0?104:72))return;
  lastMap=now;
  const g=pen,{dx,dy,d,lat}=bearing(),zone=sectorAt(lat),x=hero.p[0],h=hero.p[2],yaw=hero.yaw;
- if(!routeNeeded(destinationId)&&d<55){destinationId=zone===2?0:25;lastMap=-Infinity;return updateCompass()}
+ if(!Frontier.target&&x<816&&!routeNeeded(destinationId)&&d<55){destinationId=zone===2?0:25;lastMap=-Infinity;return updateCompass()}
  const going=marine(destinationId),r=zone===1?475:zone===2?265:145;
- const label=destinationId===25?'Loạn Tinh Hải':destinationId===0?'Thiên Nam':marine(destinationId)?chartLabels[destinationId-25]:views[destinationId][0];
+ const label=Frontier.target?.name||(destinationId===25?'Loạn Tinh Hải':destinationId===0?'Thiên Nam':marine(destinationId)?chartLabels[destinationId-25]:views[destinationId][0]);
  const angle=Math.atan2(dx,dy);
  const dif=Math.atan2(sin(angle+yaw),cos(angle+yaw));
  const dir=abs(dif)<.125?'Thẳng':abs(dif)>2.92?'Quay lại':dif>0?'Phải':'Trái';
@@ -3881,6 +3897,7 @@ function updateCompass(){
    }
  }
  Highlands.chart(g,x,lat,scale,r);
+ Frontier.mini(g,x,lat,scale,r);
  for(const [a,b,r] of trackIsles)island(a,b,r,r);
  g.strokeStyle='#e7edcc20';g.lineWidth=.52/scale;
  const step=r*.46;g.beginPath();
@@ -3987,6 +4004,7 @@ function hud(){
 }
 const regions=[[0,-274,-52,24],[4,-146,27,23],[0,-60,5,2],[0,-92,-2,1],[0,-16,16,3],[0,35,43,4],[0,43,32,5],[-52,43,36,6],[61,-28,15,7],[-96,-39,14,8],[-163,53,30,9],[-24,138,63,10],[98,117,65,11],[146,-52,35,12],[0,-204,-50,15],[-39,-244,-52,16],[0,-139,-31,17],[0,-246,-49,18],[-28,-192,-34,19],[67,-268,-48,20],[0,-307,-50,14]];
 function updateRegion(){
+ if(hero.p[0]>=816){Frontier.region();return}
  if(atSea()){
     const label='Đại hải · '+(1+Math.min(8,Math.max(0,Math.round((latitude()-320)/470))))+' / 9';
     if($('#here').textContent!==label)$('#here').textContent=label;
@@ -4084,7 +4102,7 @@ addEventListener('keydown',e=>{
     if(e.target===volumeSlider||e.target===seekTrack||k==='Space'||k==='Enter')return;
     toggleMusicPanel(false)
  }
- if(k==='KeyF'){e.preventDefault();if(!e.repeat)selectQuality((quality+1)%3,!optPanel.hidden);return}
+ if(k==='KeyF'){e.preventDefault();if(!e.repeat)selectQuality((chosenQuality+1)%4,!optPanel.hidden);return}
  if(!optPanel.hidden){
    if(e.key==='Escape'){e.preventDefault();hidePanel(true)}
    return
@@ -4128,6 +4146,7 @@ addEventListener('blur',stopMovement);
 const tagSlots=['#tag0','#tag1','#tag2'].map(s=>$(s));
 const talkBox=$('#talk');
 function talk(){
+ if(Frontier.action())return;
  if(nearest&&!film&&hero.cast<0){
     selectedMonk=selectedMonk===nearest.i?null:nearest.i;
     if(selectedMonk!==null&&!dao.learned.includes(selectedMonk)&&dao.xp<cost[dao.stage]){
@@ -4451,7 +4470,7 @@ async function init(){
   prepareTerrain(grid);setup(landData);makeShadow();makeMirror();landReady=true;
   ready=true;goto(0);
   Object.assign(hero,{p:[34,-135,42],origin:[34,-135,42],heading:.206,yaw:.206,viewZ:42,zoom:10.8,tilt:.19,notice:navigator.maxTouchPoints?'Đẩy hết cần để hóa độn quang · Chạm tên đích để xoay hướng':'W · Bay    X · Mở cánh    Shift · Hóa độn quang    O · Định hướng',noticeTime:6});
-  lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
+  Frontier.start();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
  }catch(e){console.warn(e);fallback();
    if(gl&&window.DecompressionStream){
      $('#load').innerHTML='<b>Chưa tải được bản đồ</b><small>Kiểm tra kết nối và thử lại.</small><button id="retryMap">Tải lại</button>';

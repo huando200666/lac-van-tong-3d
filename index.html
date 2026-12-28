@@ -445,8 +445,9 @@ body.clean #mist{background:radial-gradient(ellipse,transparent 55%,#0a142019)}#
   <button id="tier0" type="button"><span class="qmarker"></span><span class="qdesc"><b>Thấp</b><small>Ưu tiên FPS · Giảm chi tiết xa</small></span><span id="px0" class="px"></span></button>
   <button id="tier1" type="button"><span class="qmarker"></span><span class="qdesc"><b>Trung bình</b><small>Cân bằng độ nét và tầm nhìn</small></span><span id="px1" class="px"></span></button>
   <button id="tier2" type="button"><span class="qmarker"></span><span class="qdesc"><b>Cao</b><small>Bóng mềm · Tầm nhìn rộng</small></span><span id="px2" class="px"></span></button>
+  <button id="tier3" type="button"><span class="qmarker"></span><span class="qdesc"><b>Ultra</b><small>Địa hình xa · Tán lá dày</small></span><span id="px3" class="px"></span></button>
  </div>
- <div class="qfoot"><span>Tầm nhìn và độ nét tự điều chỉnh theo FPS</span><span><kbd>F</kbd> Đổi nhanh</span></div>
+ <div id="fine"></div><div class="qfoot"><span>Tầm nhìn và độ nét tự điều chỉnh theo FPS</span><span><kbd>F</kbd> Đổi nhanh</span></div>
 </section>
 
 <div id="hud">
@@ -517,19 +518,24 @@ Kéo chuột để xoay · Cuộn để thu phóng · <b>C</b> Nhìn về phía 
 <b>M</b> Địa điểm · <b>Home</b> Về Vân đài · <b>V</b> Du ngoạn hoặc nhập vai<br>
 <b>F</b> Đồ họa · <b>T</b> Ánh sáng · <b>P</b> Tạm dừng · <b>H</b> Ẩn hoặc hiện giao diện</div>
 <nav aria-label="Khám phá"><button id="guardian" title="Bay theo hoặc rời Thanh Long (G)"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 8 11 7 15 4 12Q3 23 11 21L14 27H18L21 21Q29 23 28 12L25 15 24 11 28 4 21 10 16 7 11 10Z M8 15l5 2m11-2-5 2M16 11l-1 2 1 3 1-3Z M13 23q-6 4-11-1m17 1q6 4 11-1"/></svg>Thanh Long <kbd>G</kbd></button><button id="meet" title="Về Vân Đài gặp các tu sĩ (N)">Tu sĩ <kbd>N</kbd></button><button id="tour" title="Du ngoạn tự động"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5Q4 3 6 4L20 11Q22 12 20 13L6 20Q4 21 4 19Z"/></svg>Du ngoạn</button><div id="quick"></div><button id="openAtlas" title="Chọn một trong 49 địa điểm (M)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Địa điểm</button><button id="returnHome">Nhập vai</button><button id="filmSwitch" hidden type="button">Xem video</button></nav>
-<dialog id="atlas" aria-labelledby="atlasTitle"><div id="inside"><h2 id="atlasTitle">Địa điểm <button type="button" id="chartButton" aria-pressed="false">Hải đồ</button><button id="closeAtlas" aria-label="Đóng">×</button></h2><div id="voyage">
+<dialog id="atlas" aria-labelledby="atlasTitle"><div id="inside"><h2 id="atlasTitle">Địa điểm <button type="button" id="eastButton">Đại thế giới</button><button type="button" id="chartButton" aria-pressed="false">Hải đồ</button><button id="closeAtlas" aria-label="Đóng">×</button></h2><div id="voyage">
 <div><strong id="sailText">Vượt biển tới Loạn Tinh Hải</strong><small>Tự bay theo tháp sáng. Nên giữ độ cao 90–110 m.<br>➤ Chỉ hướng bay · Các điểm cùng vùng cho phép dịch chuyển.</small></div>
 <div id="voyageRail">Thiên Nam<span><i id="wakeLine"></i></span>Loạn Tinh Hải</div>
 <button id="sailSet">Chỉ hướng vượt biển</button><button hidden id="returnSail"></button>
 </div><div id="seaMap" hidden></div><div id="gallery"></div></div></dialog><div id="progress"><div id="line"></div></div>
 <div id="load"><i></i><b>Lạc Vân Tông</b><small>Đang tải Thiên Nam và hải trình · 35 MB…</small></div>
 <script src="./voyage.js?v=kiem-tu-1"></script>
-<script src="./thien-nam.js?v=kiem-tu-1"></script>
+<script src="./thien-nam.js?v=east2"></script>
 <script src="./linh-an.js?v=kiem-tu-1"></script>
 <script src="./kiem-tu.js?v=kiem-tu-1"></script>
 <script src="./vfx.js?v=kiem-tu-1"></script>
 <script src="./phap-thuat.js?v=kiem-tu-1"></script>
 <script src="./album.js?v=kiem-tu-1"></script>
 <script src="./landscape.js?v=kiem-tu-1"></script>
-<script src="./game.js?v=kiem-tu-1"></script>
+<link rel="stylesheet" href="./Assets/Regions/east.css?v=east2">
+<script src="./Assets/Terrain/range.js?v=east2"></script>
+<script src="./Assets/Regions/settlements.js?v=east2"></script>
+<script src="./Assets/Materials/east.js?v=east2"></script>
+<script src="./Assets/Regions/frontier.js?v=east2"></script>
+<script src="./game.js?v=east2"></script>
 </html>
