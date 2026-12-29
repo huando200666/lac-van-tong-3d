@@ -179,8 +179,9 @@ const Orders=(()=>{
  }
  const danger=['Lôi kích','Vòng chấn địa','Song trảo'];
  function challenge(b){
-   trial={b,start:clock,hp:b.hp,ally:patron,help:null,shield:3,phase:0,next:clock+1.55,aim:null,impact:-100,struck:new WeakSet(),count:0};
-   burst=null;status('Thí luyện · Tránh vùng đỏ, mất 3 lớp hộ thân sẽ kết thúc')
+   const shields=3+(typeof Races!=='undefined'?Races.current().stats.extraShield:0);
+   trial={b,start:clock,hp:b.hp,ally:patron,help:null,shield:shields,maxShield:shields,phase:0,next:clock+1.55,aim:null,impact:-100,struck:new WeakSet(),count:0};
+   burst=null;status('Thí luyện · Tránh vùng đỏ, mất '+shields+' lớp hộ thân sẽ kết thúc')
  }
  function resolve(win,reason){
    const f=trial,b=f.b;
@@ -206,6 +207,9 @@ const Orders=(()=>{
    }
    for(const a of h.arts||[]){
      if(a.i<4&&clock-a.start>=.74&&clock<=a.end&&distance(p,a.target)<10&&!f.struck.has(a)){damage+=2;f.struck.add(a)}
+   }
+   if(typeof Races!=='undefined'&&Races.activeSkill&&d<22&&!f.struck.has(Races.activeSkill)){
+     damage+=Races.activeSkill.id==='than'?2:1;f.struck.add(Races.activeSkill)
    }
    if(damage){
      f.hp-=damage;f.hit=clock;
@@ -247,7 +251,8 @@ const Orders=(()=>{
    f.uiKey=uiKey;
    bar.style.transform='scaleX('+f.hp/b.hp+')';
    caption.textContent=b.name+'   '+f.hp+' / '+b.hp+(f.phase?'  ·  Cuồng nộ':'');
-   ward.textContent='◆'.repeat(f.shield)+'◇'.repeat(3-f.shield)+'  '+(h.cast>=0?'Đại Canh hộ thể':f.aim?danger[f.mode]+' · Né vùng đỏ':guardian?guardian.art:f.ally?'Hộ thân · '+f.ally.name:'J  ·  2–5  ·  R');
+   const ms=f.maxShield||3;
+   ward.textContent='◆'.repeat(f.shield)+'◇'.repeat(max(0,ms-f.shield))+'  '+(h.cast>=0?'Đại Canh hộ thể':f.aim?danger[f.mode]+' · Né vùng đỏ':guardian?guardian.art:f.ally?'Hộ thân · '+f.ally.name:'J  ·  2–5  ·  R');
    banner.hidden=false;banner.classList.toggle('danger',!!f.aim)
  }
  function normDirection(a,b){const r=Math.atan2(a[1]-b[1],a[0]-b[0]);return [-sin(r),cos(r),0]}

@@ -61,11 +61,14 @@ const Arts=(()=>{
    }
    h.arts=(h.arts||[]).filter(a=>clock<a.end);
    h.arts.push({i,start:clock,end:clock+life,source:base,target,angle:y,shift:offshore?oceanSpan:0,shrine});
-   Seals.flash(i);next[i]=clock+cd;h.quang=null;h.channel=clock+.96;h.heading=y;
+   const cdMul=typeof Races!=='undefined'?Races.current().stats.cdMul:1;
+   Seals.flash(i);next[i]=clock+cd*cdMul;h.quang=null;h.channel=clock+.96;h.heading=y;
    h.notice=name;h.noticeTime=1.62;
    if(i===5){
       for(let j=0;j<5;j++)next[j]=max(clock,next[j]-3.5);
-      h.cool=0;h.notice+=' · Giảm 3,5 giây hồi chiêu'
+      h.cool=0;h.notice+=' · Giảm 3,5 giây hồi chiêu';
+      if(typeof Races!=='undefined')Races.reduceCooldown(3.5);
+      if(typeof Gameplay!=='undefined')Gameplay.healHero(typeof Races!=='undefined'&&Races.current().id==='linh'?.34:.25,15);
    }
    last=-1;refresh(h)
  }

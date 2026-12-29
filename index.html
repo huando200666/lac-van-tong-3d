@@ -409,7 +409,7 @@ body.touring #compass,body.readBook #compass,body.clean #compass,body.video #com
  #artPanel i{width:33px;height:33px}
  #artPanel span{display:none}
 }
-body.clean #mist{background:radial-gradient(ellipse,transparent 55%,#0a142019)}#mist{background:linear-gradient(#07162088,transparent min(16%,100px)),linear-gradient(0deg,#04122688,transparent min(18%,126px))}</style><link rel="stylesheet" href="./linh-an.css?v=kiem-tu-1">
+body.clean #mist{background:radial-gradient(ellipse,transparent 55%,#0a142019)}#mist{background:linear-gradient(#07162088,transparent min(16%,100px)),linear-gradient(0deg,#04122688,transparent min(18%,126px))}</style><link rel="stylesheet" href="./linh-an.css?v=kiem-tu-1"><link rel="stylesheet" href="./loi-choi.css?v=toc1">
 
 <canvas id="scene" aria-label="Nhập vai tu sĩ Nguyên Anh khám phá Lạc Vân Tông"></canvas>
 <video id="backup" hidden playsinline loop muted controls></video><div id="mist"></div><div id="videoNote" hidden>Đang xem video. Hãy mở tệp bằng Chrome hoặc Edge có bật WebGL 2 để điều khiển nhân vật.</div><header><i>落<br>雲<br>宗</i><div><h1>Lạc Vân Tông</h1><small><span id="here">Thiên Nam</span></small></div></header>
@@ -493,6 +493,10 @@ body.clean #mist{background:radial-gradient(ellipse,transparent 55%,#0a142019)}#
    <i><svg viewBox="0 0 48 48"><path d="M15 37 35 5l3-2 1 6-21 29Z" fill="currentColor"/><path d="m14 37-4 6m-3-2 5 3m-3-13 14 8M5 26Q19 17 42 16Q25 18 8 31" /></svg><kbd>J</kbd></i>
    <span>Chém</span>
   </button>
+  <button id="raceSkillBtn" title="Thi triển Tộc Kỹ (8)">
+   <i><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" stroke-dasharray="6 3"/><path d="M24 7 29 19 41 24 29 29 24 41 19 29 7 24 19 19Z" fill="currentColor" opacity=".85"/></svg><kbd>8</kbd><em></em></i>
+   <span id="raceSkillName">Tộc Kỹ</span>
+  </button>
   <button id="ultimate" title="Thi triển Đại Canh Kiếm Trận (R)">
     <i><svg viewBox="0 0 72 72">
      <g id="mandala" stroke-width="1" stroke="#fbe5a2"><circle cx="36" cy="36" r="31" stroke-dasharray="7 3"/><circle cx="36" cy="36" r="27"/><circle cx="36" cy="36" r="23" stroke-dasharray="1 4"/><path d="M36 6 62 51H10ZM36 66 62 21H10Z" opacity=".64"/></g>
@@ -510,6 +514,7 @@ body.clean #mist{background:radial-gradient(ellipse,transparent 55%,#0a142019)}#
 <b>F3</b> Thiên thư · <b>K</b> Nhập định, đột phá hoặc hộ thể · <b>N</b> Gặp tu sĩ · <b>L</b> Trò chuyện<br>
 Tu vi tăng khi du hành, luyện kiếm trận hay nhập định. Tụ linh nhanh gấp đôi tại Vân Đài.<br>
 <b>2–5</b> Vạn Kiếm, Thần Lôi, Lưu Tinh, Huyền Băng · <b>6</b> Kim Liên tăng tốc nhập định · <b>7</b> Hồi Xuân rút ngắn hồi chiêu<br>
+<b>8</b> Tộc Kỹ đặc thù · <b>0</b> Chọn Chủng Tộc, Linh Mạch & Truy Nã · Né vòng đỏ bằng <b>Z</b> hoặc <b>Shift</b> để hồi Linh Lực<br>
 <b>W A S D</b> Di chuyển · <b>Shift</b> Tăng tốc · <b>Space</b> Cất cánh hoặc hạ cánh<br>
 <b>E</b> Bay lên · <b>Q</b> Hạ thấp · <b>R</b> Đại Canh Kiếm Trận · <b>J</b> hoặc nhấp chuột để chém<br>
 <b>X</b> Phong Lôi Sí · <b>Z</b> Dịch chuyển · Giữ <b>Shift</b> khi bay để hóa độn quang<br>Trên bản đồ nhỏ, thuyền xanh là phi thuyền, mặt đỏ là hải thú.<br>
@@ -552,5 +557,7 @@ Kéo chuột để xoay · Cuộn để thu phóng · <b>C</b> Nhìn về phía 
 <script src="./Assets/Journey/heaven.js?v=dao1"></script>
 <script src="./Assets/Journey/saga.js?v=dao1"></script>
 <script src="./Assets/Journey/journal.js?v=dao1"></script>
+<script src="./chung-toc.js?v=toc1"></script>
+<script src="./loi-choi.js?v=toc1"></script>
 <script src="./game.js?v=dao1"></script>
 </html>

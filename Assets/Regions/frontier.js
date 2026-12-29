@@ -101,6 +101,9 @@ const Frontier=(()=>{
        if(a.i>=4||struck.has(a)||clock-a.start<.74||a.end<clock)continue;
        if(hypot(a.target[0]-m.x,a.target[1]-m.y,a.target[2]-m.z)<10){struck.add(a);hits+=2}
      }
+     if(typeof Races!=='undefined'&&Races.activeSkill&&d<22&&!struck.has(Races.activeSkill)){
+       struck.add(Races.activeSkill);hits+=Races.activeSkill.id==='than'?2:1
+     }
      if(hits){
         if(d<4.3)KiemTu.impact(h);
         const n=(hp.get(m.id)??sites[m.index][4])-hits;

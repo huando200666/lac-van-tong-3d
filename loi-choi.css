@@ -1,0 +1,98 @@
+/* Giao diện Chủng Tộc, Thanh Sinh Lực/Linh Lực & Hệ Thống Lối Chơi */
+#raceOpen{color:#ffe4a7;border-left:1px solid #ffeca742}
+#combatHud{position:fixed;top:258px;left:27px;width:223px;padding:9px 11px;border-radius:6px 15px 6px 15px;background:linear-gradient(115deg,#081d2aee,#10333bec);border:1px solid #e9cb884d;box-shadow:0 5px 18px #071a2036;color:#fff7e0;font-size:11.5px;z-index:4;pointer-events:auto;text-shadow:0 1px 2px #000}
+body.clean #combatHud,body.video #combatHud,body.touring #combatHud,body.readBook #combatHud,body.casting #combatHud{display:none}
+#combatHud .raceBadge{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;cursor:pointer}
+#combatHud .raceTag{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#ffe4a9}
+#combatHud .raceDot{width:9px;height:9px;border-radius:50%;background:var(--race,#54f5d2);box-shadow:0 0 8px var(--race,#54f5d2)}
+#combatHud .essenceTag{color:#9ff7db;font-size:11px;font-variant-numeric:tabular-nums}
+.statBar{display:grid;gap:4px;margin-bottom:6px}
+.statRow{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#dff3ee}
+.statRow b{width:22px;color:#ffe2a8;font-weight:600}
+.statTrack{flex:1;height:6px;background:#0a1820;border-radius:6px;overflow:hidden;border:1px solid #ffffff20}
+.statTrack i{display:block;height:100%;width:100%;transform-origin:left;transition:transform .14s ease-out}
+#hpFill{background:linear-gradient(90deg,#d93d4a,#ff7961)}
+#mpFill{background:linear-gradient(90deg,#2578d9,#6de3ff)}
+.statVal{min-width:52px;text-align:right;font-variant-numeric:tabular-nums;color:#f3faf7}
+.combatQuick{display:flex;gap:5px;margin-top:4px}
+.combatQuick button{flex:1;padding:5px 6px;font-size:10.5px;border-radius:7px;background:#163d46;border:1px solid #8ae2cd45;color:#d8fff3;white-space:nowrap}
+.combatQuick button:hover:not(:disabled){background:#245963;border-color:#ffdf98;color:#fff3cf}
+.combatQuick button:disabled{opacity:.42;cursor:default}
+
+/* Nút Tộc Kỹ (Phím 8) trong cụm kỹ năng */
+#skills #raceSkillBtn{min-width:74px;color:#fff1d2}
+#skills #raceSkillBtn i{border-color:var(--race,#54f5d2);background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--race,#54f5d2) 38%,#092530),#071724 74%);box-shadow:inset 0 0 0 2px #0a1f28,0 0 14px color-mix(in srgb,var(--race,#54f5d2) 45%,transparent)}
+#skills #raceSkillBtn em{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font:700 14px system-ui;color:#fff}
+#skills #raceSkillBtn.cool em{background:#02101cbd}
+#skills #raceSkillBtn.inUse i{box-shadow:0 0 22px var(--race,#54f5d2),inset 0 0 12px var(--race,#54f5d2);transform:translateY(-2px)}
+
+/* Thanh mục tiêu & Wave Banner */
+#targetHud{position:fixed;top:24px;left:50%;transform:translateX(-50%);min-width:250px;max-width:90vw;padding:8px 14px;border-radius:12px;background:#0b202be8;border:1px solid #ff9d7880;box-shadow:0 6px 24px #04131c77;color:#fff4e2;z-index:6;pointer-events:none;text-align:center}
+#targetHud .tHead{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;margin-bottom:5px}
+#targetHud strong{color:#ffd599}
+#targetHud small{color:#a8f7e3}
+#targetHud .tBar{height:6px;background:#1a0f16;border-radius:6px;overflow:hidden;border:1px solid #ff9c7a40}
+#targetHud .tBar i{display:block;height:100%;background:linear-gradient(90deg,#e63946,#ffb36b);transform-origin:left;transition:transform .12s}
+
+/* Nhãn máu quái & popup sát thương */
+#enemyTags{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+body.clean #enemyTags,body.video #enemyTags,body.touring #enemyTags{display:none}
+.eTag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);min-width:86px;padding:3px 7px;border-radius:7px;background:#081922d9;border:1px solid #f7a47e66;color:#fff3df;font-size:10.5px;text-align:center;box-shadow:0 2px 8px #00000066}
+.eTag.boss{border-color:#ffd06b;background:#1a1526eb}
+.eTag.vein{border-color:#68f2cb;background:#09252be0}
+.eTag b{display:block;white-space:nowrap;font-weight:600;margin-bottom:2px}
+.eTag .eBar{height:3px;background:#291922;border-radius:3px;overflow:hidden}
+.eTag .eBar i{display:block;height:100%;background:#ff6659}
+.eTag.vein .eBar i{background:#52f7c6}
+.dmgPop{position:fixed;pointer-events:none;font:700 13px system-ui;color:#ffe69b;text-shadow:0 1px 4px #000;z-index:7;animation:popUp .82s ease-out forwards}
+.dmgPop.crit{color:#ff7854;font-size:16px}
+.dmgPop.heal{color:#7effb2}
+@keyframes popUp{0%{opacity:1;transform:translate(-50%,0) scale(.9)}30%{opacity:1;transform:translate(-50%,-16px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-42px) scale(.95)}}
+
+/* Dialog Chủng Tộc & Lối Chơi */
+#raceDialog{background:#0c212af7;color:#f7f2e4;border:1px solid #deb87580;border-radius:18px;padding:0;width:min(94vw,860px);max-height:88dvh;box-shadow:0 22px 72px #03111899;overflow:hidden}
+#raceDialog::backdrop{background:#07141d94;backdrop-filter:blur(5px)}
+#raceDialog .rWrap{display:flex;flex-direction:column;max-height:88dvh}
+#raceDialog .rHead{display:flex;align-items:center;justify-content:space-between;padding:15px 20px 12px;background:radial-gradient(ellipse at 0 0,#215b6066,transparent 75%);border-bottom:1px solid #eed69c2e}
+#raceDialog .rHead h2{margin:0;font:normal 23px Georgia,serif;color:#ffe4ab}
+#raceDialog .rHead small{display:block;font-size:11px;color:#9decd5;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:2px}
+#raceDialog #raceClose{width:34px;height:34px;padding:0;border-radius:50%;background:#ffffff14;color:#ffe5b0;font-size:22px;line-height:1}
+#raceDialog .rTabs{display:grid;grid-template-columns:repeat(3,1fr);background:#07182188;border-bottom:1px solid #e6ce962b}
+#raceDialog .rTabs button{border-radius:0;padding:11px 8px;color:#a8c5c8;font-weight:600;font-size:13px}
+#raceDialog .rTabs button[aria-pressed=true]{color:#ffe1a1;background:#f0c26f1a;box-shadow:inset 0 -2px #ffda8f}
+#raceDialog .rBody{padding:16px 20px 20px;overflow:auto;scrollbar-width:thin;display:grid;gap:14px}
+.raceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.raceCard{background:#112c36cc;border:1px solid #f3dc9f33;border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;position:relative}
+.raceCard.active{border-color:var(--race,#54f5d2);box-shadow:0 0 18px color-mix(in srgb,var(--race,#54f5d2) 25%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--race,#54f5d2) 40%,transparent)}
+.raceCardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.raceCardHead strong{font:600 17px Georgia,serif;color:var(--race,#ffe4a9)}
+.raceCardHead span{font-size:11px;padding:2px 8px;border-radius:10px;background:#ffffff12;color:#d6f5ec}
+.raceOrigin{font-size:11px;color:#99bcc2}
+.raceBlock{background:#091a2299;border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.48;color:#dceae8}
+.raceBlock b{color:#ffe2a2;display:block;margin-bottom:2px}
+.raceActions{display:flex;gap:7px;margin-top:auto;padding-top:4px}
+.raceActions button{flex:1;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:600;border:1px solid #82dec44d;background:#1d4e4f88;color:#c9fff0}
+.raceActions button.primary{background:#e7be77;color:#11292e;border-color:#ffe7b5}
+.raceActions button:disabled{opacity:.45;cursor:default}
+
+.veinList,.bountyList{display:grid;gap:9px}
+.veinRow,.bountyRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:12px;background:#112d37b8;border:1px solid #f2da9a2c}
+.veinRow.done,.bountyRow.done{border-color:#5ef2c26e;background:#103838bf}
+.veinRow strong,.bountyRow strong{color:#ffe4ab;font-size:14px;display:block}
+.veinRow small,.bountyRow small{color:#b7d4d6;font-size:12px;line-height:1.45;display:block}
+.veinBtns{display:flex;gap:6px;flex-wrap:wrap}
+.veinBtns button,.bountyRow button{padding:7px 11px;border-radius:8px;font-size:12px;font-weight:600;background:#1b4b53;border:1px solid #83dfc74a;color:#cbfff0}
+.veinBtns button.go,.bountyRow button.claim{background:#e6bd75;color:#12292f;border-color:#ffe5af}
+.summaryStrip{display:flex;flex-wrap:wrap;gap:10px;padding:10px 12px;border-radius:11px;background:#0a1d26b0;border:1px solid #e6cb8e33;font-size:12px;color:#bdeee0}
+.summaryStrip span b{color:#ffe3a4}
+
+@media(max-width:1150px){#combatHud{left:15px;top:248px}}
+@media(max-width:750px),(max-height:490px){
+ #combatHud{top:198px;left:12px;width:186px;padding:7px 9px;font-size:10.5px}
+ .combatQuick button{font-size:9.5px;padding:4px}
+}
+@media(max-width:677px){#combatHud{top:236px}}
+@media(max-width:585px){
+ #combatHud{top:232px;width:176px}
+ #skills #raceSkillBtn{min-width:54px}
+}

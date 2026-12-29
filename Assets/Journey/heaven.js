@@ -53,7 +53,7 @@ const Heaven=(()=>{
     if(!waves){ascend(stage);return}
     h.attack=-1;h.meditating=false;h.drop=h.wings=false;h.noticeTime=0;
     document.body.classList.remove('clean');
-    const shields=Saga.data.path==='thunder'?4:3;
+    const shields=(Saga.data.path==='thunder'?4:3)+(typeof Races!=='undefined'?Races.current().stats.extraShield:0);
     trial={h,i:stage,rehearse,waves,shields,left:shields,anchor:h.p.slice(),sea:offshore,
       wave:1,t:0,period:3.35-.085*waves,window:1.3-.042*waves,aim:null,guarded:false,
       hit:null,age:0,hitAge:10,phase:'charge',early:0};

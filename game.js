@@ -959,6 +959,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  }
  if(hero&&!film)Orders.draw(t,hero,eye,instance,glow,rune,beam,bolt);
  if(hero&&!film)Familiars.draw(t,hero,eye,instance,glow,rune,beam);
+ if(hero&&!film&&typeof Gameplay!=='undefined')Gameplay.draw(t,hero,eye,instance,glow,rune,beam,bolt);
  const guard=list;list={};bank=1;
  if(hero)shrink=smooth(.06,.93,Voyage.strength(hero));
  if(!hero||shrink>.995)return {list,guard,spine,motion:[t,0,wind,sunlight]};
@@ -987,10 +988,14 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  const body=compose(root,at([0,0,1.066]),RX(-lean),RY(-air*rig.turn*(.143+.186*hero.rush)),RZ(.16*guarded+(.14*swing*pace)+reverse*slashEase*(1.03*hit-1.8*curve(.135,.312,.34,.62,attack))+.17*rig.spell),at([0,0,-1.066]));
  wingsFX(hero,t,body,root,rt,camUp,instance,glow,beam,rune,flare,bolt);
  const skull=compose(body,at([0,0,1.6]),RX(lean*.78+.05*charge+breath-.09*hero.focus),RZ(.031*sin(t*.99)),at([0,0,-1.6]));
- instance('body',body,Jade,power*.4,40);
- instance('head',skull,Mint,power*.18,45);
- instance('tail',body,Ice,power*.26,42);
- instance('robe',root,Jade,power*.44,41);
+ const rtint=(part,c,a)=>typeof Races!=='undefined'?Races.tint(part,c,a):[c,a];
+ const [cBody,aBody]=rtint('body',Jade,power*.4),[cHead,aHead]=rtint('head',Mint,power*.18);
+ const [cTail,aTail]=rtint('tail',Ice,power*.26),[cRobe,aRobe]=rtint('robe',Jade,power*.44);
+ instance('body',body,cBody,aBody,40);
+ instance('head',skull,cHead,aHead,45);
+ instance('tail',body,cTail,aTail,42);
+ instance('robe',root,cRobe,aRobe,41);
+ if(typeof Races!=='undefined')Races.drawHeroFX(hero,t,body,skull,root,rt,camUp,instance,glow,beam,rune,bolt);
  const dst=hypot(...add(eye,hero.p,-1));
  KiemTu.attire(hero,t,body,skull,root,instance,dst);
  for(let s of [-1,1]){
@@ -1005,9 +1010,10 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     const spread=.266+air*(.172+.184*hero.span)+power*(s===1?.4:.98)+run*.12-.206*rig.spell;
     const upper=compose(body,at([s*.238,0,1.458]),RZ(s*(.41*hero.focus+.29*rig.spell)),RY(-s*spread),RX(-.125-s*.49*pace*swing+lift-.39*air*run));
     const lower=compose(upper,at([0,0,-.288]),RX(.373+.28*guarded+.127*air+.84*lift+.06*cos(t*2.2)));
-    instance('upper'+s,upper,Ice,.2*power,40);
-    if(dst<15||hero.inspect)instance('cloudSleeve',upper,W,.13*power,43);
-    instance('lower'+s,lower,Jade,.41*power,40);
+    const [cUp,aUp]=rtint('upper',Ice,.2*power),[cLo,aLo]=rtint('lower',Jade,.41*power);
+    instance('upper'+s,upper,cUp,aUp,40);
+    if(dst<15||hero.inspect)instance('cloudSleeve',upper,cRobe,.13*power,43);
+    instance('lower'+s,lower,cLo,aLo,40);
     const hp=place(lower,0,.006,-.391);
     if(s===1){
         const dir=unit(vec(body,blend([.67,-.71,-.39],[.18,.18,.976],charge)));
@@ -1306,8 +1312,9 @@ function daoRate(h){
 function trainStep(h,dt,keys){
  if(h.meditating&&(abs(stickX)+abs(stickY)>.08||['KeyW','KeyS','KeyD','KeyA','KeyE','KeyQ'].some(k=>keys.has(k))))h.meditating=false;
  h.focus+=(max(+h.meditating,Heaven.trance(h))-h.focus)*(1-exp(-dt*6.14));
- if(h.meditating)learn(dt*Saga.trainRate(h));
- else if(h.cast<0&&h.run>.12)learn(dt*h.run*(h.wings?1.34:.83));
+ const medMul=typeof Races!=='undefined'?Races.current().stats.meditateMul:1;
+ if(h.meditating)learn(dt*Saga.trainRate(h)*medMul);
+ else if(h.cast<0&&h.run>.12)learn(dt*h.run*(h.wings?1.34:.83)*medMul);
  dao.elapsed+=dt;
  if(dao.elapsed>=3)savePath()
 }
@@ -3358,6 +3365,7 @@ function moveHero(dt,keys,worldTime=0){
  Orders.tick(hero);
  Arts.update(hero);VFX.retire(hero);
  Heaven.step(hero,dt);Saga.step(hero,dt);
+ if(typeof Gameplay!=='undefined')Gameplay.tick(hero,dt);
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
 }
@@ -3392,7 +3400,8 @@ function walkOrFly(dt,keys,worldTime=0){
  const fast=pressed('ShiftLeft')||pressed('ShiftRight')||sticksFast;
  if(z!==0){h.launch=0;h.drop=false;if(z>0)h.flying=true}
  const len=hypot(x,y);
- const speed=h.flying?((offshore||p[1]>northCape)&&fast&&h.wings?1.49:1)*(h.wings?(fast?58:24):(fast?34:13.4))*(1+dao.stage*.048):(fast?10.2:5.45),d=dt*speed/max(1,len);
+ const raceSpd=typeof Races!=='undefined'?Races.current().stats.speedMul*(Races.isSkillActive('yeu')?1.35:1):1;
+ const speed=(h.flying?((offshore||p[1]>northCape)&&fast&&h.wings?1.49:1)*(h.wings?(fast?58:24):(fast?34:13.4))*(1+dao.stage*.048):(fast?10.2:5.45))*raceSpd,d=dt*speed/max(1,len);
  const dx=(x*cos(h.yaw)-y*sin(h.yaw))*d,dy=(x*sin(h.yaw)+y*cos(h.yaw))*d;
  const dz=h.flying?(h.launch>0?min(dt,h.launch)*6.41:h.drop?-19*dt:z*dt*(h.wings?(fast?34:16):(fast?22:9.5))):0;
  h.launch=max(0,h.launch-dt);
@@ -3685,7 +3694,7 @@ function render(now=performance.now()){
  }
  if(!film)Frontier.draw(eye,fx,aspect,tone);
  drawPlayer(eye,fx,aspect,tone,ritual);
- if(!film){Voyage.lights(eye,fx,aspect,tone);showVisitors(eye,fx,aspect)}
+ if(!film){Voyage.lights(eye,fx,aspect,tone);showVisitors(eye,fx,aspect);if(typeof Gameplay!=='undefined')Gameplay.updateTags(eye,fx,aspect)}
  Cinema.resolve(fx,aspect,tone,ritual);
  if((playing||moveKeys.size||night!==desired)&&!document.hidden)redraw();
 }
@@ -3965,6 +3974,11 @@ function updateCompass(){
  Highlands.chart(g,x,lat,scale,r);
  Frontier.mini(g,x,lat,scale,r);
  Orders.mini(g,x,lat,scale,r);
+ if(typeof Gameplay!=='undefined'){g.lineWidth=1/scale;for(const v of Gameplay.veins){
+   if(hypot(v.x-x,v.y-lat)>r)continue;
+   const done=!!Gameplay.data.veins[v.id];
+   circle(v.x,-v.y,4/scale,done?'#63f5b8':'#ff5f4f','#082026');
+ }}
  for(const [a,b,r] of trackIsles)island(a,b,r,r);
  g.strokeStyle='#e7edcc20';g.lineWidth=.52/scale;
  const step=r*.46;g.beginPath();
@@ -4550,5 +4564,5 @@ async function init(){
    }
  }
 }
-Arts.install();Seals.install();
+Arts.install();Seals.install();if(typeof Gameplay!=='undefined')Gameplay.install();
 window.addEventListener('DOMContentLoaded',init);
