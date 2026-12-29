@@ -3358,7 +3358,10 @@ function slide(dx,dy){
  let z=p[2];
  if(floor!==null&&(floor>z||!h.flying&&floor>z-1.15))z=floor+.021;
  if(barrier(x,y,z+.054,z+1.84)||barrier(x+.16*Math.sign(dx),y+.16*Math.sign(dy),z+step+.026,z+1.76)){if(h.rush>.54)KiemTu.impact(h);return false;}
- if(floor===null||floor<z-1.15)h.flying=true;
+ if(floor===null||floor<z-1.15){
+   if(Fate.early()&&Fate.data.tier<15&&!h.flying)return false;
+   h.flying=true
+ }
  p[0]=x;p[1]=y;p[2]=z;h.floor=floor;
  return true;
 }
@@ -3381,6 +3384,7 @@ function moveHero(dt,keys,worldTime=0){
  Arts.update(hero);VFX.retire(hero);
  Heaven.step(hero,dt);Saga.step(hero,dt);Spirit.tick(hero);Fate.step(hero,dt);
  if(typeof Gameplay!=='undefined')Gameplay.tick(hero,dt);
+ if(Fate.mode)Society.tick(hero,dt);
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
 }
@@ -3752,6 +3756,7 @@ function closeAtlas(){
  if($('#atlas').open)$('#atlas').close()
 }
 function goto(i){
+ if(Fate.early()&&i!==24&&Fate.data.tier<15&&hero){Fate.deny(15);return}
  if(Spirit.active||Spirit.busy)return Spirit.book();
  Frontier.cancel();
  if(film&&hero)resumeRoam();
@@ -4582,7 +4587,7 @@ async function init(){
   prepareTerrain(grid);setup(landData);makeShadow();makeMirror();landReady=true;
   ready=true;goto(0);
   Object.assign(hero,{p:[34,-135,42],origin:[34,-135,42],heading:.206,yaw:.206,viewZ:42,zoom:10.8,tilt:.19,notice:navigator.maxTouchPoints?'Đẩy hết cần để hóa độn quang · Chạm tên đích để xoay hướng':'W · Bay    X · Mở cánh    Shift · Hóa độn quang    O · Định hướng',noticeTime:6});
-  Frontier.start();Saga.install();Spirit.install();Fate.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
+  Frontier.start();Saga.install();Spirit.install();Society.install();Fate.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
  }catch(e){console.warn(e);fallback();
    if(gl&&window.DecompressionStream){
      $('#load').innerHTML='<b>Chưa tải được bản đồ</b><small>Kiểm tra kết nối và thử lại.</small><button id="retryMap">Tải lại</button>';

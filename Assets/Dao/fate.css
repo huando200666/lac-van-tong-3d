@@ -54,3 +54,6 @@
 }
 #daoBook .daoTop button.fGate{font:13px system-ui,sans-serif;padding:6px 11px}
 @media(max-height:490px){#daoBook .daoTop .fGate{display:none}}
+#fBook .fMail{background:#193a39;border-left:2px solid #dfbd77;padding:9px 14px;color:#ffe5ac}
+#fBook [data-social]{overflow-wrap:anywhere}
+body.apprentice:has(#fQuick:not([hidden])) #orderAction{display:none!important}

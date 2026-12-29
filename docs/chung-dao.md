@@ -12,6 +12,17 @@
 6. Trước đại kiếp, khắc hộ phù bằng đan hoặc huyền thiết. Khi thiên lôi nhắm tới, rời tâm sét hoặc nhấn **K** trong cửa sổ hộ thể. Thất bại gây thương thế và giảm căn cơ. Dùng linh thảo hoặc linh lực để điều dưỡng.
 7. Từ Nguyên Anh có thể tiếp tục mạch Thiên thư ở **F3**. Với tâm ma, ghi nhớ ba ấn rồi chạm theo đúng thứ tự. Khi Hóa Thần hậu kỳ đủ 1.200 tu vi, cổng lên Linh Giới tự mở. Dùng **F4** tiếp tục việc ở Thiên Uyên Thành. Sau khi nhận Diệt Trần Đan, đến Trưởng Lão Hội, Thánh Đảo hoặc Linh địa để ngộ pháp tắc bằng **F6**.
 
+## Đạo hữu
+
+Trong ô Phàm Nhân, gặp một đệ tử ở bến Thanh Khê, bấm **L**, rồi **F7**. Trên điện thoại, mở **Đạo lộ → Đạo hữu** và chọn tên người ở gần. Hoàn thành đơn thuốc để giao dịch, tặng linh thảo, cứu chữa hoặc so kiếm.
+
+- Mỗi ca kéo dài 20 giây trong mô phỏng. Người quen có thể gửi thư nhờ tìm thuốc. Nhận lời, giao thuốc trực tiếp, bỏ lỡ hay thất hứa đều ảnh hưởng đến sự tín nhiệm.
+- Với 15 tín nhiệm, có thể mời một đệ tử đi cùng quanh nơi cư trú. Họ bảo vệ bạn trong phạm vi 23 m. Người giữ mốc nhiệm vụ ở lại vị trí để người chơi luôn tìm được.
+- Khi tỉ thí, dùng **J** trong 3,8 m, rời vòng đỏ trước lúc đối thủ ra chiêu. Hai bên so số tầng hộ thể riêng, không trừ máu thật. Rời xa quá 20 m hoặc quá 35 giây sẽ dừng trận.
+- Có 295 tu sĩ ở Nhân Giới, 3 đệ tử mới ở bến và 140 tu sĩ được khởi tạo khi mở Linh Giới. Lịch sử mỗi người giữ 5 ký ức gần nhất. Sổ này có khóa lưu riêng theo ô chơi.
+- Khi ở gần, đệ tử di chuyển theo địa hình, dùng pháp bảo, chọn địch trong tầm, né đòn, viện trợ hoặc rút lui. Quái do NPC tự diệt không trả thưởng cho người đứng xem. Đối với thủ lĩnh, linh mạch và đợt quái, người chơi phải góp sức mới có thể kết liễu.
+- Tu luyện, buôn bán, đấu giá và tìm bảo vật ở xa được tính theo ca. Giao thương liên vùng và chuyến đi liên tục giữa các thành chưa được dựng thành hành trình 3D cho từng người. Khi thọ nguyên cạn, vai phụ truyền lại vị trí cho hậu nhân. Người giữ mốc truyện dùng thọ đan.
+
 ## Dữ liệu và phạm vi
 
 | Thành phần | Cách tích hợp |
@@ -29,6 +40,7 @@ Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối h�
 Dùng máy chủ HTTP tĩnh ở thư mục gốc, cài playwright-core ở thư mục cha hoặc trong dự án. Chạy trong hồ sơ trình duyệt riêng, ví dụ với Chromium đã cài sẵn.
 
 ```sh
+node tests/society.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/fate.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/spirit.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/journey.mjs http://localhost:8000/ /usr/bin/chromium
@@ -39,7 +51,7 @@ Bộ thử dùng phím và nút trong trình duyệt, tăng tốc đồng hồ m
 
 ## Lộ trình tiếp theo
 
-- Bổ sung ký ức, quan hệ, lịch sinh hoạt và chiến đấu tự chủ của NPC.
+- Mở rộng việc di chuyển liên vùng và hoạt động của thương đoàn.
 - Phát triển kho vật phẩm, công pháp, trang bị, linh thú và phi thuyền.
 - Mở rộng truyện theo vùng, nghề nghiệp, kinh tế, sự kiện động và nội dung hậu kỳ.
 - Hoàn thiện hình ảnh, âm thanh, cân bằng và đo hiệu năng.

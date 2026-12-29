@@ -120,6 +120,13 @@ const Orders=(()=>{
      seats.push(seat)
    }
    for(const {x,y,z,i,j} of Estates.hamlets)inhabit(groups[i],[x,y-5,z+.11],j%4,'Du tu')
+   if(Fate.mode){
+     // The recruits share Lạc Vân's arts. Append after all legacy slots.
+     const students=[['Lâm Chiêu',-3.8,-270],['Dư Hoài Thanh',4.5,-271],['Thẩm Nhược',-6.4,-280]];
+     for(const [i,[name,x,y]] of students.entries()){
+       const m=inhabit(groups[18],[x,y,-51.917],i===2?1:0,'Đệ tử ở bến');m.name=name;m.village=true
+     }
+   }
  }
  let nearby=[],anchorX=-99999,anchorY=-99999,near=null,trial=null,burst=null;
  let prompt,banner,bar,caption,ward,slots=[],witness,patron;
@@ -168,6 +175,7 @@ const Orders=(()=>{
      if(!trial)challenge(m);
      else status('Né vùng đỏ · J cận chiến · 2–5 từ xa · R trong 21 m')
    }else{
+     Society.meet(m);
      const first=!record.seen[m.id];
      if(first){record.seen[m.id]=1;learn(3+m.rank*2);write()}
      if(m.chief&&clock-m.last<9){
@@ -283,6 +291,7 @@ const Orders=(()=>{
    return time<0||time>span?0:curve(0,.8,span*.71,span,time)
  }
  function position(m,t){
+   if(m.life&&Society.point(m))return m.life.p;
    const p=local(m);
    if(m.chief||m.role==='Gia chủ'||m.role==='Động chủ'||m.rank>1)return p;
    const phase=m.n*1.74;
@@ -331,7 +340,7 @@ const Orders=(()=>{
          part('sectarm',M);
          if(ghost)glow(place(M,0,0,-.59),1.22,g.color,alpha*.77)
        }
-       part('sectfoot',compose(body,at([.103*s,!ghost&&m.rank<2 ? .09*s*cos(t*.58+m.n*1.74):0,0])))
+       part('sectfoot',compose(body,at([.103*s,!ghost&&m.life?.walking ? .14*s*cos(t*8):!ghost&&!m.life&&m.rank<2 ? .09*s*cos(t*.58+m.n*1.74):0,0])))
      }
    }
    function art(m,p,A,angle){
@@ -407,7 +416,7 @@ const Orders=(()=>{
      }
    }
    for(const m of neighbors()){
-     const p=m.type==='guardian'?local(m):position(m,t),d=distance(p,eye);
+     const p=m.type==='guardian'?local(m):m.life?.view||position(m,t),d=distance(p,eye);
      if(m.type==='guardian'){
        if(d>136||cd(m))continue;
        const a=add(p,Z,.12),c=m.group.color;
@@ -448,8 +457,8 @@ const Orders=(()=>{
      }
      if(d>(m.chief?125:49+q*14)||!visible([...p,6,6,m.chief?19:6],0,false))continue;
      const A=(!trial&&h.cast<0&&d<(m.chief?54:22+12*fx))?strengthAt(m,t):0;
-     const angle=m.air?m.angle:facing(p,h);
-     if(m.air){
+     const angle=m.air?m.angle:m.life?.p?m.life.angle:facing(p,h);
+     if(m.air||m.life?.air){
        const d=[-sin(angle),cos(angle),0],a=add(p,d,1.77);
        instance('spirit',compose(direct(a,mul(d,-1)),sc(2.7)),m.group.color,.28,1);
        beam(p,add(p,d,-5),.14,m.group.color,.74)
@@ -459,7 +468,8 @@ const Orders=(()=>{
        rune('lotus',add(p,Z,.096),X,Y,2.47,.16*t,m.group.color,.69);
        glow(add(p,Z,2.55),.61,Gold,.61)
      }
-     if(A>.014)art(m,p,A,angle)
+     if(A>.014)art(m,p,A,angle);
+     if(m.life&&d<43)Society.draw(m,p,t,instance,rune,glow,beam,bolt)
    }
    if(trial?.help&&h.cast<0){
      const {p,m,since}=trial.help,A=curve(0,.31,1.57,2.28,t-since);
@@ -503,7 +513,7 @@ const Orders=(()=>{
      const dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
      const items=[];
      for(const m of neighbors()){
-       const boss=m.type==='guardian',range=here(m,hero);
+       const boss=m.type==='guardian',range=m.life?distance(position(m,clock),hero.p):here(m,hero);
        if(range>(boss?58:m.chief?33:16)||boss&&cd(m)||trial||!m.chief&&!boss&&hero.attack>=0)continue;
        const u=add(add(boss?local(m):position(m,clock),Z,boss?height(m)+5.34:2.22+.07*m.rank),eye,-1),d=dot(u,forward);
        if(d<=.66)continue;
@@ -518,7 +528,7 @@ const Orders=(()=>{
        const tag=slots[i++];
        const title=boss?'✦ '+m.name+' · Boss':m.name+' · '+tiers[m.rank];
        const state=boss?m.group.name:m.chief?(strengthAt(m,clock)>.1?m.group.form:(Spirit.active?m.role:'Tông chủ')+' · '+m.group.name):strengthAt(m,clock)>.1?m.art:m.role+' · '+m.group.name;
-       const text=title+'\n'+state;
+       const text=title+'\n'+(m.life&&!m.chief?Society.label(m):state);
        if(tag.textContent!==text){tag.textContent=text;tag.className=boss?'guardianTag':'tier'+m.rank}
        tag.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';
        tag.hidden=false;points.push({x,y});
@@ -557,6 +567,6 @@ const Orders=(()=>{
    if(o.cat==='masters')return record.seen[o.group.leader.id]?'✓':'Hóa Thần';
    return symbols[o.cat]||o.level+' ◆'
  }
- return {defeated:g=>!!record.won[g.key],placeName,spar,focus,install,action,draw,beasts,tick,labels,retreat,places,groups,folk,headings,colors,symbols,badge,mini,
+ return {neighbors,defeated:g=>!!record.won[g.key],placeName,spar,focus,install,action,draw,beasts,tick,labels,retreat,places,groups,folk,headings,colors,symbols,badge,mini,
    get trial(){return trial},get busy(){return !!prompt&&!prompt.hidden},get wins(){return Object.keys(record.won).length}}
 })();

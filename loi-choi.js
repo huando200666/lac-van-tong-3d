@@ -331,6 +331,7 @@ const Gameplay=(()=>{
 
  function damageEnemy(e,rawDmg,opts={}){
   if(!e||e.hp<=0)return;
+  if(Fate.mode)e.taggedUntil=clock+14;
   const r=Races.current(),isCrit=opts.crit||Math.random()<.16;
   let dmg=Math.round(rawDmg*(isCrit?1.45:1)*(clock<dodgeBuffUntil?1.25:1));
   if(Races.isSkillActive('nhan'))dmg=Math.round(dmg*1.3);
@@ -364,6 +365,20 @@ const Gameplay=(()=>{
   uiDirty=true;
  }
 
+ // Untagged NPC kills must never pay the player or clear quest gates.
+ function npcHit(e,dmg,type){
+   if(e.hp<=0||!Fate.mode)return false;
+   const shared=e.taggedUntil>clock;
+   const gated=e.isBoss||e.veinId||e.waveTag;
+   e.hp=max(!shared&&gated?1:0,e.hp-dmg);
+   if(type===3)e.slow=max(e.slow,.86);
+   if(type===1)e.stun=max(e.stun,.24);
+   e.hitFlash=.2;uiDirty=true;
+   if(e.hp)return false;
+   if(shared)onEnemyKilled(e);
+   else if(e.spotId)cooldowns.set('s_'+e.spotId,clock+40);
+   return true
+ }
  function onEnemyKilled(e,opts={}){
   if(Spirit.active)Spirit.slain(e);
   data.kills++;
@@ -538,7 +553,9 @@ const Gameplay=(()=>{
    }
    if(e.sea!==sea)continue;
 
-   const dx=hx-e.p[0],dy=hy-e.p[1],dist=hypot(dx,dy);
+   const bait=Fate.mode?Society.provoke(e,hypot(hx-e.p[0],hy-e.p[1])):null;
+   const tx=bait?bait[0]:hx,ty=bait?bait[1]+(e.sea?oceanSpan:0):hy,tz=bait?bait[2]:hz;
+   const dx=tx-e.p[0],dy=ty-e.p[1],dist=hypot(dx,dy);
    if(e.stun>0){e.aim=null;continue}
 
    // Chạy lại gần hoặc tuần tra
@@ -554,6 +571,7 @@ const Gameplay=(()=>{
     // AI ra chiêu có cảnh báo đỏ
     if(e.aim){
      if(clock>=e.strikeAt){
+      Society.enemiesHit(e.aim,e.aimR,e.atk);
       const hitDist=hypot(hx-e.aim[0],hy-e.aim[1]);
       if(hitDist<e.aimR&&abs(hz-e.aim[2])<5&&h.cast<0){
        if(h.blink>=0||h.rush>.48){
@@ -578,7 +596,7 @@ const Gameplay=(()=>{
       e.aiNext=clock+(e.isBoss?1.8:2.4);
      }
     }else if(dist<11&&clock>=e.aiNext){
-     e.aim=[hx,hy,hz];
+     e.aim=[tx,ty,tz];
      e.aimR=e.isBoss?4.2:3.0;
      e.strikeAt=clock+(e.isBoss?1.15:1.35);
     }
@@ -776,6 +794,7 @@ const Gameplay=(()=>{
  }
 
  function travelToVein(v){
+  if(Fate.early()&&Fate.deny(15)){closeDialog();return}
   if(Spirit.active||Spirit.busy){closeDialog();Spirit.book();return}
   closeDialog();
   if(v.sea){
@@ -1040,7 +1059,7 @@ const Gameplay=(()=>{
   damageOfficialBoss,
   onRaceChange,
   startWaveChallenge,
-  changeRealm,save,
+  changeRealm,save,npcHit,maxHp,
   get inWave(){return !!waveState},
   get enemies(){return enemies},
   get hp(){return hp},

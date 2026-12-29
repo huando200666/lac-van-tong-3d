@@ -10,6 +10,10 @@ Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhâ
 
 Nhân vật mới bắt đầu năm 16 tuổi. Chọn gia đình và linh căn, dùng **L** hái thuốc, theo dấu tới sân tập rồi dùng **J** ba lần. **F6** mở Đạo lộ để khảo hạch, bế quan, chuẩn bị hộ phù và phá tâm ma. Ô lưu Tự do vẫn ở đường dẫn cũ.
 
+### Đạo hữu
+
+Thử **F7** hoặc **Đạo lộ → Đạo hữu** tại bến Thanh Khê. Làm quen, tặng thuốc, so kiếm và nhận thư. Khi đạt 15 tín nhiệm có thể mời một đệ tử bảo vệ bạn quanh nơi cư trú. Tông chủ và người giữ nhiệm vụ vẫn ở vị trí cũ.
+
 ## Linh Giới · Thiên Uyên Thành
 
 [Mở giới môn](https://huando200666.github.io/lac-van-tong-3d/?linhgioi=1) · [Cảnh đêm](docs/linh-gioi/dem.jpg)

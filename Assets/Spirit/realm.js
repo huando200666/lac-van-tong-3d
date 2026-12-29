@@ -83,7 +83,8 @@ const Spirit=(()=>{
        m.x=s.x+r*cos(a);m.y=s.y+r*sin(a);m.z=s.z+19+sin(a*3)*3+5*(m.n%2);m.angle=a;
        continue
      }
-     const d=distance(h.p,m)/(m.leader?1.15:1);
+     const p=Society.point(m);
+     const d=(p?hypot(p[0]-h.p[0],p[1]-h.p[1],p[2]-h.p[2]):distance(h.p,m))/(m.leader?1.15:1);
      if(d<best){best=d;closest=m}
    }
    const el=$('#orderAction');
@@ -111,7 +112,7 @@ const Spirit=(()=>{
  function action(){
    const m=closest;
    if(!m||Heaven.trial||hero.cast>=0)return true;
-   m.last=clock;
+   m.last=clock;Society.meet(m);
    const first=!data.met.includes(m.n);
    if(first){data.met.push(m.n);market.player.money+=5;savePath()}
    if(m.leader&&m.site===quest()?.[0]&&data.step!==4)complete();
@@ -151,7 +152,7 @@ const Spirit=(()=>{
    mortal={hero,offshore,target:Frontier.target};Frontier.cancel();
    nearest=selectedMonk=null;nameTags.length=0;
    active=true;offshore=false;
-   placeHero(2);Gameplay.changeRealm();census();
+   placeHero(2);Gameplay.changeRealm();census();Society.enroll(folk);
    document.body.classList.add('spiritRealm');document.body.classList.remove('clean');
    dest=quest()?.[0]??12;
    const first=!data.crossed;
