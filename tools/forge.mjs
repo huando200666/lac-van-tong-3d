@@ -343,4 +343,8 @@ for(let n of ['tuft','herb'])asset(n,()=>{
  }
 });
 save('Vegetation','forest','Toàn tuyến');
+import {sculpt} from "./spirits.mjs";
+import {pack} from "./pack.mjs";
+sculpt({asset,grid,tube,oval,cord,loop,save,low:()=>lite});
+await pack("Creatures/guardians.glb.gz");
 fs.writeFileSync('manifest.json',JSON.stringify(manifest,null,1)+'\n');

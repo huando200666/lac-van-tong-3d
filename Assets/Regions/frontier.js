@@ -101,6 +101,7 @@ const Frontier=(()=>{
        if(hypot(a.target[0]-m.x,a.target[1]-m.y,a.target[2]-m.z)<10){struck.add(a);hits+=2}
      }
      if(hits){
+        if(d<4.3)KiemTu.impact(h);
         const n=(hp.get(m.id)??sites[m.index][4])-hits;
         if(n<=0){hp.delete(m.id);award(m)}else{hp.set(m.id,n);notice(m.name+' · Còn '+n+' tầng hộ thể')}
      }
@@ -221,7 +222,7 @@ const Frontier=(()=>{
  const locations=sites.map(([name,x,y,z,level],i)=>({name,x,y,z,level,i})).concat([{name:'Lạc Vân Tông',x:34,y:-135,level:1,i:12},{name:'Loạn Tinh Hải',x:0,y:5100,level:4,i:13}]);
  let dialog,map,info,go,base,choice,scale,cx,cy,w,h,points,drag;
  function install(){
-   const panel=$('#fine');
+   const panel=$('#fine');Familiars.install(panel);
    for(const [key,title,values] of [
      ['resolution','Độ phân giải',[.6,.8,1,1.1]],['distance','Tầm nhìn',[.72,.9,1,1.18]],['shadow','Bóng đổ',[0,1]],
      ['grass','Mật độ cỏ',[0,.35,1,1.5]],['water','Sóng nước',[0,.5,1]],['clouds','Mây',[0,.55,1]],

@@ -83,7 +83,7 @@ const KiemTu=(()=>{
    })
  }
  function init(){
-   return {f:0,df:0,fast:0,dfast:0,swing:0,dswing:0,cloth:0,dcloth:0,draw:0,ddraw:0,spell:0,dspell:0,dip:0,ddip:0,turn:0,dturn:0,launch:0,land:-2,combo:0,hold:-2,last:-2}
+   return {f:0,df:0,fast:0,dfast:0,swing:0,dswing:0,cloth:0,dcloth:0,draw:0,ddraw:0,spell:0,dspell:0,dip:0,ddip:0,turn:0,dturn:0,guard:0,dguard:0,impact:-3,launch:0,land:-2,combo:0,hold:-2,last:-2}
  }
  function rig(h){
    if(!state.has(h))state.set(h,init());
@@ -96,6 +96,7 @@ const KiemTu=(()=>{
  function attack(h){
    const s=rig(h);s.combo=clock-s.last<1.26?(s.combo+1)%3:0;s.last=clock;s.hold=clock+1.35
  }
+ function impact(h){const r=rig(h);if(clock-r.impact>.78)r.impact=clock}
  function landing(h){rig(h).land=clock}
  function step(h,dt,fast){
    const s=rig(h),yaw=h.heading;
@@ -103,10 +104,11 @@ const KiemTu=(()=>{
    spring(s,'turn',max(-1,min(1,Math.atan2(sin(a),cos(a))/dt*.187)),dt,7);
    spring(s,'fast',fast?h.run:0,dt,12);
    spring(s,'f',h.run*(.54+.34*h.air+.32*s.fast)+.38*h.rush+.41*h.flash,dt,7.5);
-   spring(s,'cloth',s.f,dt,9);
+   spring(s,'cloth',s.f+.09*(Frontier.climate()[2]-1),dt,9);
    spring(s,'swing',sin(h.step)*h.run*(1-.64*h.air)+s.turn,dt,8.25);
    spring(s,'dip',curve(0,.041,.12,.47,clock-s.land),dt,23);
    spring(s,'spell',h.channel>clock&&h.attack<0&&h.cast<0?1:0,dt,16);
+   spring(s,'guard',clock<s.hold&&h.attack<0&&h.cast<0&&!h.flying&&!h.meditating?1-h.run:0,dt,12);
    spring(s,'draw',clock<s.hold||h.cast>=0||s.spell>.012?1:0,dt,clock<s.last+.23?43:14);
  }
  function bones(s,t,wind){
@@ -201,7 +203,7 @@ const KiemTu=(()=>{
  vec3 brocade(){
    vec3 V=normalize(eye-pt),N=normalize(normal);
    if(dot(N,V)<0.)N=-N;
-   vec3 L=normalize(vec3(-.58,-.41,.78)),H=normalize(V+L);
+   vec3 L=normalize(mix(vec3(-.58,-.41,.78),keySun,.43)),H=normalize(V+L);
    float nl=max(.001,dot(N,L)),nv=max(.001,dot(N,V)),nh=max(.0,dot(N,H));
    vec3 c=pigment.rgb;float a=pigment.a;
    float metal=0.,rough=.52,coat=.0;
@@ -278,14 +280,36 @@ const KiemTu=(()=>{
    vec3 diffuse=albedo*(ambient+.61*nl*vec3(1.,.961,.85))*(1.-.73*metal);
    vec3 result=diffuse+.72*spec*nl+metal*F0*(.32+.47*smoothstep(-.38,.74,sky)+.79*exp(-abs(sky-.39)*8.));
    result+=edge*coat*vec3(.9,.96,1.);
+   if(library.z>0.)result+=envLight(reflect(-V,N),rough*6.1)*(.23*metal*F0+.051*edge);
+   result*=1.-.136*climate.x;
+   result+=vec3(.12,.128,.164)*climate.y;
    result*=mix(vec3(1.),vec3(.586,.706,.958),motion.w);
    result=sqrt(max(vec3(0.),result))+emissive+tone.rgb*tone.a*(edge*.31+.073);
    return min(result,vec3(.84))+.16*(1.-exp(-6.25*max(result-.84,vec3(0.))));
  }
  void main(){
+ if(style==36){
+    vec3 n=normalize(normal),v=normalize(eye-pt);
+    if(dot(n,v)<0.)n=-n;
+    float rim=pow(1.-max(.0,dot(n,v)),2.);
+    float l=max(.0,dot(n,keySun)),m=abs(pigment.a-3.)<.1?1.:0.;
+    vec3 albedo=pigment.rgb;
+    if(library.z>.0&&pigment.a>12.5){
+      float nap=texture(grainMap,modelPt.xy*vec2(.48,.074)+modelPt.z*.24).r;
+      float strand=sin((modelPt.x+modelPt.z*.53)*244.+nap*21.);
+      albedo*=.833+.231*nap+.046*strand;
+      albedo+=vec3(.086,.068,.054)*pow(max(0.,dot(n,normalize(v+keySun))),18.);
+      albedo*=.816+.184*smoothstep(-.41,.17,modelPt.z);
+    }
+    vec3 lit=albedo*(.674+.32*l+.101*n.z);
+    lit+=vec3(.99,.82,.56)*m*pow(max(.0,dot(n,normalize(v+keySun))),25.)*.424;
+    lit*=mix(vec3(1.),vec3(.495,.598,.74),motion.w);
+    lit+=tone.rgb*(.119*rim+(abs(pigment.a-12.)<.1?.36:0.));
+    frag=vec4(lit,1.);return;
+ }
  if(style>=40){frag=vec4(brocade(),1.);return;}
 `;
-   return [v,f.replace('void main(){',material)]
+   return [v,SilkRoad.inject(f.replace('void main(){',material))]
  }
- return {tailor,step,rig,attack,landing,attire,blade,shaders,send}
+ return {tailor,impact,step,rig,attack,landing,attire,blade,shaders,send}
 })();

@@ -930,5 +930,1065 @@
    "grass",
    "light"
   ]
+ },
+ "lingHo": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 67464,
+  "metres": [
+   0.81,
+   0.94,
+   1.81
+  ],
+  "triangles": 1084,
+  "materials": [
+   "hide",
+   "gold",
+   "crystal"
+  ]
+ },
+ "lingHoFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 35448,
+  "metres": [
+   0.81,
+   0.89,
+   1.81
+  ],
+  "triangles": 468,
+  "materials": [
+   "hide",
+   "gold",
+   "crystal"
+  ]
+ },
+ "lingHoFace": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 114468,
+  "metres": [
+   0.94,
+   0.59,
+   0.64
+  ],
+  "triangles": 2646,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingHoFaceFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 31848,
+  "metres": [
+   0.68,
+   0.59,
+   0.63
+  ],
+  "triangles": 604,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingHoArm": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 10884,
+  "metres": [
+   0.32,
+   0.67,
+   0.39
+  ],
+  "triangles": 254,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHoArmFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 4704,
+  "metres": [
+   0.31,
+   0.67,
+   0.39
+  ],
+  "triangles": 80,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHoFoot": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 15168,
+  "metres": [
+   0.19,
+   0.51,
+   0.33
+  ],
+  "triangles": 296,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingHoFootFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 5316,
+  "metres": [
+   0.18,
+   0.51,
+   0.27
+  ],
+  "triangles": 86,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingHoTail": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 9792,
+  "metres": [
+   0.1,
+   0.57,
+   1.07
+  ],
+  "triangles": 96,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHoTailFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 9792,
+  "metres": [
+   0.1,
+   0.57,
+   1.07
+  ],
+  "triangles": 96,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingLan": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 337896,
+  "metres": [
+   1.06,
+   1.43,
+   2.01
+  ],
+  "triangles": 8980,
+  "materials": [
+   "hide",
+   "gold",
+   "crystal"
+  ]
+ },
+ "lingLanFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 30672,
+  "metres": [
+   1.05,
+   1.39,
+   2.01
+  ],
+  "triangles": 424,
+  "materials": [
+   "hide",
+   "gold",
+   "crystal"
+  ]
+ },
+ "lingLanFace": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 101676,
+  "metres": [
+   0.82,
+   1.09,
+   1.03
+  ],
+  "triangles": 2226,
+  "materials": [
+   "hide",
+   "crystal",
+   "gold"
+  ]
+ },
+ "lingLanFaceFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 37944,
+  "metres": [
+   0.82,
+   1.09,
+   1.03
+  ],
+  "triangles": 596,
+  "materials": [
+   "hide",
+   "crystal",
+   "gold"
+  ]
+ },
+ "lingLanArm": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 9456,
+  "metres": [
+   0.3,
+   0.67,
+   0.39
+  ],
+  "triangles": 240,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingLanArmFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 3888,
+  "metres": [
+   0.29,
+   0.67,
+   0.39
+  ],
+  "triangles": 72,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingLanFoot": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 10884,
+  "metres": [
+   0.19,
+   0.51,
+   0.27
+  ],
+  "triangles": 254,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingLanFootFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 5316,
+  "metres": [
+   0.18,
+   0.51,
+   0.27
+  ],
+  "triangles": 86,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingLanTail": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 9792,
+  "metres": [
+   0.3,
+   0.72,
+   1.09
+  ],
+  "triangles": 96,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingLanTailFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 9792,
+  "metres": [
+   0.3,
+   0.72,
+   1.09
+  ],
+  "triangles": 96,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHoLy": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 44616,
+  "metres": [
+   1.06,
+   0.94,
+   1.81
+  ],
+  "triangles": 860,
+  "materials": [
+   "hide",
+   "gold",
+   "crystal"
+  ]
+ },
+ "lingHoLyFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 22392,
+  "metres": [
+   1.05,
+   0.89,
+   1.81
+  ],
+  "triangles": 340,
+  "materials": [
+   "hide",
+   "gold",
+   "crystal"
+  ]
+ },
+ "lingHoLyFace": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 87396,
+  "metres": [
+   0.82,
+   0.76,
+   0.68
+  ],
+  "triangles": 2086,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingHoLyFaceFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 27336,
+  "metres": [
+   0.82,
+   0.76,
+   0.68
+  ],
+  "triangles": 492,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingHoLyArm": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 9456,
+  "metres": [
+   0.3,
+   0.67,
+   0.39
+  ],
+  "triangles": 240,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHoLyArmFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 3888,
+  "metres": [
+   0.29,
+   0.67,
+   0.39
+  ],
+  "triangles": 72,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHoLyFoot": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 15168,
+  "metres": [
+   0.19,
+   0.51,
+   0.33
+  ],
+  "triangles": 296,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingHoLyFootFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 5316,
+  "metres": [
+   0.18,
+   0.51,
+   0.27
+  ],
+  "triangles": 86,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingHoLyTail": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 6768,
+  "metres": [
+   0.37,
+   0.67,
+   1.4
+  ],
+  "triangles": 168,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHoLyTailFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 3120,
+  "metres": [
+   0.37,
+   0.65,
+   1.4
+  ],
+  "triangles": 72,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingMa": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 39096,
+  "metres": [
+   0.81,
+   1.43,
+   2.01
+  ],
+  "triangles": 748,
+  "materials": [
+   "hide",
+   "gold",
+   "crystal"
+  ]
+ },
+ "lingMaFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 20880,
+  "metres": [
+   0.81,
+   1.39,
+   2.01
+  ],
+  "triangles": 328,
+  "materials": [
+   "hide",
+   "gold",
+   "crystal"
+  ]
+ },
+ "lingMaFace": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 75972,
+  "metres": [
+   0.55,
+   0.65,
+   0.76
+  ],
+  "triangles": 1974,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingMaFaceFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 20808,
+  "metres": [
+   0.55,
+   0.65,
+   0.76
+  ],
+  "triangles": 428,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingMaArm": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 9456,
+  "metres": [
+   0.3,
+   0.67,
+   0.39
+  ],
+  "triangles": 240,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingMaArmFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 3888,
+  "metres": [
+   0.29,
+   0.67,
+   0.39
+  ],
+  "triangles": 72,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingMaFoot": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 10884,
+  "metres": [
+   0.19,
+   0.51,
+   0.27
+  ],
+  "triangles": 254,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingMaFootFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 5316,
+  "metres": [
+   0.18,
+   0.51,
+   0.27
+  ],
+  "triangles": 86,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingMaTail": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 9792,
+  "metres": [
+   0.3,
+   0.72,
+   1.09
+  ],
+  "triangles": 96,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingMaTailFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 9792,
+  "metres": [
+   0.3,
+   0.72,
+   1.09
+  ],
+  "triangles": 96,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHac": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 6312,
+  "metres": [
+   0.45,
+   0.46,
+   1.79
+  ],
+  "triangles": 132,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHacFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 4008,
+  "metres": [
+   0.45,
+   0.41,
+   1.79
+  ],
+  "triangles": 68,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHacNeck": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 37884,
+  "metres": [
+   0.24,
+   0.77,
+   1.12
+  ],
+  "triangles": 1050,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHacNeckFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 12216,
+  "metres": [
+   0.24,
+   0.75,
+   1.12
+  ],
+  "triangles": 292,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHacWing": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 42096,
+  "metres": [
+   0.96,
+   0.25,
+   1.15
+  ],
+  "triangles": 560,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHacWingFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 10824,
+  "metres": [
+   0.92,
+   0.24,
+   1.15
+  ],
+  "triangles": 140,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHacTip": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 34272,
+  "metres": [
+   1.29,
+   0.45,
+   1.22
+  ],
+  "triangles": 336,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHacTipFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 13464,
+  "metres": [
+   1.33,
+   0.5,
+   1.25
+  ],
+  "triangles": 132,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHacTail": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 3384,
+  "metres": [
+   0.17,
+   0.23,
+   0.49
+  ],
+  "triangles": 84,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingHacTailFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 1560,
+  "metres": [
+   0.17,
+   0.23,
+   0.49
+  ],
+  "triangles": 36,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingTuoc": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 6312,
+  "metres": [
+   0.45,
+   0.46,
+   1.79
+  ],
+  "triangles": 132,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingTuocFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 4008,
+  "metres": [
+   0.45,
+   0.41,
+   1.79
+  ],
+  "triangles": 68,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingTuocNeck": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 40740,
+  "metres": [
+   0.24,
+   0.87,
+   1.12
+  ],
+  "triangles": 1078,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingTuocNeckFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 13848,
+  "metres": [
+   0.24,
+   0.86,
+   1.12
+  ],
+  "triangles": 308,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingTuocWing": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 42096,
+  "metres": [
+   0.96,
+   0.25,
+   1.15
+  ],
+  "triangles": 560,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingTuocWingFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 10824,
+  "metres": [
+   0.92,
+   0.24,
+   1.15
+  ],
+  "triangles": 140,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingTuocTip": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 34272,
+  "metres": [
+   1.29,
+   0.45,
+   1.22
+  ],
+  "triangles": 336,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingTuocTipFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 13464,
+  "metres": [
+   1.33,
+   0.5,
+   1.25
+  ],
+  "triangles": 132,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingTuocTail": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 19032,
+  "metres": [
+   0.17,
+   0.29,
+   2.12
+  ],
+  "triangles": 532,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingTuocTailFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 6072,
+  "metres": [
+   0.17,
+   0.28,
+   2.12
+  ],
+  "triangles": 148,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingQuy": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 292404,
+  "metres": [
+   1.69,
+   1.42,
+   2.28
+  ],
+  "triangles": 8022,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingQuyFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 89568,
+  "metres": [
+   1.68,
+   1.42,
+   2.28
+  ],
+  "triangles": 2064,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingQuyHead": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 22776,
+  "metres": [
+   0.77,
+   0.76,
+   1.02
+  ],
+  "triangles": 588,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingQuyHeadFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 8112,
+  "metres": [
+   0.77,
+   0.74,
+   1.02
+  ],
+  "triangles": 176,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingQuyFin": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 3384,
+  "metres": [
+   0.78,
+   0.41,
+   0.81
+  ],
+  "triangles": 84,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingQuyFinFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 1560,
+  "metres": [
+   0.78,
+   0.41,
+   0.81
+  ],
+  "triangles": 36,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingQuySnake": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 1836,
+  "metres": [
+   0.13,
+   0.14,
+   0.2
+  ],
+  "triangles": 18,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingQuySnakeFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 1836,
+  "metres": [
+   0.13,
+   0.14,
+   0.2
+  ],
+  "triangles": 18,
+  "materials": [
+   "hide"
+  ]
  }
 }

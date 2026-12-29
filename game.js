@@ -953,6 +953,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  else {nearest=null;nameTags.length=0}
  if(hero&&!film)Arts.fx(hero,t,eye,instance,glow,rune);
  if(hero&&!film)Frontier.people(t,hero,eye,instance,glow,rune,beam);
+ if(hero&&!film)Familiars.draw(t,hero,eye,instance,glow,rune,beam);
  const guard=list;list={};bank=1;
  if(hero)shrink=smooth(.06,.93,Voyage.strength(hero));
  if(!hero||shrink>.995)return {list,guard,spine,motion:[t,0,wind,sunlight]};
@@ -968,7 +969,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  }
  const age=hero.cast,attack=hero.attack,run=hero.run,air=hero.air;
  const power=curve(0,.72,5.28,6.4,age),charge=curve(.1,.84,3.25,4.19,age),hit=curve(0,.18,.26,.68,attack);
- const rig=KiemTu.rig(hero),spring=rig.dip,jump=hero.launch>0?sin((1-hero.launch/.425)*Math.PI):0;
+ const rig=KiemTu.rig(hero),spring=rig.dip,guarded=rig.guard*(1-hero.focus),flinch=curve(0,.072,.112,.462,clock-rig.impact),jump=hero.launch>0?sin((1-hero.launch/.425)*Math.PI):0;
  const blinkPose=curve(0,.056,.149,.57,hero.blink);
  const swing=sin(hero.step),pace=run*(1-air)*(.714+.286*rig.fast);
  const reverse=rig.combo===1?-1:1;
@@ -977,8 +978,8 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  const floatHeight=hero.focus*.32-.124*spring+.081*jump+air*(.056*sin(t*2.07)+.041)+abs(swing)*pace*.056;
  const root=compose(at(add(feet,Z,floatHeight)),RZ(yawBody));
  innerLight(hero,t,root,instance,rune,glow,beam,bolt);
- const lean=air*run*(.358+.263*hero.rush)+(.073+.098*rig.fast)*pace+.17*blinkPose+.126*spring+breath;
- const body=compose(root,at([0,0,1.066]),RX(-lean),RZ((.14*swing*pace)+reverse*slashEase*(1.03*hit-1.8*curve(.135,.312,.34,.62,attack))+.17*rig.spell),at([0,0,-1.066]));
+ const lean=air*run*(.358+.263*hero.rush)+(.073+.098*rig.fast)*pace+.17*blinkPose+.126*spring+breath+.073*guarded-.225*flinch;
+ const body=compose(root,at([0,0,1.066]),RX(-lean),RY(-air*rig.turn*(.143+.186*hero.rush)),RZ(.16*guarded+(.14*swing*pace)+reverse*slashEase*(1.03*hit-1.8*curve(.135,.312,.34,.62,attack))+.17*rig.spell),at([0,0,-1.066]));
  wingsFX(hero,t,body,root,rt,camUp,instance,glow,beam,rune,flare,bolt);
  const skull=compose(body,at([0,0,1.6]),RX(lean*.78+.05*charge+breath-.09*hero.focus),RZ(.031*sin(t*.99)),at([0,0,-1.6]));
  instance('body',body,Jade,power*.4,40);
@@ -995,10 +996,10 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  }
  let blade,hand;
  for(const s of [-1,1]){
-    const lift=(s===-1?1.18*rig.spell:.62*rig.spell)+.32*spring+.17*jump+hero.focus*.854+(s===1?charge*.99+hit*1.01:.89*power);
+    const lift=.26*flinch+guarded*(s===1?.244:.122)+(s===-1?1.18*rig.spell:.62*rig.spell)+.32*spring+.17*jump+hero.focus*.854+(s===1?charge*.99+hit*1.01:.89*power);
     const spread=.266+air*(.172+.184*hero.span)+power*(s===1?.4:.98)+run*.12-.206*rig.spell;
     const upper=compose(body,at([s*.238,0,1.458]),RZ(s*(.41*hero.focus+.29*rig.spell)),RY(-s*spread),RX(-.125-s*.49*pace*swing+lift-.39*air*run));
-    const lower=compose(upper,at([0,0,-.288]),RX(.373+.127*air+.84*lift+.06*cos(t*2.2)));
+    const lower=compose(upper,at([0,0,-.288]),RX(.373+.28*guarded+.127*air+.84*lift+.06*cos(t*2.2)));
     instance('upper'+s,upper,Ice,.2*power,40);
     if(dst<15||hero.inspect)instance('cloudSleeve',upper,W,.13*power,43);
     instance('lower'+s,lower,Jade,.41*power,40);
@@ -3128,6 +3129,19 @@ function guardian(t,hero,eye,instance,glow,rune,beam){
    glow(root[3],4.8,Mint,.5);
    return bones
  }
+ if(chosenQuality>0&&Frontier.settings.fx!==0){
+   for(const side of [-1,1]){
+     let previous;
+     for(let j=1;j<58;j+=2){
+       let angle=t*1.16-.231*j+side*1.57;
+       const r=2.04*(1.-j/81.)+.44*salute;
+       const p=place(frames[j],r*cos(angle),0,r*sin(angle));
+       if(previous)beam(previous,p,.091*(1.-j/70.),side<0?Gold:Mint,.29+.2*salute);
+       if(j%8===1)glow(p,.184,Mint,.62,true);
+       previous=p
+     }
+   }
+ }
  instance('plume',frames[60],Jade,.08,7);
  for(const q of [8,37])for(const s of [-1,1]){
     const rr=t*1.14+s*.39-q*.116;
@@ -3309,7 +3323,7 @@ function slide(dx,dy){
  let floor=surface(x,y,p[2]+step);
  let z=p[2];
  if(floor!==null&&(floor>z||!h.flying&&floor>z-1.15))z=floor+.021;
- if(barrier(x,y,z+.054,z+1.84)||barrier(x+.16*Math.sign(dx),y+.16*Math.sign(dy),z+step+.026,z+1.76))return false;
+ if(barrier(x,y,z+.054,z+1.84)||barrier(x+.16*Math.sign(dx),y+.16*Math.sign(dy),z+step+.026,z+1.76)){if(h.rush>.54)KiemTu.impact(h);return false;}
  if(floor===null||floor<z-1.15)h.flying=true;
  p[0]=x;p[1]=y;p[2]=z;h.floor=floor;
  return true;
@@ -3491,6 +3505,7 @@ async function preparePlayer(){
    const studio=await import('./xuong.mjs?v=kiem-tu-1');
    bytes=await studio.choose(bytes,shapes)
  }
+ bytes=await Familiars.enrich(bytes,shapes);
  heroProgram=program(...KiemTu.shaders(...VFX.shaders(...Highlands.shaders(...Voyage.shaders(knightV,knightF)))));
  Voyage.setupFX();
  heroVao=gl.createVertexArray();gl.bindVertexArray(heroVao);
@@ -3518,9 +3533,9 @@ function prepareTerrain(bytes){
  if(c!==terrain.length)throw Error('Dữ liệu mặt đất');
 }
 function drawPlayer(eye,fx,aspect,light,ritual){
- const {list,guard,spine,motion}=pose(film?null:hero,film?filmTime:clock,eye,right,up,light,strength);
+ const {list,guard,spine,motion}=pose(film?null:hero,film?filmTime:clock,eye,right,up,light,strength*Frontier.climate()[2]);
  const pr=heroProgram;
- gl.useProgram(pr);gl.bindVertexArray(heroVao);
+ gl.useProgram(pr);SilkRoad.bind(pr);gl.bindVertexArray(heroVao);
  for(const [name,v] of Object.entries({eye,forward,right,up}))gl.uniform3fv(loc(pr,name),v);
  gl.uniform2f(loc(pr,'lens'),fx,fx*aspect);gl.uniform4fv(loc(pr,'motion'),motion);
  gl.bindBuffer(gl.ARRAY_BUFFER,heroInstances);
