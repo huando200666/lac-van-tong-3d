@@ -917,7 +917,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     if((mode===2||mode===3)&&a<.0001)return;
     if(scaleCast>1&&mode===2){
         const detailed=name==='fret'||name==='fretLite'||name==='tablet'||name==='silkwind';
-        a*=detailed?.93:name==='line'||name==='glow'?.38:.54;
+        a*=detailed?.74:name==='line'||name==='glow'?.31:.42;
     }
     if(scaleCast>1)m=[mul(m[0],scaleCast),mul(m[1],scaleCast),mul(m[2],scaleCast),add(centerCast,add(m[3],centerCast,-1),scaleCast)];
     if(shrink>0){
@@ -1099,7 +1099,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     const A=compose(at(hero.origin),RZ(hero.castYaw));
     const pos=(x,y,z)=>place(A,x,y,z);
     const ri=A[0],fw=A[1];
-    const seal=curve(.2,1.35,3.18,4.19,age), sky=curve(2.38,3.74,4.78,5.66,age);
+    const seal=curve(.2,1.35,2.61,3.84,age), sky=curve(2.38,3.74,4.78,5.66,age);
     const bo=pos(0,1,1.21),rad=5.56*smooth(.18,1.43,age)*(1-.72*smooth(3.09,4.28,age));
     const glowStrength=curve(.08,.46,.52,1.37,age)+curve(4.02,4.55,4.73,5.42,age);
     const floorPos=pos(0,0,.099);
@@ -1107,7 +1107,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     if(seal>0)instance('glow',[mul(ri,rad*1.83),mul(Z,rad*1.83),fw,add(bo,fw,.16)],Ink,.48*seal,3);
     glow(hand,.42,Mint,1.41*power);
     glow(pos(0,.4,1.38),3.5,Jade,.27*power+.6*glowStrength);
-    rune('sigil',bo,ri,Z,rad,-phi,Gold,seal*1.43);
+    rune('sigil',bo,ri,Z,rad,-phi,Gold,seal*.86);
     rune('glyph',bo,ri,Z,rad,-phi,Mint,seal*.56);
     rune('lotus',bo,ri,Z,rad*.84,phi*.71,Gold,seal*.93);
     rune('gua',bo,ri,Z,rad*.954,-phi,Gold,seal*1.43);
@@ -1167,12 +1167,12 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     const seed=pos(0,9,14.03-4.5*landing);
     const giantScale=curve(2.67,3.82,4.99,5.75,age)*7.8;
     if(giantScale>.01){
-       const skyBlade=compose(direct(seed,[0,0,-1]),RZ(3.73-.46*age),sc(1.29*giantScale,1.29*giantScale,giantScale));
+       const skyBlade=compose(direct(seed,[0,0,-1]),RZ(3.73-.46*age),sc(1.63*giantScale,1.63*giantScale,giantScale));
        instance('blade',skyBlade,Jade,.21,1);instance('inscription',skyBlade,Gold,.32,1);
        for(let i=0;i<5;i++){
          const u=age*2.7+tau*i/5,r=2.63+.62*sin(age*6.31+i);
          const m=compose(at(target),RZ(u+hero.castYaw),sc(r,r,10.67));
-         instance('helix',m,i%2?Gold:Mint,.94*sky,2);
+         instance('helix',m,i%2?Gold:Mint,.49*sky,2);
          let p=add(portal,vec(A,[cos(u)*4.92,sin(u)*4.92,0]),1);
          bolt(p,add(target,vec(A,[cos(u+.57)*4,sin(u+.57)*4,0]),1),i%2?Gold:Ice,sky*(.68+.63*sin(age*8.4+i*4.2)))
        }
@@ -3508,6 +3508,7 @@ async function preparePlayer(){
  bytes=await Familiars.enrich(bytes,shapes);
  heroProgram=program(...KiemTu.shaders(...VFX.shaders(...Highlands.shaders(...Voyage.shaders(knightV,knightF)))));
  Voyage.setupFX();
+ Elemental.init();
  heroVao=gl.createVertexArray();gl.bindVertexArray(heroVao);
  const offset=new Uint32Array(bytes,0,1)[0];
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
@@ -3533,6 +3534,7 @@ function prepareTerrain(bytes){
  if(c!==terrain.length)throw Error('Dữ liệu mặt đất');
 }
 function drawPlayer(eye,fx,aspect,light,ritual){
+ if(!film)Elemental.begin(eye);
  const {list,guard,spine,motion}=pose(film?null:hero,film?filmTime:clock,eye,right,up,light,strength*Frontier.climate()[2]);
  const pr=heroProgram;
  gl.useProgram(pr);SilkRoad.bind(pr);gl.bindVertexArray(heroVao);
@@ -3543,7 +3545,8 @@ function drawPlayer(eye,fx,aspect,light,ritual){
  if(!film)KiemTu.send(pr);
  const anchor=film||!hero?O:hero.p;
  gl.uniform4f(loc(pr,'shelter'),anchor[0],anchor[1],anchor[2]+1.06,ritual);
- if(Object.keys(guard).length)drawSet(guard);
+ const hasWorldBatch=Object.keys(guard).length>0;
+ if(hasWorldBatch)drawSet(guard);
  if(ritual>.02)gl.clear(gl.DEPTH_BUFFER_BIT);
  if(!film)drawSet(list);
  gl.bindVertexArray(null);
@@ -3566,6 +3569,11 @@ function drawPlayer(eye,fx,aspect,light,ritual){
  }
  gl.bufferSubData(gl.ARRAY_BUFFER,0,heroBatch,0,off);
  for(let pass of [0,3,2]){
+  // Ground spells belong to the world. The ultimate clears depth between
+  // layers, so submit its materials within the character layer instead.
+  if(pass===2&&!film&&hero&&(!hasWorldBatch||(list===guard)===(hero.cast<0))&&Elemental.draw(fx,aspect,hero)){
+    gl.useProgram(pr);gl.bindVertexArray(heroVao);gl.bindBuffer(gl.ARRAY_BUFFER,heroInstances)
+  }
   if(pass===0){gl.disable(gl.BLEND);gl.depthMask(true)}
   else{gl.enable(gl.BLEND);gl.depthMask(false);gl.blendFunc(pass===3?gl.SRC_ALPHA:gl.ONE,pass===3?gl.ONE_MINUS_SRC_ALPHA:gl.ONE)}
   for(const [style,offset,size,atOffset,n] of batches){

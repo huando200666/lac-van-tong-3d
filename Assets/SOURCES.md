@@ -21,3 +21,11 @@ Lưới bổ sung do dự án tự dựng. Không có tài sản của Fab, Quix
 Dùng ImageMagick 7 và BasisU 1.16.3 chạy `bash /duong/dan/tools/compile-tiles.sh` từ thư mục chứa Ground037_1K-JPG và ba bộ JPG 2K của Poly Haven. Dùng hậu tố `_Diffuse.jpg`, `_arm.jpg` và `_nor_gl.jpg` sau mã từng bộ Poly Haven. Bản đồ màu kết hợp albedo với kênh che sáng môi trường. Bản đồ vector chứa hai thành phần pháp tuyến và độ nhám tuyến tính.
 
 Chạy `npm install --no-save meshoptimizer@0.24.0` trong một bản sao dùng để dựng tài sản. Sau đó chạy `node tools/forge.mjs` và `node tools/catalog.mjs`. Bộ đóng gói giải mã lại và so sánh từng khối dữ liệu với nguyên bản trước khi ghi tệp linh thú. Phiên bản chạy trên web không cần cài Node.
+
+## Hiệu ứng Elemental Sandbox
+
+[Elemental Sandbox](https://github.com/achrefelouafi/LinearAbiltyCastingExtendedThreeJS/tree/8c377c886ac2c68b26bc65c8f3507905818b974a) của mohamedachrefelouafi, [giấy phép MIT](Vendor/elemental-sandbox-LICENSE.txt). Bản chuyển sang GLSL ES 3.00 nằm ở [materials.js](Shaders/Elemental/materials.js). Phần tán sắc và vân lạnh từ VenomCrystalMaterial được điều chỉnh cho lưới băng trong [vfx.js](../vfx.js).
+
+Các tệp nguồn dùng trong bản chuyển gồm WardGroundMaterial, WardBarrierMaterial, CascadeMarkMaterial, NatureSigilMaterial, RendSigilMaterial, CosmicShockMaterial, RendPillarMaterial, SingularityMaterial, NeonTrailMaterial, RendTendrilMaterial, VenomCrystalMaterial và noise.glsl.js. Nhiễu Simplex của Ashima Arts và Stefan Gustavson đi kèm [giấy phép riêng](Vendor/webgl-noise-LICENSE.txt).
+
+Bản tích hợp dùng bộ đệm độ sâu, đồng hồ mô phỏng và hệ trục Z hướng lên của Lạc Vân Tông. Các tham số vật liệu theo thời gian được truyền theo từng hiệu ứng. Trình chỉnh sửa, mô hình nhân vật và bộ điều khiển của bản demo được giữ ở dự án gốc.

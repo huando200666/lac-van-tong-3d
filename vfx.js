@@ -52,6 +52,7 @@ const VFX=(()=>{
      if(e.id==='land'){
        const g=curve(-.08,.1,.47,1.22,u),fall=1-smooth(0,.49,u),r=.19+smooth(-.04,.89,u)*3.73;
        const base=add(p,Z,.048);
+       SpellLight.touchdown(base,u,g);
        if(q>0)imprint(base,2.72,4,u,1.19,instance);
        rune(band(),base,X,Y,r,.7*u,amber,g);
        rune('lotus',base,X,Y,r*.84,-u,goldleaf,g*.77);
@@ -68,6 +69,7 @@ const VFX=(()=>{
      }else{
        const from=add(p,Z,1),to=add(end,Z,1),f=unit(add(to,from,-1)),x=unit(cross(f,Z)),z=unit(cross(x,f));
        const g=curve(-.12,.083,.26,.75,u);
+       SpellLight.blink(from,to,x,z,u,g);
        for(const o of [from,to]){
          const r=.33+smooth(-.15,.36,u);
          rune('rift',o,x,z,r*1.37,-2.41*u,azure,g);
@@ -94,6 +96,7 @@ const VFX=(()=>{
  }
  function wing(M,root,t,s,h,grow,instance,glow,beam){
    const q=Seals.level();
+   SpellLight.flight(M,root,h,grow,t,s);
    for(let i=0;i<2+q;i++){
      const u=(t*.58+.258*i)%1,g=sin(u*3.14159)*grow;
      const a=place(M,.48+i*.54+u,-.95-u*(1.3+h.run*3),.47*i+.49*sin(t*2.7+i)-u*.51);
@@ -107,6 +110,7 @@ const VFX=(()=>{
      const u=age-j*.032,g=curve(.056,.164,.389,.749,u);
      if(g<=.001)continue;
      const r=1.31+2.71*u,sl=compose(M,at([0,.41+max(0,u-.142)*speed,1.19]),RX(.27),RY(.69-.82*u+j*.077),RZ(.72-1.29*u-.14*j),sc(r,r*.86,r));
+     if(!j)SpellLight.cut(sl,u,g);
      if(!j)instance('moon',sl,[.86,.421,.069],.79*g,3);
      instance('moon',sl,j?amber:[1,.69,.33],g*(j?.64:1.18),2);
      instance('edge',sl,goldleaf,g,2);
@@ -121,14 +125,15 @@ const VFX=(()=>{
  function heaven(A,age,target,portal,seal,sky,instance,glow,beam,rune){
    const q=Seals.level(),power=curve(.13,1.32,4.91,6.36,age),lift=smooth(.24,2.77,age);
    const base=add(target,Z,.037),dir=A[0];
+   SpellLight.formation(A,age,target,portal,seal,sky,power);
    for(let i=0;i<3;i++){
      const g=power*smooth(.14*i,.84+i*.37,age),a=(i===1?-1:1)*age*(.66-.157*i);
      const r=(2.9+2.23*i)*(.25+lift*.77);
      const o=add(base,Z,.081+i*.119+sky*i*1.37);
      rune(band(),o,X,Y,r,a,goldleaf,g*1.23);
      rune('ring',o,X,Y,r*.86,a,aqua,g*.86);
-     if(seal>0)rune(band(),place(A,0,1.29,1.21),dir,Z,(2.32+1.78*i)*smooth(.13,1.41,age),a,amber,seal*.76);
-     instance('silkwind',compose(at(base),RZ(a*2.53+i*2.1),sc(r,.94*r,7.39*lift)),i===1?goldleaf:aqua,g*.83,2)
+     if(seal>0)rune(band(),place(A,0,1.29,1.21),dir,Z,(2.32+1.78*i)*smooth(.13,1.41,age),a,amber,seal*.57);
+     instance('silkwind',compose(at(base),RZ(a*2.53+i*2.1),sc(r,.94*r,7.39*lift)),i===1?goldleaf:aqua,g*.34,2)
    }
    for(let j=0;j<10+4*q;j++){
      const a=tau*j/(10+4*q)+age*.346,ray=orbit(base,a,6.55,.79+.31*sin(4*age+j*1.71));
@@ -139,7 +144,7 @@ const VFX=(()=>{
    }
    for(let j=0;j<3+q;j++){
      const r=2.51-.263*j,h=age*2.17+j*tau/(3+q);
-     instance('silkwind',compose(at(add(base,Z,j*.41)),RZ(h),sc(r,r,10.4)),j%3?aqua:goldleaf,power*.77,2)
+     instance('silkwind',compose(at(add(base,Z,j*.41)),RZ(h),sc(r,r,10.4)),j%3?aqua:goldleaf,power*.35,2)
    }
    rune(band(),portal,X,Y,3.84,-age*.95,amber,sky*1.08)
  }
@@ -177,15 +182,25 @@ const VFX=(()=>{
      frag=vec4(lit,tone.a*min(.96,optical+.52*line+.14*vein));return;
    }
    if(pigment.w<41.5){
-     float facet=pigment.z+.41*rim+.62*line+.06*sin(uv.y*43.+uv.x*7.);
-     frag=vec4(mix(tone.rgb*.65,vec3(.86,.98,1.),min(1.,facet)),tone.a*(.35+.22*rim+.33*line));return;
+     // VenomCrystalMaterial, adapted from Elemental Sandbox (MIT, Assets/Vendor).
+     float height=clamp(modelPt.z,0.,1.),thickness=clamp(1.3*(1.-rim),0.,1.);
+     vec3 spread=pow(vec3(clamp(rim,0.,1.)),vec3(2.17,2.6,3.14));
+     vec2 flaw=vec2(modelPt.x+.51*modelPt.y, height);
+     float cleave=smoothstep(.41,.76,textureLod(grainMap,flaw*1.92,1.).r);
+     float flow=textureLod(grainMap,flaw*vec2(1.7,.81)-vec2(0.,motion.x*.32),1.).g;
+     float fluid=pow(clamp(flow,0.,1.),3.)*mix(1.,.65,height)*(.55+1.1*cleave);
+     float frost=smoothstep(.55,1.,height)*(.58+.42*cleave);
+     vec3 body=mix(tone.rgb,vec3(.036,.15,.65),thickness);
+     body=mix(body,vec3(.66,.89,1.),clamp(frost+.14*cleave+.25*pigment.z,0.,1.));
+     body+=spread*.36+vec3(.22,.67,.85)*fluid*.71+line*vec3(.46,.57,.68);
+     frag=vec4(body,tone.a*(.66+.12*rim+.09*line+.09*frost));return;
    }
    float hot=step(.45,tone.r);
    vec3 rough=textureLod(grainMap,modelPt.xy*.21+modelPt.z*.07,1.).rgb;
    frag=vec4(mix(tone.rgb*(pigment.z+rough.g)*.57,vec3(1.,.755,.26),hot*line),tone.a);return;
  }
 `;
-   return [v,f.replace('void main(){','uniform vec4 shelter;\nvoid main(){'+optics).replace('frag=style==2?', 'if(shelter.w>0.0){vec3 r=normalize(pt-eye);vec3 from=eye-shelter.xyz;vec3 offset=from-r*dot(from,r);mask*=mix(1.,.09+.91*smoothstep(.51,1.45,length(offset*vec3(1.,1.,.62))),shelter.a);}frag=style==2?')]
+   return [v,f.replace('void main(){','uniform vec4 shelter;\nvoid main(){'+optics).replace('frag=style==2?', 'if(shelter.w>0.0){vec3 r=normalize(pt-eye);vec3 from=eye-shelter.xyz;vec3 offset=from-r*dot(from,r);mask*=mix(1.,.09+.91*smoothstep(.71,2.31,length(offset*vec3(1.,1.,.62))),shelter.a);}frag=style==2?')]
  }
 
  function arts(h,t,eye,instance,glow,rune){
@@ -198,7 +213,7 @@ const VFX=(()=>{
       const v=add(q,p,-1),across=unit(cross(v,add(eye,p,-1)));
       instance('artBolt',[v,mul(across,hypot(...v)),Z,p],c,power,2)
    }
-   const hues=[Mint,[.601,.384,1],[1,.269,.043],[.23,.79,1],Gold,[.32,1,.5]];
+   const hues=[Mint,[.601,.384,1],[1,.269,.043],[.12,.61,1],Gold,[.32,1,.5]];
    const q=Seals.level(),mid=add(h.p,Z,1.14);
    for(const a of h.arts){
       const {i,start,end,angle,source,target}=a,u=t-start,len=end-start;
@@ -222,16 +237,17 @@ const VFX=(()=>{
       const charge=power*(1-smooth(.63,1.38,u)),hand=add(add(mid,side,-.43),[-side[1],side[0],.12],.51);
       glow(hand,1.38,c,charge*.91);glow(hand,.37,W,charge*1.33,true);
       const size=(i===4?2.25:i===5?4:6.75)*smooth(.01,.53,u);
-      const shade=size*1.63;
+      const shade=size*1.72;
       instance('glow',[mul(X,shade),mul(Y,shade),Z,add(p,Z,-.018)],Ink,.69*power,3);
       rune(i===5||i===4?'lotus':'gua',p,X,Y,size,.54*u,c,power*.63);
       rune('ring',p,X,Y,size*1.033,-u,Gold,power*.59);
       rune(band(),p,X,Y,size*1.11,-.34*u,i===3?W:amber,power*.77);
       const foot=i<4?add(b,Z,-1.149):p;
+      SpellLight.art(i,p,foot,hand,c,u,len,power,charge);
       const contact=[1.27,.71,1.13,.65,.47,.34][i];
       const residue=u-contact;
       if(i<4&&residue>0&&q>0){
-         imprint(p,6.88*smooth(-.17,.38,residue),i,residue,len-contact,instance);
+         if(i!==2)imprint(p,6.88*smooth(-.17,.38,residue),i,residue,len-contact,instance);
          for(let j=0;j<6*q;j++){
             const a=j*2.4+residue*.38,s=(j*.617+residue*.729)%1;
             const o=orbit(p,a,1.86+.22*j+.47*s,.1+3.6*s);
@@ -239,13 +255,13 @@ const VFX=(()=>{
             if(i===2)beam(o,add(o,Z,.446),.05,goldleaf,power*(1-s))
          }
       }
-      if(i>=4&&q>0){
+      if(i===4&&q>0){
          // Orbiting vertical arcs keep the screen centre and player silhouette clear.
          for(let k=0;k<3;k++){
-            const a=u*(i===4?1.16:-.88)+k*2.094;
+            const a=u*1.16+k*2.094;
             let prev;
             for(let j=0;j<=12;j++){
-               const f=j/12,th=a+f*2.85,r=(i===4?1.79:1.47)*(.72+.28*sin(f*3.142));
+               const f=j/12,th=a+f*2.85,r=1.79*(.72+.28*sin(f*3.142));
                const tip=orbit(p,th,r,.09+f*2.97);
                if(prev)beam(prev,tip,.064,c,.46*power*sin(f*3.14));
                if(j===4||j===9)glow(tip,.156,goldleaf,power,true);
@@ -278,6 +294,7 @@ const VFX=(()=>{
             const pt=blend(base,aim,k),dir=unit(blend(add(mul(Z,1.25),side,sin(a0)*.88),unit(add(aim,base,-1)),smooth(.08,.68,w)));
             const g=power*curve(-.16,.21,1.25,1.4,w);
             if(g>.03){
+              SpellLight.volley(pt,base,dir,k,j,u,g);
               instance('spirit',compose(direct(pt,dir),sc(g*1.51)),Mint,.42*g,1);
               beam(add(pt,dir,1.74*g),add(pt,dir,-.88-4*k),.152,j%3?Mint:Gold,g);
               glow(pt,.57,c,g*.62);
@@ -303,7 +320,7 @@ const VFX=(()=>{
          for(let j=0;j<7;j++){
             const th=tau*j/7+u*.43,head=orbit(top,th,5.8),foot=orbit(p,th+.61,4.74,0);
             const k=curve(.24+.052*j,.74,.91*len,len,u)*(.76+.16*cos(j+u*8.9));
-            bolt(head,foot,j%2?Ice:c,k*1.64);glow(head,1.84,c,k*.9);glow(foot,1.97,c,k);
+            bolt(head,foot,j%2?Ice:c,k*1.32);glow(head,1.84,c,k*.9);glow(foot,1.97,c,k);
             bolt(foot,add(p,Z,.5),c,k);
             const fork=blend(head,foot,.38+.13*sin(j+u*4));
             for(let l=0;l<=q;l++)bolt(fork,orbit(foot,th+l*1.62,2.45+l,.22),c,1.09*k);
@@ -313,24 +330,24 @@ const VFX=(()=>{
          if(u>.54){
            const base=add(p,Z,1.35);
            for(let k=0;k<4;k++)bolt(orbit(top,tau*k/4,.37),base,k?c:W,pulse*1.67);
-           beam(top,base,.66,W,pulse*.82);beam(top,base,2.33,c,pulse*.35);glow(top,5.37,c,pulse*.78);glow(base,5.5,c,pulse*.46);shock(p,u-1.75,12.7,Ice)
+           beam(top,base,.42,W,pulse*.53);beam(top,base,2.26,c,pulse*.19);glow(top,5.37,c,pulse*.78);glow(base,5.5,c,pulse*.46);shock(p,u-1.75,12.7,Ice)
          }
       }else if(i===2){
          for(let j=0;j<10+q*3;j++){
             const w=u-.15*j,r=smooth(.0,1.17,w);
             const end=orbit(p,j*2.4,1+j%6),start=add(add(end,side,9),Z,17+3*cos(j));
             const pos=blend(start,end,r),g=power*curve(.03,.24,1.04,1.2,w);
+            const axis=unit(add(start,end,-1)),tip=add(pos,axis,6.88);
+            SpellLight.meteor(pos,tip,axis,end,w,j,power,g);
             if(g>.001){
-              const tip=add(pos,unit(add(start,end,-1)),6.88);
               instance('crag',compose(at(pos),RX(w*5+j),RZ(w*3),sc(.79*g)),[.69,.173,.05],g,3);
-              const axis=unit(add(tip,pos,-1));
               for(let k=0;k<3+q;k++){
                 const f=(j*.272+k*.52+t*1.53)%1,v=orbit(add(pos,axis,f*6),j+k*2.4,.71*f);
                 beam(v,add(v,axis,.97),.069,amber,(1-f)*g);
                 glow(v,.234,goldleaf,g*(1-f),true)
               }
               instance('glow',[mul(side,1.3),mul(Z,1.72),Y,tip],[.34,.287,.254],g*.32,3);
-              beam(pos,tip,1.71,c,g*.74);beam(pos,tip,.41,Gold,g*1.17);
+              beam(pos,tip,1.71,c,g*.43);beam(pos,tip,.41,Gold,g*.91);
               glow(pos,2.91,c,g*.78);glow(pos,.92,Gold,.81*g,true);
               for(let j=0;j<5;j++)glow(orbit(pos,tau*j/5+t*5,.57),.58,c,g,true)
             }
@@ -341,7 +358,7 @@ const VFX=(()=>{
             }
          }
       }else if(i===3){
-         rune('snowseal',add(p,Z,.09),X,Y,size,-.15*u,W,power*1.28);
+         rune('snowseal',add(p,Z,.09),X,Y,size,-.15*u,Ice,power*.79);
          for(let j=0;j<6;j++){
            const th=j*tau/6-.15*u,o=orbit(p,th,5.18,.08);
            rune('snowseal',o,X,Y,1.47*power,.51*u,Ice,power);
@@ -355,8 +372,8 @@ const VFX=(()=>{
             if(z<.02)continue;
             const dir=[cos(phase)*r*.089,sin(phase)*r*.089,1];
             instance('frost',compose(direct(base,dir),sc(.92*g,.92*g,z)),c,g,3);
-            beam(base,add(base,unit(dir),z),.084,W,g*.77);
-            glow(add(base,unit(dir),z),1.22,c,g*.7);
+            beam(base,add(base,unit(dir),z),.056,Ice,g*.48);
+            glow(add(base,unit(dir),z),.92,c,g*.54);
             if(j%4===0)bolt(base,orbit(p,phase+.39,r*.59),Ice,power*.98)
          }
          shock(p,u-.9,11,W);
@@ -370,7 +387,7 @@ const VFX=(()=>{
              const m=compose(at(orbit(p,a,r,.38-.171*layer)),RZ(a-1.57),RX(.08-open*(.22+layer*.27)),sc((1.68+.21*layer)*power));
              instance('petal',m,amber,power*(.94-.033*layer),3);
              const tip=place(m,0,.61,1);
-             glow(tip,.33,goldleaf,.72*power,true);
+             glow(tip,.33,goldleaf,.56*power,true);
              if(j%2)beam(tip,add(tip,Z,1.47+.86*cos(j+u*1.64)),.043,amber,.64*power)
            }
          }
@@ -397,12 +414,12 @@ const VFX=(()=>{
             instance('bud',compose(at(o),RZ(th+u),RX(.94+sin(j*7+u*3)),sc(.34+.29*sin(v*3.14))),j%4?[.36,.88,.23]:goldleaf,power*sin(v*3.14),3);
             if(j%6===0)rune('lotus',o,side,Z,.35,v,amber,power*sin(v*3.14))
          }
-         for(let j=0;j<5;j++){
-            const a=tau*j/5+t*.63;
+         for(let j=0;j<3;j++){
+            const a=tau*j/3+t*.63;
             instance('silkwind',compose(at(p),RZ(a),sc(3.61,3.61,3.34)),c,power*.43,2);let last=orbit(p,a,3.45);
             for(let l=1;l<14;l++){
                const k=l/14,q=orbit(p,a+k*3,3.45-2.88*k,3.9*k+.13*sin(4*t+l));
-               beam(last,q,.103,c,power*.54);glow(q,.235,l%3?c:Gold,power*.87,true);last=q
+               beam(last,q,.083,c,power*.37);glow(q,.203,l%3?c:Gold,power*.58,true);last=q
             }
          }
          for(let j=0;j<25+15*q;j++){
