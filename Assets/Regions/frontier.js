@@ -104,6 +104,7 @@ const Frontier=(()=>{
      if(typeof Races!=='undefined'&&Races.activeSkill&&d<22&&!struck.has(Races.activeSkill)){
        struck.add(Races.activeSkill);hits+=Races.activeSkill.id==='than'?2:1
      }
+     if(Fate.mode)hits+=Relics.bossHit([m.x,m.y,m.z],struck);
      if(hits){
         if(d<4.3)KiemTu.impact(h);
         const n=(hp.get(m.id)??sites[m.index][4])-hits;

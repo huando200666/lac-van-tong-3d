@@ -86,11 +86,11 @@ const Gameplay=(()=>{
  function veinCount(){return Object.keys(data.veins).length}
  function maxHp(){
   const r=Races.current(),stage=typeof dao!=='undefined'?dao.stage:0,tier=typeof market!=='undefined'?market.player.tier:0;
-  return Math.round((180+stage*45+tier*35)*r.stats.hpMul*(1+(Races.levelOf()-1)*.08));
+  return Math.round((180+stage*45+tier*35)*r.stats.hpMul*(1+Relics.mod("life"))*(1+(Races.levelOf()-1)*.08));
  }
  function maxMp(){
   const r=Races.current(),stage=typeof dao!=='undefined'?dao.stage:0;
-  return Math.round((100+stage*15+veinCount()*5)*r.stats.mpMul);
+  return Math.round((100+stage*15+veinCount()*5)*r.stats.mpMul*(1+Relics.mod("mind")));
  }
  function initResources(){hp=maxHp();mp=maxMp()}
 
@@ -132,6 +132,7 @@ const Gameplay=(()=>{
    if(mp>=maxMp()){hero.notice='Linh Lực đã đầy';hero.noticeTime=1.2;return}
    data.pills.mp--;mp=min(maxMp(),mp+60);floatText(hero.p,'+60 Linh Lực','heal');hero.notice='Dùng Hồi Linh Đan';hero.noticeTime=1.4;
   }
+  Discipline.trigger('pill');
   if(typeof audioCue==='function')audioCue('swirl',.3);
   save();uiDirty=true;
  }
@@ -338,7 +339,7 @@ const Gameplay=(()=>{
   e.hp=max(0,e.hp-dmg);
   e.hitFlash=.28;
   if(opts.stun)e.stun=max(e.stun,opts.stun);
-  if(opts.slow)e.slow=max(e.slow,opts.slow);
+  if(opts.slow||Relics.mod("freeze"))e.slow=max(e.slow,opts.slow||0,Relics.mod("freeze"));
   if(r.id==='ma'){e.burn=4.0}
   if(opts.knock&&r.id!=='ma'){
    const dx=e.p[0]-hero.p[0],dy=e.p[1]-(typeof latitude==='function'?latitude():hero.p[1]);
@@ -350,7 +351,7 @@ const Gameplay=(()=>{
    const px=opts.pull[0]-e.p[0],py=opts.pull[1]-(e.sea?e.p[1]-oceanSpan:e.p[1]);
    e.p[0]+=px*.22;e.p[1]+=py*.22;
   }
-  const ls=(r.stats.lifesteal||0)+(opts.lifesteal||0);
+  const ls=(r.stats.lifesteal||0)+(opts.lifesteal||0)+Relics.mod("drain");
   if(ls>0){
    const heal=Math.round(dmg*ls);
    if(heal>0)hp=min(maxHp(),hp+heal);
@@ -381,7 +382,7 @@ const Gameplay=(()=>{
  }
  function onEnemyKilled(e,opts={}){
   if(Spirit.active)Spirit.slain(e);
-  data.kills++;
+  data.kills++;Relics.enemyDown();
   if(e.isBoss)data.bossKills++;
   if(opts.fromRace||Races.isSkillActive())data.raceKills++;
   data.score+=e.isBoss?40:12;
@@ -475,29 +476,36 @@ const Gameplay=(()=>{
   const r=Races.current(),stage=typeof dao!=='undefined'?dao.stage:0,tier=typeof market!=='undefined'?market.player.tier:0;
   const sea=typeof offshore!=='undefined'&&offshore;
   const hx=h.p[0],hy=sea?h.p[1]+oceanSpan:h.p[1],hz=h.p[2];
-  const baseMelee=(22+stage*6+tier*7)*r.stats.meleeMul*Races.scaleMult()*Fate.power();
-  const baseSpell=(32+stage*8+tier*6)*r.stats.spellMul*Races.scaleMult()*Fate.power();
+  const weapon=Fate.mode?Relics.data.weapon:0,loadout=Treasury.weapons[weapon];
+  const baseMelee=loadout[2]*(1+Relics.mod("sword"))*(22+stage*6+tier*7)*r.stats.meleeMul*Races.scaleMult()*Fate.power();
+  const baseSpell=(1+Relics.mod("spell"))*(32+stage*8+tier*6)*r.stats.spellMul*Races.scaleMult()*Fate.power();
 
   // 1. Cận chiến (J)
   if(h.attack>=.14&&h.attack<.55&&h.cutPos&&h.cutPos!==lastSlashPos){
    lastSlashPos=h.cutPos;
    const combo=typeof KiemTu!=='undefined'?KiemTu.rig(h).combo:0;
    const yeuRage=Races.isSkillActive('yeu');
-   const reach=yeuRage?16:7.5;
+   let cutTarget=null;
+   const reach=(yeuRage?16:7.5)+loadout[3]+Relics.mod("range");
    const dmg=baseMelee*(combo===2?1.5:1)*(yeuRage?1.65:1);
    for(const e of enemies){
     if(e.hp<=0||e.sea!==sea)continue;
     const dx=e.p[0]-hx,dy=e.p[1]-hy,d=hypot(dx,dy,e.p[2]-hz);
-    if(d<=reach&&(d<3||dy*cos(h.cutYaw)-dx*sin(h.cutYaw)>-.3*d)){
-     damageEnemy(e,dmg,{knock:combo===2?2.4:1.1,fromRace:yeuRage});
+    const projected=dy*cos(h.cutYaw)-dx*sin(h.cutYaw);
+    const aim=weapon===2||weapon===5?projected>0&&Math.abs(dx*cos(h.cutYaw)+dy*sin(h.cutYaw))<(weapon===5?1.6:2.1):d<3||projected>-.3*d;
+    if(d<=reach&&aim){
+     cutTarget??=e;
+     damageEnemy(e,dmg,{knock:weapon===1?3.6:weapon===3?0:combo===2?2.4:1.1,fromRace:yeuRage,
+       pull:weapon===3?h.p:null,lifesteal:weapon===4?.21:0});
     }
    }
+   if(cutTarget)Discipline.trigger('cut',cutTarget)
   }
 
   // 2. Pháp thuật (2-5)
   for(const a of h.arts||[]){
    if(a.i>=4||struckArts.has(a)||clock-a.start<.7||clock>a.end)continue;
-   struckArts.add(a);
+   struckArts.add(a);let spellTarget=null;
    const tx=a.target[0],ty=a.target[1]+a.shift;
    const rad=[11,10,13,12][a.i];
    const mul=[1.05,1.2,1.35,1.0][a.i];
@@ -505,6 +513,7 @@ const Gameplay=(()=>{
    for(const e of enemies){
     if(e.hp<=0||e.sea!==sea)continue;
     if(hypot(e.p[0]-tx,e.p[1]-ty)<=rad){
+     spellTarget??=e;
      damageEnemy(e,baseSpell*mul*linhBoost,{
       stun:a.i===1?1.6:0,
       slow:a.i===3?3.0:0,
@@ -512,6 +521,7 @@ const Gameplay=(()=>{
      });
     }
    }
+   if(spellTarget)Discipline.trigger('spell',spellTarget,a.i)
   }
 
   // 3. Đại Canh Kiếm Trận (R)
@@ -585,8 +595,9 @@ const Gameplay=(()=>{
         if(Races.isSkillActive('nhan'))taken*=.6;
         if(clock<shieldUntil)taken*=(1-shield);
         if(typeof Arts!=='undefined'&&Arts.active(h,4))taken*=.55;
-        taken=max(2,Math.round(taken));
+        taken=Relics.protectHit(e,max(2,Math.round(taken)));
         hp=max(0,hp-taken);
+        if(taken>0)Discipline.trigger('hurt',e);
         floatText(h.p,'-'+taken,'crit');
         if(typeof KiemTu!=='undefined'&&r.id!=='than')KiemTu.impact(h);
         if(hp<=0)onHeroDefeat(h);
@@ -631,7 +642,7 @@ const Gameplay=(()=>{
    uiDirty=true;
   }
   const mmp=maxMp(),mhp=maxHp();
-  const baseRegen=2.4+veinCount()*1.2+(h.meditating?6:0);
+  const baseRegen=(2.4+veinCount()*1.2+(h.meditating?6:0))*(1+Relics.mod("regen"));
   mp=min(mmp,mp+baseRegen*dt);
   if(!enemies.some(e=>e.hp>0&&e.sea===(typeof offshore!=='undefined'&&offshore)&&hypot(e.p[0]-h.p[0],e.p[1]-(typeof latitude==='function'?latitude():h.p[1]))<22)){
    hp=min(mhp,hp+(h.meditating?8:2.2)*dt);
@@ -1059,7 +1070,7 @@ const Gameplay=(()=>{
   damageOfficialBoss,
   onRaceChange,
   startWaveChallenge,
-  changeRealm,save,npcHit,maxHp,
+  changeRealm,save,npcHit,maxHp,hitRelic:damageEnemy,offerBlood:n=>{hp=max(1,hp-n);uiDirty=true},
   get inWave(){return !!waveState},
   get enemies(){return enemies},
   get hp(){return hp},

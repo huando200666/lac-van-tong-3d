@@ -128,14 +128,17 @@ const KiemTu=(()=>{
      }
    }
  }
- function send(pr){gl.uniformMatrix4fv(loc(pr,'clothJoint[0]'),false,skin)}
+ function send(pr){
+   gl.uniform1f(loc(pr,'daoDress'),+Fate.mode);
+   if(Fate.mode)gl.uniform3fv(loc(pr,'daoTones[0]'),Relics.colors);
+   gl.uniformMatrix4fv(loc(pr,'clothJoint[0]'),false,skin)}
  function attire(h,t,M,H,root,instance,dist){
    const s=rig(h);
    bones(s,t,strength);
    const near=h.inspect||dist< (quality?11:6);
    instance(near?'jadeSilk':'jadeLite',root,W,0,41);
    if(near||dist<9){
-     instance('bi',root,W,0,44);
+     if(!Fate.mode||Relics.data.pendant)instance('bi',root,W,0,44);
      instance('pin',H,W,0,45)
    }
  }
@@ -144,8 +147,14 @@ const KiemTu=(()=>{
    const axis=unit(blend(home[2],hand[2],k));
    const handle=add(blend(home[3],hand[3],k),body[0],.38*sin(k*3.14159));
    const weapon=compose(direct(handle,axis,Y),sc(.804+.196*k));
-   instance('blade',weapon,Jade,power*.24,46);
-   instance('inscription',weapon,Jade,.11,46);
+   if(Fate.mode&&Relics.data.weapon){
+     const i=Relics.data.weapon,scale=[1,1.25,1.53,1.35,.86,1.12][i];
+     const m=compose(weapon,at([0,0,i===5?0:.38]),sc(scale));
+     instance('dao'+Relics.currentWeapon()[5],m,Mint,.05,47)
+   }else{
+     instance('blade',weapon,Jade,power*.24,46);
+     instance('inscription',weapon,Jade,.11,46)
+   }
    const air=h.air*(1-smooth(.03,.79,h.span))*(1-power);
    if(air>.04){
      const m=compose(root,at([0,-.96,-.109]),RX(-1.571),sc(2.42*air,1.51*air,2.32*air));
@@ -200,6 +209,8 @@ const KiemTu=(()=>{
       .replace(' float f=motion.x;', ' float f=motion.x;'+joints)
       .replace(' pigment=C;tone=tint;', ' if(style>=40){modelPt=V;normal=mat3(I,J,K)*sn;}\n pigment=C;tone=tint;');
    const material=`
+ uniform vec3 daoTones[4];
+ uniform float daoDress;
  vec3 brocade(){
    vec3 V=normalize(eye-pt),N=normalize(normal);
    if(dot(N,V)<0.)N=-N;
@@ -264,6 +275,17 @@ const KiemTu=(()=>{
      c=vec3(.376,.832,.728);
      emissive+=vec3(.12,.251,.21)*(.65+.35*sin(p.z*19.-motion.x*4.));
      rough=.29;
+   }
+   if(style==47){
+     c=pigment.a>2.9?tone.rgb:pigment.rgb;
+     metal=pigment.a>2.9?.31:.81;rough=.34;coat=.12;
+     emissive=pigment.a>2.9?.14*tone.rgb:vec3(0.);
+   }else if(daoDress>.5&&style!=46){
+     if(a<.3){
+       float b=dot(c,vec3(.299,.587,.114));
+       c=mix(daoTones[1],daoTones[0],smoothstep(.28,.86,b))*(.79+.25*b);
+     }else if(a<.8&&pigment.b<.23&&pigment.r<.32)c=daoTones[3]*(.74+1.85*c.b);
+     else if(a>1.51&&a<2.49&&pigment.r>pigment.b)c=mix(c,daoTones[2],.68);
    }
    // Cook-Torrance, GGX / Schlick geometry, with an analytic sky reflection.
    vec3 albedo=c*c;

@@ -222,6 +222,7 @@ const Orders=(()=>{
    if(typeof Races!=='undefined'&&Races.activeSkill&&d<22&&!f.struck.has(Races.activeSkill)){
      damage+=Races.activeSkill.id==='than'?2:1;f.struck.add(Races.activeSkill)
    }
+   if(Fate.mode)damage+=Relics.bossHit(p,f.struck);
    if(damage){
      f.hp-=damage;f.hit=clock;
      if(f.hp<=0){resolve(true);return}

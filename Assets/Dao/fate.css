@@ -57,3 +57,44 @@
 #fBook .fMail{background:#193a39;border-left:2px solid #dfbd77;padding:9px 14px;color:#ffe5ac}
 #fBook [data-social]{overflow-wrap:anywhere}
 body.apprentice:has(#fQuick:not([hidden])) #orderAction{display:none!important}
+#fBook:has(.baoNav){width:min(854px,96vw)}
+#fBook .baoNav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#fBook .baoNav button{padding:7px 11px;font-size:13px}
+.baoSilk{display:inline-block;width:14px;height:14px;vertical-align:-2px;border-radius:50%;border:1px solid #f8e6c599;margin-right:7px}
+.baoLab{display:grid;grid-template-columns:minmax(176px,34%) 1fr;gap:18px}
+.baoList{display:flex;flex-direction:column;gap:5px;max-height:min(456px,56vh);overflow:auto;position:relative;scrollbar-color:#527375 #10232b}
+#fBook .baoList button{padding:8px 11px;line-height:1.4}
+#fBook .baoInfo h3,#fBook .baoInfo p{margin:6px 0}
+#fBook .baoInfo em{color:#ffdc95}
+.baoModel{position:relative;display:grid;justify-items:center;background:radial-gradient(ellipse at 50% 40%,#215052,#0c242d 61%,#08161d);border:1px solid var(--rim);border-radius:11px;padding:3px 3px 6px}
+.baoModel canvas{position:static;inset:auto;display:block;max-width:100%;width:auto;height:min(185px,23vh);cursor:grab;touch-action:none}
+#fBook .baoModel small{font-size:11px}
+.baoWeapon{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+#hud #baoUse{position:fixed;right:18px;top:47%;pointer-events:auto;padding:10px 14px;border:1px solid #c2a56f;border-radius:18px;background:#10272ee0;color:#ffdc95;font:600 13px system-ui}
+#hud #baoUse[hidden],body.clean #baoUse{display:none!important}
+@media(max-width:640px){
+ #fBook .baoNav button{font-size:12px;padding:6px 8px}
+ #fBook .baoNav{gap:4px}
+ .baoLab{grid-template-columns:1fr;gap:8px}
+ .baoList{display:grid;grid-template-columns:1fr 1fr;max-height:137px}
+ #fBook .baoList button{padding:5px 7px;font-size:11px}
+ #fBook .baoList small{font-size:10px}
+ .baoModel canvas{height:141px}
+ #hud #baoUse{right:6px;top:44%;font-size:11px;padding:9px 10px}
+}
+#fBook:has(.baoNav) .fHero{min-height:67px;padding:11px 23px}
+#fBook:has(.baoNav) .fBody{padding-top:5px}
+#fBook:has(.baoNav) .fRow{margin:6px 0 8px}
+#fBook:has(.baoNav) .fRow button{padding:5px 10px}
+#fBook:has(.baoNav) .fMail{padding:5px 10px;margin-bottom:6px}
+@media(min-width:701px) and (max-height:800px){
+ #fBook:has(.baoNav) .fHero{min-height:58px;padding:7px 21px}
+ #fBook:has(.baoNav) h2{font-size:26px}
+ .baoModel canvas{height:18vh}
+ #fBook .baoInfo{font-size:13px}
+}
+@media(max-width:640px){
+ #fBook:has(.baoNav) .fHero{min-height:55px;padding:7px 13px}
+ #fBook:has(.baoNav) .fRow small{max-width:72%}
+ #fBook .baoNav button{font-size:11px;padding:7px 5px}
+}

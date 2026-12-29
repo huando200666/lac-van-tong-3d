@@ -23,6 +23,32 @@ Trong ô Phàm Nhân, gặp một đệ tử ở bến Thanh Khê, bấm **L**, 
 - Khi ở gần, đệ tử di chuyển theo địa hình, dùng pháp bảo, chọn địch trong tầm, né đòn, viện trợ hoặc rút lui. Quái do NPC tự diệt không trả thưởng cho người đứng xem. Đối với thủ lĩnh, linh mạch và đợt quái, người chơi phải góp sức mới có thể kết liễu.
 - Tu luyện, buôn bán, đấu giá và tìm bảo vật ở xa được tính theo ca. Giao thương liên vùng và chuyến đi liên tục giữa các thành chưa được dựng thành hành trình 3D cho từng người. Khi thọ nguyên cạn, vai phụ truyền lại vị trí cho hậu nhân. Người giữ mốc truyện dùng thọ đan.
 
+## Tàng Bảo Các
+
+Nhấn **F8** hoặc vào **Đạo lộ → Tàng Bảo Các**. Mỗi gia đình đều có thể rèn Thanh Khê Kiếm từ 8 linh thạch sau khi hoàn thành đơn thuốc. Mẫu vật dùng cùng dữ liệu lưới 3D với trận đấu. Kéo để xoay và cuộn hoặc chạm đúp để phóng to.
+
+### Pháp bảo
+
+Có 31 dòng bảo vật thuộc bốn nhóm công kích, phòng ngự, hỗ trợ và khống chế. Mỗi dòng dùng một mô hình gốc và có bốn cách phát động, tổng cộng 124 món có mã riêng. Chọn vật phẩm để xem tên, phẩm cấp, chi phí, điều kiện, phạm vi và thời gian hồi. Đổi pháp bảo trong lúc hồi không xóa thời gian đang chờ.
+
+| Kiểu | Khi phát động |
+| --- | --- |
+| Trực phát | Một lần, ít linh lực |
+| Song hưởng | Lặp lại tại chỗ sau 1,2 giây |
+| Nghịch lưu | Đổi 8% sinh lực tối đa lấy sức mạnh, không thể tự hiến đến cạn máu |
+| Kết giới | Ba nhịp trong bốn giây, rời tâm quá 6 m sẽ ngắt các nhịp sau |
+
+Dùng nút **Pháp bảo** trong thế giới hoặc phím ngay bên trái số 1. Ví dụ, chọn Hộ thể pháp châu lúc thiên lôi đã nhắm để hỗ trợ đỡ kiếp. Dùng Nạp giới khi cần hồi linh lực sau 3 giây. Với đan lô, hai linh thảo chỉ đổi một viên Tụ Khí Đan mỗi lần phát động dù có nhiều nhịp.
+
+Mỗi món mới rèn có 30 độ bền. Phí sửa là 6 linh thạch. Từ Trúc Cơ, chọn một món làm bản mệnh. Mỗi lần bồi dưỡng cần 25 linh lực và một huyền thiết. Sau mỗi ba lần, pháp bảo tăng phẩm tới giới hạn. Ở lần thứ chín mở thêm chấn động và hồi máu. Chọn công pháp phù hợp để cộng hưởng.
+
+### Tạo lối chơi riêng
+
+- **Công pháp** cho phép phối hai trong chín môn, tùy cảnh giới và linh căn. Nhập định, đánh địch và dùng bảo vật để tăng lĩnh ngộ. Tại Linh Giới, chọn một trong 12 pháp tắc để vận dụng rồi dùng F6 để ngộ thêm ở thánh địa.
+- **Đạo tu** có 12 đường tu với cách tích lực riêng. Chọn Kiếm tu rồi dùng J trúng ba lần để gọi thêm phi kiếm. Chọn Trận tu thì cần đứng yên bốn giây để chuẩn bị hút địch bằng phép kế tiếp. Đổi trường phái sẽ làm mất phần tích lực.
+- **Võ khí** đổi mô hình và đòn J. Linh cung đòi hỏi ngắm thẳng. Trọng kiếm có tầm ngắn và hất địch, cổ kích kéo mục tiêu lại gần.
+- **Ngoại hình** phối 12 bảng màu lụa, viền và đai cùng bốn màu tóc, kim quan, ngọc bội và áo choàng. Có ba ô lưu phối đồ. Dùng **B** để xem nhân vật. Các bộ dùng chung khung xương và dáng áo cơ bản. Chưa có từng bộ quần, giày và kiểu tóc tách rời.
+
 ## Dữ liệu và phạm vi
 
 | Thành phần | Cách tích hợp |
@@ -40,6 +66,7 @@ Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối h�
 Dùng máy chủ HTTP tĩnh ở thư mục gốc, cài playwright-core ở thư mục cha hoặc trong dự án. Chạy trong hồ sơ trình duyệt riêng, ví dụ với Chromium đã cài sẵn.
 
 ```sh
+node tests/relics.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/society.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/fate.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/spirit.mjs http://localhost:8000/ /usr/bin/chromium
@@ -47,11 +74,11 @@ node tests/journey.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/orders.mjs http://localhost:8000/ /usr/bin/chromium
 ```
 
-Bộ thử dùng phím và nút trong trình duyệt, tăng tốc đồng hồ mô phỏng và cấp sẵn tu vi, tiến độ truyện hay điều kiện cuối game ở những ca cần thiết. Các lần vượt kiếp, thất bại, chữa trị, nạp lại hai ô, mở giới môn và đi về được kiểm riêng. Thời gian chơi tự nhiên và hiệu năng trên điện thoại thật cần được đo thêm.
+Bộ thử dùng phím và nút trong trình duyệt, tăng tốc đồng hồ mô phỏng và cấp sẵn tu vi, tiến độ truyện hay điều kiện cuối game ở những ca cần thiết. Các lần vượt kiếp, thất bại, chữa trị, nạp lại hai ô, mở giới môn và đi về được kiểm riêng. Bộ thử Tàng Bảo Các cấp sẵn cảnh giới, vật tư và mục tiêu, đặt lại thời gian hồi giữa các ca để kiểm tra số nhịp, mô hình và kết thúc hiệu ứng của từng món. Thời gian chơi tự nhiên và hiệu năng trên điện thoại thật cần được đo thêm.
 
 ## Lộ trình tiếp theo
 
 - Mở rộng việc di chuyển liên vùng và hoạt động của thương đoàn.
-- Phát triển kho vật phẩm, công pháp, trang bị, linh thú và phi thuyền.
+- Bổ sung linh thú đồng hành, ngự kiếm, phi thuyền và mở rộng lựa chọn ngoại hình.
 - Mở rộng truyện theo vùng, nghề nghiệp, kinh tế, sự kiện động và nội dung hậu kỳ.
 - Hoàn thiện hình ảnh, âm thanh, cân bằng và đo hiệu năng.

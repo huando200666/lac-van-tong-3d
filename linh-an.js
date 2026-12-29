@@ -137,6 +137,7 @@ const JadeMesh=(()=>{
    mesh('silkwind',()=>patch(44,3,(u,v)=>arc(u*5.1,1-.51*u,1.17*u+(v-.5)*.106*sin(u*3.14)),(u,v)=>light(sin(u*3.14)**.68*(1-v*.94))));
    mesh('rift',()=>patch(64,3,(u,v)=>arc(u*tau,(1+.044*sin(u*44)+.021*cos(u*85))*(1-v*.42)),(u,v)=>light((1-v)**2*(.69+.3*sin(38*u)))));
    KiemTu.tailor({mesh,patch,thread,line,arc});
+   Forging.build({mesh,patch,thread,line})
    const total=old+V.length*4,output=new ArrayBuffer(total+4+4*(off+I.length));
    new Uint32Array(output)[0]=total;
    const v=new Float32Array(output,4,total/4);v.set(new Float32Array(bytes,4,old/4));v.set(V,old/4);

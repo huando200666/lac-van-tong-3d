@@ -959,6 +959,8 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  if(hero&&!film){
     Heaven.draw(hero,t,rt,camUp,instance,rune,glow,beam,bolt);
     Fate.draw(hero,t,instance,rune,glow,beam);
+    Relics.draw(hero,t,instance,rune,glow,beam,bolt);
+    Discipline.draw(t,instance,rune,glow,beam,bolt);
     if(!Spirit.active&&!Fate.early())Saga.draw(hero,t,instance,rune,glow,beam)
  }
  if(hero&&!film)Orders.draw(t,hero,eye,instance,glow,rune,beam,bolt);
@@ -1002,6 +1004,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  if(typeof Races!=='undefined')Races.drawHeroFX(hero,t,body,skull,root,rt,camUp,instance,glow,beam,rune,bolt);
  const dst=hypot(...add(eye,hero.p,-1));
  KiemTu.attire(hero,t,body,skull,root,instance,dst);
+ Relics.appearance(hero,body,skull,root,instance);
  for(let s of [-1,1]){
     let M=compose(root,at([s*.089,0,.987]),RZ(-s*.91*hero.focus),RX(hero.focus*1.47+s*.622*pace*swing-.154*air+(s===1?.21:-.12)*air+.43*spring+jump*(s===1?.66:.17)+.21*blinkPose),RY(-s*(.108+charge*.14)));
     instance('thigh'+s,M,W,0,40);
@@ -1019,6 +1022,9 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     if(dst<15||hero.inspect)instance('cloudSleeve',upper,cRobe,.13*power,43);
     instance('lower'+s,lower,cLo,aLo,40);
     const hp=place(lower,0,.006,-.391);
+    if(s===-1&&Fate.mode&&Relics.data.weapon===4&&rig.draw>.09){
+       instance('daoknife',compose(lower,at([0,0,-.66]),RX(Math.PI),sc(.82*rig.draw)),Mint,0,47)
+    }
     if(s===1){
         const dir=unit(vec(body,blend([.67,-.71,-.39],[.18,.18,.976],charge)));
         const swingDir=vec(body,[reverse*sin(attack*9.9+1.2),.721,rig.combo===2?.66*cos(attack*8):.044]);
@@ -1280,12 +1286,12 @@ const dao={stage:0,xp:0,elapsed:0,saveOK:true,learned:[]};
 try{
  const rec=JSON.parse(localStorage.getItem(daoKey));
  if(rec&&Number.isInteger(rec.stage)&&rec.stage>=0&&rec.stage<stages.length&&Number.isFinite(rec.xp)){
-   Saga.restore(rec.journey);Spirit.restore(rec.spirit);Fate.restore(rec.fate);dao.stage=rec.stage;dao.xp=max(0,min(cost[dao.stage],rec.xp));
+   Saga.restore(rec.journey);Spirit.restore(rec.spirit);Fate.restore(rec.fate);Relics.restore(rec.relics);Discipline.restore(rec.discipline);dao.stage=rec.stage;dao.xp=max(0,min(cost[dao.stage],rec.xp));
    dao.learned=Array.isArray(rec.learned)?rec.learned.filter(n=>Number.isInteger(n)&&n>=0&&(n<65||n===77)):[]
  }
 }catch(e){dao.saveOK=false}
 function savePath(){
- try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data,fate:Fate.mode?Fate.data:undefined}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
+ try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data,fate:Fate.mode?Fate.data:undefined,relics:Fate.mode?Relics.data:undefined,discipline:Fate.mode?Discipline.data:undefined}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
  dao.elapsed=0
 }
 function learn(n){
@@ -3344,7 +3350,7 @@ function castArray(){
 }
 function slash(){
  if(hero.cast>=0||hero.attack>=0&&hero.attack<.48)return;
- Fate.cut();Seals.flash(9);KiemTu.attack(hero);hero.meditating=false;hero.attack=0;hero.cutPos=hero.p.slice();hero.cutYaw=hero.yaw;
+ Fate.cut();Seals.flash(9);KiemTu.attack(hero);hero.meditating=false;hero.attack=0;hero.cutPos=hero.p.slice();hero.cutYaw=hero.yaw;Relics.shot(hero);
 }
 function turnBody(to,dt){
  const a=to-hero.heading;
@@ -3384,7 +3390,7 @@ function moveHero(dt,keys,worldTime=0){
  Arts.update(hero);VFX.retire(hero);
  Heaven.step(hero,dt);Saga.step(hero,dt);Spirit.tick(hero);Fate.step(hero,dt);
  if(typeof Gameplay!=='undefined')Gameplay.tick(hero,dt);
- if(Fate.mode)Society.tick(hero,dt);
+ if(Fate.mode){Society.tick(hero,dt);Relics.tick(hero,dt);Discipline.tick(hero,dt)}
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
 }
@@ -3420,7 +3426,7 @@ function walkOrFly(dt,keys,worldTime=0){
  if(z!==0){h.launch=0;h.drop=false;if(z>0)h.flying=true}
  const len=hypot(x,y);
  const raceSpd=typeof Races!=='undefined'?Races.current().stats.speedMul*(Races.isSkillActive('yeu')?1.35:1):1;
- const speed=(h.flying?((Spirit.active||offshore||p[1]>northCape)&&fast&&h.wings?1.49:1)*(h.wings?(fast?58:24):(fast?34:13.4))*(1+dao.stage*.048):(fast?10.2:5.45))*raceSpd,d=dt*speed/max(1,len);
+ const speed=(h.flying?((Spirit.active||offshore||p[1]>northCape)&&fast&&h.wings?1.49:1)*(h.wings?(fast?58:24):(fast?34:13.4))*(1+dao.stage*.048):(fast?10.2:5.45))*raceSpd*(1+Relics.mod("speed")),d=dt*speed/max(1,len);
  const dx=(x*cos(h.yaw)-y*sin(h.yaw))*d,dy=(x*sin(h.yaw)+y*cos(h.yaw))*d;
  const dz=h.flying?(h.launch>0?min(dt,h.launch)*6.41:h.drop?-19*dt:z*dt*(h.wings?(fast?34:16):(fast?22:9.5))):0;
  h.launch=max(0,h.launch-dt);
@@ -3567,6 +3573,7 @@ async function preparePlayer(){
    bytes=await studio.choose(bytes,shapes)
  }
  bytes=await Familiars.enrich(bytes,shapes);
+ Forging.capture(bytes,shapes);
  heroProgram=program(...KiemTu.shaders(...VFX.shaders(...Highlands.shaders(...Voyage.shaders(knightV,knightF)))));
  Voyage.setupFX();
  Elemental.init();
@@ -4587,7 +4594,7 @@ async function init(){
   prepareTerrain(grid);setup(landData);makeShadow();makeMirror();landReady=true;
   ready=true;goto(0);
   Object.assign(hero,{p:[34,-135,42],origin:[34,-135,42],heading:.206,yaw:.206,viewZ:42,zoom:10.8,tilt:.19,notice:navigator.maxTouchPoints?'Đẩy hết cần để hóa độn quang · Chạm tên đích để xoay hướng':'W · Bay    X · Mở cánh    Shift · Hóa độn quang    O · Định hướng',noticeTime:6});
-  Frontier.start();Saga.install();Spirit.install();Society.install();Fate.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
+  Frontier.start();Saga.install();Spirit.install();Society.install();Relics.install();Fate.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
  }catch(e){console.warn(e);fallback();
    if(gl&&window.DecompressionStream){
      $('#load').innerHTML='<b>Chưa tải được bản đồ</b><small>Kiểm tra kết nối và thử lại.</small><button id="retryMap">Tải lại</button>';
