@@ -137,6 +137,7 @@ const Forging=(()=>{
        wire(t=>[.705*cos(a-.17+t*.34),0,.705*sin(a-.17+t*.34)],.012,steel,9)
      }
    });
+   Travel.build({mesh,patch,wire,gem,ring,gold,steel,jade,ink});
    mesh('daoCape',()=>{
      const cape=(u,v)=>[(u-.5)*(.52+.68*v),-.178-.57*v-.04*cos(23*u)*(.38+v),1.47-1.23*v+.085*sin(PI*u)];
      patch(25,18,cape,(u,v)=>u<.08||u>.92||v>.9?gold:ink);
@@ -153,27 +154,27 @@ const Forging=(()=>{
    if(!Fate.mode)return;
    const length=new Uint32Array(bytes,0,1)[0],V=new Float32Array(bytes,4,length/4),I=new Uint32Array(bytes,4+length);
    for(const [id,[start,count]] of Object.entries(shapes)){
-     if(!/^dao|^crest/.test(id))continue;
+     if(!/^(dao|crest|cloudDeck$|cloudFin$|cloudLamp$|lingLanFace$)/.test(id))continue;
      const elements=I.slice(start,start+count),lo=elements[0],end=elements.reduce((a,b)=>Math.max(a,b),lo);
      const begin=elements.reduce((a,b)=>Math.min(a,b),lo);
      models.set(id,{v:V.slice(begin*10,(end+1)*10),i:elements.map(n=>n-begin)})
    }
  }
- function preview(canvas,item){
+ function preview(canvas,item,parts=null){
    const c=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
-   let a=-.38,b=.18,zoom=1,drag=null;
+   let a=parts?-.88:-.38,b=parts?.59:.18,zoom=1,drag=null;
    const draw=()=>{
-     const out=[],k=Math.min(W,H)*.535*zoom;
+     const out=[],k=Math.min(W,H)*(parts?.166:.535)*zoom;
      c.clearRect(0,0,W,H);
      const projection=(x,y,z)=>{const u=x*cos(a)+y*sin(a),v=y*cos(a)-x*sin(a);return [W/2+k*u,H/2-k*(z*cos(b)+v*sin(b)),v*cos(b)-z*sin(b)]};
-     for(const key of [item.model,'crest'+item.k]){
+     for(const [key,m,tint] of parts||[[item.model],['crest'+item.k]]){
        const model=models.get(key);if(!model)continue;
        const {v,i}=model,vertices=[];
-       for(let j=0;j<v.length;j+=10)vertices.push(projection(v[j],v[j+1],v[j+2]));
+       for(let j=0;j<v.length;j+=10)vertices.push(m?projection(...place(m,v[j],v[j+1],v[j+2])):projection(v[j],v[j+1],v[j+2]));
        for(let t=0;t<i.length;t+=3){
          const p=vertices[i[t]],q=vertices[i[t+1]],r=vertices[i[t+2]],j=10*i[t];
          const dot=abs((v[j+3]*sin(a)-v[j+4]*cos(a))*.81+v[j+5]*.59);
-         const clr=v[j+9]===3?shades[item.k]:[v[j+6],v[j+7],v[j+8]];
+         const clr=v[j+9]===3?tint||shades[item.k]:[v[j+6],v[j+7],v[j+8]];
          out.push([p,q,r,p[2]+q[2]+r[2],'rgb('+clr.map(f=>Math.round((.43+.63*dot)*f*255+34*pow(dot,10))).join(',')+')'])
        }
      }

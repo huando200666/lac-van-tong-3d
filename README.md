@@ -10,6 +10,10 @@ Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhâ
 
 Nhân vật mới bắt đầu năm 16 tuổi. Chọn gia đình và linh căn, dùng **L** hái thuốc, theo dấu tới sân tập rồi dùng **J** ba lần. **F6** mở Đạo lộ để khảo hạch, bế quan, chuẩn bị hộ phù và phá tâm ma. Ô lưu Tự do vẫn ở đường dẫn cũ.
 
+### Du hành
+
+**F9** hoặc **Đạo lộ → Du hành**. Từ Luyện Khí, đem một linh thảo đến phường thị Thanh Khê để thu phục Linh hạc. Từ Trúc Cơ, nhận phi kiếm miễn phí hoặc đóng linh chu, nạp linh thạch và nhận hàng giữa Vân Cảng với bến Thiên Tinh Thành.
+
 ### Tàng Bảo Các
 
 Hoàn thành đơn thuốc, mở **F8** hoặc **Đạo lộ → Tàng Bảo Các**, chọn **Thanh Khê Kiếm** và rèn bằng 8 linh thạch. Chạm **Pháp bảo** hoặc dùng phím bên trái số 1 để xuất chiêu. Kéo để xoay mẫu vật, cuộn để phóng to. Trong **Võ khí** có sáu lối đánh bằng J. Vào **Ngoại hình** để phối màu và lưu trang phục.

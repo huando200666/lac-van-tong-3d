@@ -388,6 +388,7 @@ const Society=(()=>{
    let view='<div class="fRow"><div class="fHeading"><b>'+esc(m.name)+'</b><small>'+m.role+' · '+m.group.name+' · '+names[m.rank]+'</small></div>'+button('list','Danh sách')+'</div>'+
      '<div class="fStats">'+info('Tuổi / thọ',r.age+' / '+span[m.rank])+info('Giới tính',a.seed%2?'Nữ':'Nam')+info('Linh căn',seal[die(a.seed,5)%5])+info('Tính cách',temper[a.nature])+info('Tu vi',m.rank===7?'Viên mãn':Math.min(cap(m),r.xp)+' / '+cap(m))+info('Linh thạch',r.cash)+info('Thảo dược / đan',r.herb+' / '+r.dan)+info('Danh vọng',r.rep)+info('Thiện cảm',r.bond)+info('Tín nhiệm',r.trust)+info('Quan hệ',relation)+info('Sinh lực',r.hp+'%')+'</div>'+
      '<p><strong>'+label(m)+'</strong> · '+goals[a.goal]+'<br>'+s[2]+' · '+s[0]+' · '+s[1]+' · '+m.art+'<br>'+(r.edge<=-18?'Kình địch':r.edge>=18?'Thân hữu':'Đồng môn')+' · '+esc(peer.name)+'</p>'+
+     (Travel.npc(m)?'<p>Đồng hành · '+Travel.npc(m).name+'</p>':'')+
      (mail?'<p class="fMail">'+mail+'</p>':'')+(note?'<p role="status" class="fMail">'+esc(note)+'</p>':'');
    let cmds='';
    if(r.invited)cmds+=button('accept','Nhận lời','Tặng 1 linh thảo tại chỗ hẹn');

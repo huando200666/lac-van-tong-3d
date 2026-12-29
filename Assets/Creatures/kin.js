@@ -130,8 +130,10 @@ const Familiars=(()=>{
          }
       }
    }
+   Travel.animals(t,h,eye,animal,instance,rune,glow,beam);
+   if(Spirit.active)return;
    Orders.beasts(t,h,eye,animal);
-   if(selected&&!h.inspect){
+   if(selected&&!h.inspect&&!Travel.friend()){
       const bird=[1,3,4].includes(selected),size=factor[selected];
       const frameScale=Math.min(1,Math.max(.48,h.zoom/5.75),Math.max(.57,canvas.width/canvas.height));
       let a=h.heading+sin(t*.63)*.082,k=(1.54+size*.41)*frameScale;

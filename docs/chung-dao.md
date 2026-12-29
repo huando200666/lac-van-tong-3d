@@ -23,6 +23,16 @@ Trong ô Phàm Nhân, gặp một đệ tử ở bến Thanh Khê, bấm **L**, 
 - Khi ở gần, đệ tử di chuyển theo địa hình, dùng pháp bảo, chọn địch trong tầm, né đòn, viện trợ hoặc rút lui. Quái do NPC tự diệt không trả thưởng cho người đứng xem. Đối với thủ lĩnh, linh mạch và đợt quái, người chơi phải góp sức mới có thể kết liễu.
 - Tu luyện, buôn bán, đấu giá và tìm bảo vật ở xa được tính theo ca. Giao thương liên vùng và chuyến đi liên tục giữa các thành chưa được dựng thành hành trình 3D cho từng người. Khi thọ nguyên cạn, vai phụ truyền lại vị trí cho hậu nhân. Người giữ mốc truyện dùng thọ đan.
 
+## Du hành
+
+Mở **F9** hoặc **Đạo lộ → Du hành** sau khi giao thuốc. Chọn thẻ, chọn tên rồi chạm **Xem mẫu 3D** để xoay, phóng to phi kiếm hoặc thuyền. Nút **Sử dụng** gọi phương tiện và cất cánh. **Space** hạ cánh hoặc bay lại, **Shift** tăng tốc, **E** lên cao, **Q** hạ thấp. Phong Lôi Sí tạm cất phương tiện. Khi cạn linh lực, nhiên liệu hoặc sức thú, nhân vật tự chuyển về kiếm thường.
+
+- Từ Luyện Khí, mang một linh thảo đến phường thị Thanh Khê để thu phục **Linh hạc**. Muốn thu phục loài khác, đến trong 29 m tại địa danh ghi trên thẻ và đáp ứng yêu cầu cảnh giới. Thú đồng hành tự trợ chiến khi quái tới gần. Cho ăn, truyền công, cùng đi xa và trợ chiến để tích lũy. Tiến hóa tối đa ba lần, mỗi lần cần 40 tu vi, 70 trung thành và một Tụ Khí Đan.
+- Từ Trúc Cơ có thể cưỡi thú, nhận **Phi kiếm nhập môn** miễn phí, mua hoặc đóng thuyền. Mỗi loại có hệ số tốc độ và trần cao riêng. Trần chỉ ngăn bay lên thêm, không đẩy người chơi xuống khi xuất phát trên đỉnh cao.
+- Nạp linh thạch trước chuyến đi. Nhiên liệu tính theo giây bay. Thuyền có kho, kết giới, độ bền và ba lần nâng cấp. Muốn bán cần dỡ hàng, xử lý vận đơn và thu thuyền.
+- Tới **Vân Cảng** hoặc **Thiên Tinh Thành · Bến cảng** để nhận vận đơn. Tự lái chính chiếc thuyền đó hơn 3.000 m trên biển rồi đến cảng đối diện giao hàng. Thuyền thương hội nhận 48 linh thạch, các loại khác nhận 36. Đội tàu NPC tiếp tế kho khi hoàn thành chặng đường, mỗi cảng tối đa năm lô.
+- Tám phi kiếm dùng chung hai kiểu lưỡi với biến thể màu, kích cỡ, vệt sáng và đội hình. Tám thuyền dùng chung thân, các bộ cánh, đèn, mũi và phù hiệu. Tám thú dùng bộ khung động vật và rồng phân đốt, nhân vật đứng trên lưng khi bay. Chưa có khách NPC ngồi trên tàu cá nhân hay va chạm riêng cho thân tàu.
+
 ## Tàng Bảo Các
 
 Nhấn **F8** hoặc vào **Đạo lộ → Tàng Bảo Các**. Mỗi gia đình đều có thể rèn Thanh Khê Kiếm từ 8 linh thạch sau khi hoàn thành đơn thuốc. Mẫu vật dùng cùng dữ liệu lưới 3D với trận đấu. Kéo để xoay và cuộn hoặc chạm đúp để phóng to.
@@ -66,6 +76,7 @@ Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối h�
 Dùng máy chủ HTTP tĩnh ở thư mục gốc, cài playwright-core ở thư mục cha hoặc trong dự án. Chạy trong hồ sơ trình duyệt riêng, ví dụ với Chromium đã cài sẵn.
 
 ```sh
+node tests/travel.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/relics.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/society.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/fate.mjs http://localhost:8000/ /usr/bin/chromium
@@ -78,7 +89,6 @@ Bộ thử dùng phím và nút trong trình duyệt, tăng tốc đồng hồ m
 
 ## Lộ trình tiếp theo
 
-- Mở rộng việc di chuyển liên vùng và hoạt động của thương đoàn.
-- Bổ sung linh thú đồng hành, ngự kiếm, phi thuyền và mở rộng lựa chọn ngoại hình.
+- Mở rộng lựa chọn ngoại hình và việc chở khách trên thuyền.
 - Mở rộng truyện theo vùng, nghề nghiệp, kinh tế, sự kiện động và nội dung hậu kỳ.
 - Hoàn thiện hình ảnh, âm thanh, cân bằng và đo hiệu năng.

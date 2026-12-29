@@ -964,10 +964,10 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     if(!Spirit.active&&!Fate.early())Saga.draw(hero,t,instance,rune,glow,beam)
  }
  if(hero&&!film)Orders.draw(t,hero,eye,instance,glow,rune,beam,bolt);
- if(hero&&!film&&!Spirit.active)Familiars.draw(t,hero,eye,instance,glow,rune,beam);
+ if(hero&&!film&&(!Spirit.active||Fate.mode))Familiars.draw(t,hero,eye,instance,glow,rune,beam);
  if(hero&&!film&&typeof Gameplay!=='undefined')Gameplay.draw(t,hero,eye,instance,glow,rune,beam,bolt);
  const guard=list;list={};bank=1;
- if(hero)shrink=smooth(.06,.93,Voyage.strength(hero));
+ if(hero&&!(Fate.mode&&Travel.current()?.group>0&&!hero.wings))shrink=smooth(.06,.93,Voyage.strength(hero));
  if(!hero||shrink>.995)return {list,guard,spine,motion:[t,0,wind,sunlight]};
  function flare(p,r,v,theta,c=Gold){
     if(v<=.001)return;
@@ -1286,12 +1286,12 @@ const dao={stage:0,xp:0,elapsed:0,saveOK:true,learned:[]};
 try{
  const rec=JSON.parse(localStorage.getItem(daoKey));
  if(rec&&Number.isInteger(rec.stage)&&rec.stage>=0&&rec.stage<stages.length&&Number.isFinite(rec.xp)){
-   Saga.restore(rec.journey);Spirit.restore(rec.spirit);Fate.restore(rec.fate);Relics.restore(rec.relics);Discipline.restore(rec.discipline);dao.stage=rec.stage;dao.xp=max(0,min(cost[dao.stage],rec.xp));
+   Saga.restore(rec.journey);Spirit.restore(rec.spirit);Fate.restore(rec.fate);Relics.restore(rec.relics);Discipline.restore(rec.discipline);dao.stage=rec.stage;Travel.restore(rec.travel);dao.xp=max(0,min(cost[dao.stage],rec.xp));
    dao.learned=Array.isArray(rec.learned)?rec.learned.filter(n=>Number.isInteger(n)&&n>=0&&(n<65||n===77)):[]
  }
 }catch(e){dao.saveOK=false}
 function savePath(){
- try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data,fate:Fate.mode?Fate.data:undefined,relics:Fate.mode?Relics.data:undefined,discipline:Fate.mode?Discipline.data:undefined}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
+ try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data,fate:Fate.mode?Fate.data:undefined,relics:Fate.mode?Relics.data:undefined,discipline:Fate.mode?Discipline.data:undefined,travel:Fate.mode?Travel.data:undefined}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
  dao.elapsed=0
 }
 function learn(n){
@@ -3390,7 +3390,7 @@ function moveHero(dt,keys,worldTime=0){
  Arts.update(hero);VFX.retire(hero);
  Heaven.step(hero,dt);Saga.step(hero,dt);Spirit.tick(hero);Fate.step(hero,dt);
  if(typeof Gameplay!=='undefined')Gameplay.tick(hero,dt);
- if(Fate.mode){Society.tick(hero,dt);Relics.tick(hero,dt);Discipline.tick(hero,dt)}
+ if(Fate.mode){Society.tick(hero,dt);Relics.tick(hero,dt);Discipline.tick(hero,dt);Travel.tick(hero,dt)}
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
 }
@@ -3426,9 +3426,9 @@ function walkOrFly(dt,keys,worldTime=0){
  if(z!==0){h.launch=0;h.drop=false;if(z>0)h.flying=true}
  const len=hypot(x,y);
  const raceSpd=typeof Races!=='undefined'?Races.current().stats.speedMul*(Races.isSkillActive('yeu')?1.35:1):1;
- const speed=(h.flying?((Spirit.active||offshore||p[1]>northCape)&&fast&&h.wings?1.49:1)*(h.wings?(fast?58:24):(fast?34:13.4))*(1+dao.stage*.048):(fast?10.2:5.45))*raceSpd*(1+Relics.mod("speed")),d=dt*speed/max(1,len);
+ const speed=(h.flying?((Spirit.active||offshore||p[1]>northCape)&&fast&&h.wings?1.49:1)*(h.wings?(fast?58:24):(fast?34:13.4))*(1+dao.stage*.048):(fast?10.2:5.45))*raceSpd*(1+Relics.mod("speed"))*Travel.factor(h),d=dt*speed/max(1,len);
  const dx=(x*cos(h.yaw)-y*sin(h.yaw))*d,dy=(x*sin(h.yaw)+y*cos(h.yaw))*d;
- const dz=h.flying?(h.launch>0?min(dt,h.launch)*6.41:h.drop?-19*dt:z*dt*(h.wings?(fast?34:16):(fast?22:9.5))):0;
+ const dz=Travel.dz(h,h.flying?(h.launch>0?min(dt,h.launch)*6.41:h.drop?-19*dt:z*dt*(h.wings?(fast?34:16):(fast?22:9.5))):0);
  h.launch=max(0,h.launch-dt);
  let moved=false;
  const n=Math.ceil(hypot(dx,dy,dz)/.155);
@@ -3464,7 +3464,7 @@ function heroCamera(aspect,light){
  const anchor=target.slice();
  const wide=h.place===23&&!h.inspect?(1-smooth(14,41,hypot(h.p[0]+18,h.p[1]+189,h.p[2]-18)))*(1-smooth(.25,.7,abs(h.yaw+.155))):0;
  const factor=1-wide*(1-min(1,max(.62,aspect)/1.365));
- const z=h.zoom*(.42+.58*factor)*(h.inspect&&aspect<1.12?1.186:1)*(1+.21*h.air+.115*h.run);
+ const z=h.zoom*Travel.zoom(h)*(.42+.58*factor)*(h.inspect&&aspect<1.12?1.186:1)*(1+.21*h.air+.115*h.run);
  let eye=add(target,vec(M,[0,-cos(h.tilt),sin(h.tilt)]),z);
  let f=20.25*factor;
  const wingFocus=1-(h.inspect?0:h.span)*(.087+.096*h.rush+.159*curve(0,.07,.123,.564,h.blink));

@@ -156,7 +156,7 @@ const KiemTu=(()=>{
      instance('inscription',weapon,Jade,.11,46)
    }
    const air=h.air*(1-smooth(.03,.79,h.span))*(1-power);
-   if(air>.04){
+   if(air>.04&&!(Fate.mode&&Travel.deck(h,t,root,air,instance,glow,beam))){
      const m=compose(root,at([0,-.96,-.109]),RX(-1.571),sc(2.42*air,1.51*air,2.32*air));
      instance('spirit',m,Mint,.15,46);
      beam(place(m,0,0,-.62-h.run),place(m,0,0,1.214),.32,Mint,.63*air);
