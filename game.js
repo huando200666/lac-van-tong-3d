@@ -953,6 +953,10 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  else {nearest=null;nameTags.length=0}
  if(hero&&!film)Arts.fx(hero,t,eye,instance,glow,rune);
  if(hero&&!film)Frontier.people(t,hero,eye,instance,glow,rune,beam);
+ if(hero&&!film){
+    Heaven.draw(hero,t,rt,camUp,instance,rune,glow,beam,bolt);
+    Saga.draw(hero,t,instance,rune,glow,beam)
+ }
  if(hero&&!film)Orders.draw(t,hero,eye,instance,glow,rune,beam,bolt);
  if(hero&&!film)Familiars.draw(t,hero,eye,instance,glow,rune,beam);
  const guard=list;list={};bank=1;
@@ -1261,21 +1265,21 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
 }
 
 // Cultivation is shared across all travel destinations. Effects apply at the next cast.
-const stages=['Nguyên Anh sơ kỳ','Nguyên Anh trung kỳ','Nguyên Anh hậu kỳ','Hóa Thần sơ kỳ','Hóa Thần trung kỳ','Hóa Thần hậu kỳ'];
-const cost=[120,240,400,640,920,0],daoKey='LacVanTong.TuVi.1';
+const {stages,cost}=Heaven,daoKey='LacVanTong.TuVi.1';
 const dao={stage:0,xp:0,elapsed:0,saveOK:true,learned:[]};
 try{
  const rec=JSON.parse(localStorage.getItem(daoKey));
  if(rec&&Number.isInteger(rec.stage)&&rec.stage>=0&&rec.stage<stages.length&&Number.isFinite(rec.xp)){
-   dao.stage=rec.stage;dao.xp=max(0,min(cost[dao.stage],rec.xp));
+   Saga.restore(rec.journey);dao.stage=rec.stage;dao.xp=max(0,min(cost[dao.stage],rec.xp));
    dao.learned=Array.isArray(rec.learned)?rec.learned.filter(n=>Number.isInteger(n)&&n>=0&&(n<65||n===77)):[]
  }
 }catch(e){dao.saveOK=false}
 function savePath(){
- try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
+ try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
  dao.elapsed=0
 }
 function learn(n){
+ if(Heaven.trial?.rehearse)return;
  const cap=cost[dao.stage];if(!cap||dao.xp>=cap)return;
  dao.xp=min(cap,dao.xp+n);
  if(dao.xp===cap){
@@ -1283,12 +1287,10 @@ function learn(n){
  }
 }
 function practice(){
- const h=hero;if(h.cast>=0)return;
- if(!cost[dao.stage]){h.notice='Đã viên mãn Hóa Thần hậu kỳ';h.noticeTime=2;return}
- if(dao.xp>=cost[dao.stage]){
-    dao.stage++;dao.xp=0;h.ascent=3.25;h.meditating=false;h.attack=-1;
-    h.notice='Đột phá thành công · '+stages[dao.stage];h.noticeTime=3.24;savePath();return
- }
+ const h=hero;
+ if(Heaven.trial){Heaven.guard();return}
+ if(h.cast>=0||h.watch)return;
+ if(cost[dao.stage]&&dao.xp>=cost[dao.stage]){Heaven.begin();return}
  h.meditating=!h.meditating;h.attack=-1;h.drop=false;h.launch=0;h.wings=false;
  h.notice=h.meditating?'Tụ linh · Di chuyển để kết thúc':'Đã thu công';h.noticeTime=2.06;savePath()
 }
@@ -1303,22 +1305,20 @@ function daoRate(h){
 }
 function trainStep(h,dt,keys){
  if(h.meditating&&(abs(stickX)+abs(stickY)>.08||['KeyW','KeyS','KeyD','KeyA','KeyE','KeyQ'].some(k=>keys.has(k))))h.meditating=false;
- h.focus+=(+h.meditating-h.focus)*(1-exp(-dt*6.14));
- h.ascent=max(0,h.ascent-dt);
- if(h.meditating)learn(dt*daoRate(h));
+ h.focus+=(max(+h.meditating,Heaven.trance(h))-h.focus)*(1-exp(-dt*6.14));
+ if(h.meditating)learn(dt*Saga.trainRate(h));
  else if(h.cast<0&&h.run>.12)learn(dt*h.run*(h.wings?1.34:.83));
  dao.elapsed+=dt;
  if(dao.elapsed>=3)savePath()
 }
 function innerLight(h,t,root,instance,rune,glow,beam,bolt){
- const f=h.focus,asc=h.ascent,peak=asc?curve(0,.87,2.91,3.25,asc):0;
- if(peak+f<.01)return;
- const a=f+peak,o=place(root,0,0,.185),chest=place(root,0,.2,1.25);
+ const a=h.focus;if(a<.01||Heaven.bloom)return;
+ const o=place(root,0,0,.185),chest=place(root,0,.2,1.25);
  const hue=dao.stage>=3?Gold:Mint;
  for(let i=0;i<3;i++){
-    const r=1.36+i*.56+peak*1.75;
+    const r=1.36+i*.56;
     rune(['lotus','gua','sigil'][i],o,X,Y,r,t*(i===1?-.43:.47),i===1?Gold:hue,a);
-    instance('helix',compose(at(o),RZ(i*2.09+t*1.6),sc(1.1+peak,.97+peak,1.77+2.64*peak)),i?Jade:Gold,.78*a,2)
+    instance('helix',compose(at(o),RZ(i*2.09+t*1.6),sc(1.1,.97,1.77)),i?Jade:Gold,.78*a,2)
  }
  for(let j=0;j<59;j++){
     const u=(t*.42+j*.631)%1,b=t*.58+j*2.4+u*2.71;
@@ -1326,16 +1326,6 @@ function innerLight(h,t,root,instance,rune,glow,beam,bolt){
     glow(q,.052+.085*u,j%2?Gold:Mint,a*sin(u*3.14)*1.37,true)
  }
  glow(chest,1.21,hue,a*.67);
- if(peak>.001){
-   const k=(3.25-asc)/3.25;
-   rune('ring',o,X,Y,1+11*k,t,Gold,peak);
-   for(let j=0;j<9;j++){
-     const ang=j*tau/9+t*.84;
-     const p=place(root,2.46*cos(ang),2.46*sin(ang),0);
-     bolt(add(p,Z,8),p,j%2?Gold:Ice,peak*(.6+.45*sin(t*10+j)));
-     beam(p,add(p,Z,6.4),.3,hue,.59*peak)
-   }
- }
 }
 
 // Multiple branches split away from the main discharge. Offsets drift per strike.
@@ -2906,7 +2896,7 @@ const cauldronNear=p=>hypot(p[0],p[1]-skyAxis,p[2]-321.7)<12.6;
 function chime(h,dt){
  if(huTimer>=0){huTimer+=dt;if(huTimer>9.2)huTimer=-1}
  if(!offshore||h.cast<0||h.cast>1.24||h.chimed===h.from||!cauldronNear(h.from))return;
- h.chimed=h.from;huTimer=0;
+ h.chimed=h.from;huTimer=0;Saga.seal();
  if(!dao.learned.includes(77)&&dao.xp<cost[dao.stage]){
    const gain=min(36,cost[dao.stage]-dao.xp);
    dao.learned.push(77);learn(gain);savePath();
@@ -3311,7 +3301,7 @@ function placeHero(i){
  const flying=alt!==null||floor===null;
  const z=alt??(floor??0)+.021;
  hero={p:[x,y,z],yaw:heading,heading,tilt,zoom:i===0?7.1:i===33?13.38:i>=37?9:i===25?10.2:i===23?6.14:i>=25?5.54:4.85,air:+flying,flying,drop:false,launch:0,
- focus:0,meditating:false,ascent:0,wings:i===23,span:+(i===23),flash:0,rush:0,blink:-1,cool:0,noticeTime:0,step:0,run:0,attack:-1,cast:-1,floor,viewZ:z,place:i,origin:[x,y,z],castYaw:heading};
+ focus:0,meditating:false,wings:i===23,span:+(i===23),flash:0,rush:0,blink:-1,cool:0,noticeTime:0,step:0,run:0,attack:-1,cast:-1,floor,viewZ:z,place:i,origin:[x,y,z],castYaw:heading};
 }
 function takeFlight(fromWing=false){
  const h=hero;
@@ -3322,7 +3312,7 @@ function takeFlight(fromWing=false){
 }
 function castArray(){
  const h=hero;
- if(h.cast>=0)return;
+ if(h.cast>=0||Heaven.trial)return;
  Seals.flash(10);h.meditating=false;h.castTime=0;h.size=1.62+dao.stage*.078+market.player.tier*.0972;h.attack=-1;h.cast=0;h.castYaw=h.yaw;h.from=h.p.slice();h.origin=h.from.slice();
  h.launch=0;h.drop=false;
  let amt=0;
@@ -3367,6 +3357,7 @@ function moveHero(dt,keys,worldTime=0){
  Frontier.tick(hero,dt);
  Orders.tick(hero);
  Arts.update(hero);VFX.retire(hero);
+ Heaven.step(hero,dt);Saga.step(hero,dt);
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
 }
@@ -3458,6 +3449,14 @@ function heroCamera(aspect,light){
     light+=(.92-light)*curve(.12,1.22,5.23,6.39,a)*.89;
  }
  const spell=h.cast<0&&!h.inspect?Arts.mood(h):0;
+ const blessing=Heaven.zoom(h)*(1-spell);
+ if(blessing>.001){
+    // Lift instead of pulling far behind the player into gatehouses and trees.
+    eye=add(eye,vec(M,[1.28,-4.35,8.14]),blessing);
+    target=add(target,vec(M,[0,1.12,1.3]),blessing);
+    f*=1-.207*blessing;
+    light+=((Heaven.trial?.84:.63)-light)*min(1,blessing)
+ }
  const spar=Orders.spar(h)*(1-spell);
  if(spar>.001){
     eye=add(eye,vec(M,[3.15,-2.14,4.32]),spar);
@@ -3593,7 +3592,10 @@ function drawPlayer(eye,fx,aspect,light,ritual){
     const trim=(list!==guard&&hero&&!hero.inspect&&hypot(...add(eye,hero.p,-1))>10)||low||quality===1&&(!hero||!hero.inspect)&&['body','robe','lower1','lower-1','blade','tail'].includes(name);
     const lite=trim&&name!=='tide'&&name!=='sigil'&&name!=='ring'&&!(hero&&hero.inspect&&name==='head')&&shapes['econ'+name];
     const lowerCost=(!offshore&&list===guard&&(low||quality===1&&!name.startsWith('visage'))||low&&['line','thunder','comet','helix'].includes(name))&&shapes['light'+name];
-    const [offset,size]=lowerCost||lite||shapes[name];
+    // The simplified strips lose their continuous core at this camera distance.
+    // Retain the lightning mesh for gameplay telegraphs and cut branch count instead.
+    const thunderFocus=list===guard&&!film&&(Heaven.trial||Heaven.bloom)&&(name==='line'||name==='thunder');
+    const [offset,size]=thunderFocus?shapes[name]:lowerCost||lite||shapes[name];
     if(off+instances.length>heroBatch.length){
        const grown=new Float32Array(Math.max(heroBatch.length*2,off+instances.length));
        grown.set(heroBatch);heroBatch=grown;gl.bufferData(gl.ARRAY_BUFFER,heroBatch.byteLength,gl.DYNAMIC_DRAW)
@@ -3922,7 +3924,7 @@ function updateCompass(){
  const dif=Math.atan2(sin(angle+yaw),cos(angle+yaw));
  const dir=abs(dif)<.125?'Thẳng':abs(dif)>2.92?'Quay lại':dif>0?'Phải':'Trái';
  const str=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};
- const dz=Frontier.target?.cat?Math.round(Frontier.target.z-h):0;
+ const dz=(Frontier.target?.cat||Frontier.target?.quest)?Math.round(Frontier.target.z-h):0;
  const vertical=d<85&&abs(dz)>4?(dz>0?'↑':'↓')+abs(dz)+' m':'';
  str('#sailName',label);str('#navDist',vertical||meters(d));
  str('#heightReadout',Math.round(h)+' m');
@@ -4043,8 +4045,8 @@ function hud(){
  const txt=(q,v)=>{const el=$(q);if(el.textContent!==v)el.textContent=v};
  const cap=cost[dao.stage],full=dao.xp>=cap;
  txt('#stageName',stages[dao.stage]);
- txt('#xpCount',cap?(h.meditating?'+'+daoRate(h)+'/s  ':'Tu vi  ')+Math.floor(dao.xp)+' / '+cap:'Viên mãn');
- txt('#verb',!cap?'Đỉnh phong':full?'Đột phá':h.meditating?'Thu công':'Nhập định');
+ txt('#xpCount',cap?(h.meditating?'+'+Saga.trainRate(h)+'/s  ':'Tu vi  ')+Math.floor(dao.xp)+' / '+cap:'Viên mãn');
+ txt('#verb',Heaven.trial?'Hộ thể':full&&cap?(Heaven.events[dao.stage+1].waves?'Độ kiếp':'Đột phá'):h.meditating?'Thu công':'Nhập định');
  $('#experience').style.transform='scaleX('+(cap?dao.xp/cap:1)+')';
  $('#practice').classList.toggle('radiant',full||h.meditating);
  const flight=h.drop?'Dừng hạ':h.flying?'Hạ cánh':'Cất cánh';
@@ -4540,7 +4542,7 @@ async function init(){
   prepareTerrain(grid);setup(landData);makeShadow();makeMirror();landReady=true;
   ready=true;goto(0);
   Object.assign(hero,{p:[34,-135,42],origin:[34,-135,42],heading:.206,yaw:.206,viewZ:42,zoom:10.8,tilt:.19,notice:navigator.maxTouchPoints?'Đẩy hết cần để hóa độn quang · Chạm tên đích để xoay hướng':'W · Bay    X · Mở cánh    Shift · Hóa độn quang    O · Định hướng',noticeTime:6});
-  Frontier.start();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
+  Frontier.start();Saga.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
  }catch(e){console.warn(e);fallback();
    if(gl&&window.DecompressionStream){
      $('#load').innerHTML='<b>Chưa tải được bản đồ</b><small>Kiểm tra kết nối và thử lại.</small><button id="retryMap">Tải lại</button>';

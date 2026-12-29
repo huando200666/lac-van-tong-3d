@@ -156,6 +156,7 @@ const Orders=(()=>{
    return best
  }
  function action(){
+   if(Heaven.trial)return true;
    if(film||!hero||hero.cast>=0||hero.inspect||hero.watch)return false;
    if(retreat(hero)){practice();redraw();return true}
    const m=pick(hero);if(!m)return false;
@@ -172,6 +173,7 @@ const Orders=(()=>{
        m.last=clock;patron=m;if(m.chief)witness=m;
        status(m.name+' · '+m.art+(m.chief?' · Pháp tướng '+g.form:' · Nhận phù hộ thân'))
      }
+     Saga.talk(m)
    }
    redraw();return true
  }
@@ -258,7 +260,7 @@ const Orders=(()=>{
    prompt.hidden=!!(hide||trial||!near&&!cave);
    if(!prompt.hidden){
      const m=near;
-     const label=cave?'K  ·  '+(h.meditating?'Thu công':'Tụ linh tại động phủ')+'  ·  12 tu vi/s':
+     const label=cave?'K  ·  '+(h.meditating?'Thu công':'Tụ linh tại động phủ')+'  ·  '+Saga.trainRate(h)+' tu vi/s':
        m.type==='guardian'?'L  ·  Khiêu chiến '+m.name:
        m.chief&&clock-m.last<9?'L  ·  Tìm '+m.group.guardian.name:
        'L  ·  '+m.name+'  ·  '+(m.chief?'Hiện pháp tướng':m.art);
@@ -542,6 +544,6 @@ const Orders=(()=>{
    if(o.cat==='masters')return record.seen[o.group.leader.id]?'✓':'Hóa Thần';
    return symbols[o.cat]||o.level+' ◆'
  }
- return {placeName,spar,focus,install,action,draw,beasts,tick,labels,retreat,places,groups,folk,headings,colors,symbols,badge,mini,
+ return {defeated:g=>!!record.won[g.key],placeName,spar,focus,install,action,draw,beasts,tick,labels,retreat,places,groups,folk,headings,colors,symbols,badge,mini,
    get trial(){return trial},get busy(){return !!prompt&&!prompt.hidden},get wins(){return Object.keys(record.won).length}}
 })();

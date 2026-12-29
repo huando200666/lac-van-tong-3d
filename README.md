@@ -4,6 +4,12 @@
 
 Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhân Tu Tiên*. Địa hình và kiến trúc được dựng lại theo video tham khảo. Các điểm dừng phụ, lời thoại và hoạt động trong game là phần sáng tạo của bản chơi này.
 
+## Thiên thư · Chuông không tiếng
+
+[Chơi cốt truyện](https://huando200666.github.io/lac-van-tong-3d/?truyen=1) · [Diễn luyện độ kiếp](https://huando200666.github.io/lac-van-tong-3d/?kiep=1) · [Ảnh và bảng cảnh giới](docs/thien-thu.md)
+
+Nhấn **F3** hoặc chạm **Thiên thư** để theo dõi 10 hồi truyện và tầm bảo. Dùng **K** để nhập định, **Enter** để tụ khí khi vạch vào vùng vàng. Khi tu vi đầy, nhấn **K** để đột phá. Có 13 lần thăng cấp từ Nguyên Anh sơ kỳ tới Chân Tiên, trong đó 5 lần phải vượt lôi kiếp. Đợt sét cuối bắt buộc dùng **K** hoặc chạm **Hộ thể** đúng nhịp.
+
 ## Tông môn và linh thú hộ sơn
 
 [Khám phá Vân Kính Tiên Phủ](https://huando200666.github.io/lac-van-tong-3d/?mon=van-kinh) · [Ảnh trong game và danh sách 20 tông chủ](docs/mon-phai.md)

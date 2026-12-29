@@ -72,7 +72,8 @@ const Frontier=(()=>{
    hero.yaw=Math.atan2(-dx,dy);hero.tilt=.094;hero.drop=false;
    notice(target.name+' · X mở cánh · E lên cao · Shift tăng tốc');lastMap=-Infinity;redraw()
  }
- function guide(m){target=m;lastMap=-Infinity;aim()}
+ function track(m){target=m;lastMap=-Infinity}
+ function guide(m){track(m);aim()}
  function cancel(){target=null;near=null;idx=-1;nextCheck=0;if(prompt)prompt.hidden=true}
  const hp=new Map(),struck=new WeakSet();
  function award(m){
@@ -139,7 +140,7 @@ const Frontier=(()=>{
    const key=floor(x/320)+','+floor(y/320);
    let dirty=false;
    if(grid!==key){grid=key;if(!store.seen[key]){store.seen[key]=1;dirty=true}}
-   if(target&&bearing().d<6&&(!target.cat||abs(target.z-h.p[2])<5)){notice('Đã tới '+target.name);target=null;lastMap=-Infinity}
+   if(target&&(target.quest?hypot(bearing().d,target.z-h.p[2])<3.9:bearing().d<6&&(!target.cat||abs(target.z-h.p[2])<5))){notice('Đã tới '+target.name);target=null;lastMap=-Infinity}
    if(x>=edge){
      region();let dist=5.7;near=null;
      for(const m of marks){
@@ -361,7 +362,7 @@ const Frontier=(()=>{
      if(dialog.open){
        e.stopImmediatePropagation();
        if(e.code==='F2'||e.code==='KeyM'){e.preventDefault();dialog.close()}
-     }else if(e.code==='F2'&&readyToOpen()){e.preventDefault();e.stopImmediatePropagation();open()}
+     }else if(e.code==='F2'&&!Journal.open&&readyToOpen()){e.preventDefault();e.stopImmediatePropagation();open()}
    },true)
  }
  function readyToOpen(){return !!hero&&!!prompt}
@@ -517,5 +518,5 @@ const Frontier=(()=>{
     const hint='Gợi ý '+graphicsProfiles[q].label+(count>=4?' · đo trong game':' · theo thiết bị');
     if($('#suggest').textContent!==hint)$('#suggest').textContent=hint
  }
- return {guide,climate,weather,get settings(){return opt},recommend,ready,start,tick,preview,action,draw,region,people,animals,mini,cancel,aim,bearing,day,sun,cover,gone,get target(){return target},get resolution(){return opt.resolution??1}}
+ return {guide,track,climate,weather,get settings(){return opt},recommend,ready,start,tick,preview,action,draw,region,people,animals,mini,cancel,aim,bearing,day,sun,cover,gone,get target(){return target},get resolution(){return opt.resolution??1}}
 })();
