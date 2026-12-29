@@ -23,6 +23,15 @@ Trong ô Phàm Nhân, gặp một đệ tử ở bến Thanh Khê, bấm **L**, 
 - Khi ở gần, đệ tử di chuyển theo địa hình, dùng pháp bảo, chọn địch trong tầm, né đòn, viện trợ hoặc rút lui. Quái do NPC tự diệt không trả thưởng cho người đứng xem. Đối với thủ lĩnh, linh mạch và đợt quái, người chơi phải góp sức mới có thể kết liễu.
 - Tu luyện, buôn bán, đấu giá và tìm bảo vật ở xa được tính theo ca. Giao thương liên vùng và chuyến đi liên tục giữa các thành chưa được dựng thành hành trình 3D cho từng người. Khi thọ nguyên cạn, vai phụ truyền lại vị trí cho hậu nhân. Người giữ mốc truyện dùng thọ đan.
 
+## Mật thư
+
+**F10** hoặc **Đạo lộ → Mật thư**. Tuyến truyện tự viết này mở sau khi giao đơn thuốc ở Thanh Khê. Có 11 chặng, bốn kết cục và một lá thư ẩn tùy các quyết định đã ghi. Truyện Chuông không tiếng và bảy mục tiêu tại Thiên Uyên vẫn có sổ riêng.
+
+- Chọn **Dẫn đường**, đến dấu tím, hoàn thành điều kiện trong thư rồi mở lại bằng **F10**. Ở chặng hội kiến, tới sát tông chủ và bấm **L**. Ở cửa động, có thể nhập định đủ bốn giây hoặc dùng Kim Liên. Khi chọn một phương án, đọc chi phí trước khi xác nhận. Mỗi quyết định đã ký chỉ trả thưởng một lần.
+- Ở Mộ Lan, theo hạc thư lên khỏi nóc gia trại rồi qua sườn núi. Hạc dừng chờ khi bạn xa hơn 34 m. Nếu thoát, mở lại **Dẫn đường** để tìm hạc theo tiến độ đã lưu.
+- Ở Đại Tấn, quyết định trước đại hội sẽ mở tuyến thương hội hoặc Vân Kính. Người mang vận đơn có thể dùng kết quả một chuyến hàng đã giao. Dấu chuông cuối cần Đại Canh Kiếm Trận, đứng tại dấu đến khi chiêu kết thúc.
+- Lựa chọn có thể đổi địa điểm, người làm chứng, ký ức tông chủ, vật tư, tâm cảnh, hiệu quả tu luyện, tiền công vận đơn, tiêu hao khi bay và kết giới. Không tự chuyển người chơi giữa hai giới.
+
 ## Du hành
 
 Mở **F9** hoặc **Đạo lộ → Du hành** sau khi giao thuốc. Chọn thẻ, chọn tên rồi chạm **Xem mẫu 3D** để xoay, phóng to phi kiếm hoặc thuyền. Nút **Sử dụng** gọi phương tiện và cất cánh. **Space** hạ cánh hoặc bay lại, **Shift** tăng tốc, **E** lên cao, **Q** hạ thấp. Phong Lôi Sí tạm cất phương tiện. Khi cạn linh lực, nhiên liệu hoặc sức thú, nhân vật tự chuyển về kiếm thường.
@@ -76,6 +85,7 @@ Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối h�
 Dùng máy chủ HTTP tĩnh ở thư mục gốc, cài playwright-core ở thư mục cha hoặc trong dự án. Chạy trong hồ sơ trình duyệt riêng, ví dụ với Chromium đã cài sẵn.
 
 ```sh
+node tests/chronicle.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/travel.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/relics.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/society.mjs http://localhost:8000/ /usr/bin/chromium
@@ -90,5 +100,5 @@ Bộ thử dùng phím và nút trong trình duyệt, tăng tốc đồng hồ m
 ## Lộ trình tiếp theo
 
 - Mở rộng lựa chọn ngoại hình và việc chở khách trên thuyền.
-- Mở rộng truyện theo vùng, nghề nghiệp, kinh tế, sự kiện động và nội dung hậu kỳ.
+- Bổ sung nghề nghiệp, kinh tế, sự kiện động và nội dung hậu kỳ.
 - Hoàn thiện hình ảnh, âm thanh, cân bằng và đo hiệu năng.

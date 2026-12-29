@@ -358,5 +358,5 @@ const Spirit=(()=>{
    else if(link.has('linhgioi'))book()
  }
  return {data,restore,install,enter,leave,needsEntry,unlocked,tick,action,region,compass,day,rate,draw,folk,nearby,face,book,slain,hunts,pin,
-    get active(){return active},get busy(){return busy},get open(){return dialog?.open},get target(){return active?target():null}}
+    followSite(i){if(active&&sites[i]){dest=i;face()}},get active(){return active},get busy(){return busy},get open(){return dialog?.open},get target(){return active?target():null}}
 })();

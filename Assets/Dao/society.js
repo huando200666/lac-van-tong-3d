@@ -139,7 +139,7 @@ const Society=(()=>{
    if(!enabled||!m.life)return;
    const r=m.life.r;
    if(!r.known){r.known=1;bond(r,3,5);mem(r,'Gặp nhau tại '+m.group.name)}
-   focus=m;m.life.rest=clock+3;persist()
+   focus=m;m.life.rest=clock+3;Chronicle.meet(m);persist()
  }
  function busy(m){return m.chief||m.leader||m.air||m.role==='Gia chủ'||m.role==='Động chủ'}
  function point(m){return active.has(m)?m.life.p:null}
@@ -462,6 +462,10 @@ const Society=(()=>{
    addEventListener('pagehide',persist);
    document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()})
  }
- return {install,enroll,point,meet,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
+ function recordLetter(m,s,n){
+   if(!enabled||!m?.life)return;
+   const r=m.life.r;bond(r,n,n);mem(r,s);persist()
+ }
+ return {install,enroll,point,meet,recordLetter,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
    get active(){return active},get battle(){return battle},get count(){return all.length}}
 })();

@@ -132,6 +132,7 @@ const Familiars=(()=>{
    }
    Travel.animals(t,h,eye,animal,instance,rune,glow,beam);
    if(Spirit.active)return;
+   if(Fate.mode)Chronicle.escort(t,animal);
    Orders.beasts(t,h,eye,animal);
    if(selected&&!h.inspect&&!Travel.friend()){
       const bird=[1,3,4].includes(selected),size=factor[selected];

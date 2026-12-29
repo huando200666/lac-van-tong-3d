@@ -57,8 +57,9 @@ const Travel=(()=>{
  const near=(i,range)=>{const p=point(i);return !!p&&distance(p)<range};
  const dock=()=>near(12,90)?0:near(26,78)?1:-1;
  const upkeep=o=>o.id===9?48:o.id===8?40:o.id===12||o.id===15?22:30;
- const ward=o=>min(.46,.08+(o.id===12||o.id===15?.2:o.i*.018)+record(o).level*.044);
- const mpRate=o=>[3,3.2,4.1,3.3,4.7,4.4,3.4,5.3][o.i];
+ const ward=o=>min(.52,.08+(Chronicle.benefit('seal',0)?.06:0)+(o.id===12||o.id===15?.2:o.i*.018)+record(o).level*.044);
+ const mpRate=o=>[3,3.2,4.1,3.3,4.7,4.4,3.4,5.3][o.i]*(Chronicle.benefit('bell',0)?.85:1);
+ const fee=o=>(o.id===10?48:36)+(Chronicle.benefit('oath',0)?8:0);
  const ceiling=o=>min(462,o.top+max(0,Relics.rank()-15)*4+record(o).level*8);
  const multiplier=o=>o.speed*(1+record(o).level*.05+max(0,Relics.rank()-15)*.003);
  const slots=o=>record(o).ore+record(o).herb;
@@ -146,7 +147,7 @@ const Travel=(()=>{
        r.freight=i;r.miles=0;d.stock[i]--;return 'Đã niêm phong hàng · Lái thuyền qua đại dương'
      }
      if(r.miles<3000)return 'Phải tự lái thuyền ít nhất 3.000 m qua vùng biển';
-     r.freight=-1;r.miles=0;d.deliveries++;a.money+=o.id===10?48:36;
+     r.freight=-1;r.miles=0;d.deliveries++;a.money+=fee(o);
      return 'Giao hàng thành công · Đã nhận tiền công'
    }
    if(cmd==='cancel'&&r.freight>=0){r.freight=-1;r.miles=0;return 'Đã trả lại vận đơn'}
@@ -191,7 +192,7 @@ const Travel=(()=>{
      if(!r.wear||!r.fuel)unmount(h,r.wear?'Hết nhiên liệu':'Cần sửa thuyền')
    }
    if(o&&o.group===2){
-      r.bond=max(0,r.bond-dt*.128);r.xp=min(120,r.xp+dt*.29);
+      r.bond=max(0,r.bond-dt*(Chronicle.benefit('seal',1)?.096:.128));r.xp=min(120,r.xp+dt*.29);
       if(r.bond<20)unmount(h,'Linh thú đã mệt')
    }
    prior=h.p.slice();
@@ -206,7 +207,7 @@ const Travel=(()=>{
    }
    if(!target)return;
    const b=record(pet),k=pet.i,mag=(14+Relics.rank()*1.32)*(1+.28*b.level)*(.6+.005*b.bond);
-   d.cool=4.5-.3*b.level;b.xp=min(120,b.xp+5);b.bond=max(0,b.bond-.85);
+   d.cool=4.5-.3*b.level;b.xp=min(120,b.xp+(Chronicle.benefit('echo',0)?8:5));b.bond=max(0,b.bond-.85);
    attack={p:[target.p[0],target.p[1]-(offshore?oceanSpan:0),target.p[2]+.95],t:clock};
    if(k===0)Gameplay.healHero(.047);
    if(k===2)Gameplay.healHero(0,12);
@@ -352,10 +353,10 @@ const Travel=(()=>{
     }
  }
  const handle=(o,cmd)=>{const result=order(o,cmd);savePath();return result};
- return {list,data:d,restore,handle,tick,current,friend,build,deck,animals,protect,zoom,dz,factor,npc,dock,ceiling,multiplier,cap,maxWear,upkeep,ward,mpRate}
+ return {list,fee,data:d,restore,handle,tick,current,friend,build,deck,animals,protect,zoom,dz,factor,npc,dock,ceiling,multiplier,cap,maxWear,upkeep,ward,mpRate}
 })();
 const Hangar=(()=>{
- const {data:d,list,current,friend}=Travel,{round,ceil,floor}=Math;
+ const {data:d,list,current,friend,fee}=Travel,{round,ceil,floor}=Math;
  const pad=(key,label,detail='',active=false)=>'<button data-trip="'+key+'" aria-pressed="'+active+'"><b>'+label+'</b>'+(detail?'<small>'+detail+'</small>':'')+'</button>';
  const nav=parts=>'<div class="baoNav">'+parts.join('')+'</div>';
  const summary=()=>'<div class="fRow"><small>'+(current()?.name||'Ngự kiếm thường')+' · '+(friend()?.name||'Chưa có linh thú')+'</small>'+pad('open','Du hành　F9')+'</div>';
@@ -373,7 +374,7 @@ const Hangar=(()=>{
        s+=nav([pad('preview',preview?'Cất mẫu':'Xem mẫu 3D')]);
        if(preview)s+='<div class="baoModel"><canvas width="400" height="285" aria-label="Mẫu '+o.name+'"></canvas><small>Kéo để xoay · Cuộn hoặc chạm đúp để thu phóng</small></div>'
     }
-    if(o.group===0)s+='<p>Ngự kiếm tiêu hao tối đa '+Travel.mpRate(o)+' linh lực mỗi giây trước khi hồi tự nhiên. Khi cạn, bạn tự chuyển về kiếm thường.</p>';
+    if(o.group===0)s+='<p>Ngự kiếm tiêu hao tối đa '+Number(Travel.mpRate(o).toFixed(2))+' linh lực mỗi giây trước khi hồi tự nhiên. Khi cạn, bạn tự chuyển về kiếm thường.</p>';
     if(o.group===2){
        s+='<p>'+o.temper+' · '+o.art+' · '+o.gift+'<br>Nơi xuất hiện · '+views[o.place][0]+'</p>';
        if(r){
@@ -394,7 +395,7 @@ const Hangar=(()=>{
     if(current())act.push(pad('off','Về kiếm thường'));
     s+=nav(act);
     if(o.group===1){
-       s+='<h3>Vận đơn đường biển</h3><p>Vân Cảng ('+d.stock[0]+') ⇄ Thiên Tinh Thành ('+d.stock[1]+')<br>Đội thương thuyền tiếp hàng tại hai cảng. Lái tàu chở hàng ít nhất 3.000 m trên biển, rồi giao cho cảng đối diện. Tiền công '+(o.id===10?48:36)+' linh thạch.</p>';
+       s+='<h3>Vận đơn đường biển</h3><p>Vân Cảng ('+d.stock[0]+') ⇄ Thiên Tinh Thành ('+d.stock[1]+')<br>Đội thương thuyền tiếp hàng tại hai cảng. Lái tàu chở hàng ít nhất 3.000 m trên biển, rồi giao cho cảng đối diện. Tiền công '+fee(o)+' linh thạch.</p>';
        if(r)s+=r.freight>=0?nav([pad('cargo','Giao tại '+(r.freight?'Vân Cảng':'Thiên Tinh Thành'),floor(r.miles)+' m đã đi'),pad('cancel','Trả vận đơn')]):nav([pad('cargo','Nhận tại cảng')])
     }
     return tab+'<small>'+p.money+' linh thạch · '+p.bag[0]+' huyền thiết · '+p.bag[1]+' linh thảo · '+p.bag[2]+' đan</small>'+

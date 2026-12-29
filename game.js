@@ -959,6 +959,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  if(hero&&!film){
     Heaven.draw(hero,t,rt,camUp,instance,rune,glow,beam,bolt);
     Fate.draw(hero,t,instance,rune,glow,beam);
+    Chronicle.draw(hero,t,instance,rune,glow,beam);
     Relics.draw(hero,t,instance,rune,glow,beam,bolt);
     Discipline.draw(t,instance,rune,glow,beam,bolt);
     if(!Spirit.active&&!Fate.early())Saga.draw(hero,t,instance,rune,glow,beam)
@@ -1286,12 +1287,12 @@ const dao={stage:0,xp:0,elapsed:0,saveOK:true,learned:[]};
 try{
  const rec=JSON.parse(localStorage.getItem(daoKey));
  if(rec&&Number.isInteger(rec.stage)&&rec.stage>=0&&rec.stage<stages.length&&Number.isFinite(rec.xp)){
-   Saga.restore(rec.journey);Spirit.restore(rec.spirit);Fate.restore(rec.fate);Relics.restore(rec.relics);Discipline.restore(rec.discipline);dao.stage=rec.stage;Travel.restore(rec.travel);dao.xp=max(0,min(cost[dao.stage],rec.xp));
+   Saga.restore(rec.journey);Spirit.restore(rec.spirit);Fate.restore(rec.fate);Relics.restore(rec.relics);Discipline.restore(rec.discipline);dao.stage=rec.stage;Travel.restore(rec.travel);Chronicle.restore(rec.chronicle);dao.xp=max(0,min(cost[dao.stage],rec.xp));
    dao.learned=Array.isArray(rec.learned)?rec.learned.filter(n=>Number.isInteger(n)&&n>=0&&(n<65||n===77)):[]
  }
 }catch(e){dao.saveOK=false}
 function savePath(){
- try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data,fate:Fate.mode?Fate.data:undefined,relics:Fate.mode?Relics.data:undefined,discipline:Fate.mode?Discipline.data:undefined,travel:Fate.mode?Travel.data:undefined}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
+ try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data,fate:Fate.mode?Fate.data:undefined,relics:Fate.mode?Relics.data:undefined,discipline:Fate.mode?Discipline.data:undefined,travel:Fate.mode?Travel.data:undefined,chronicle:Fate.mode?Chronicle.data:undefined}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
  dao.elapsed=0
 }
 function learn(n){
@@ -3390,7 +3391,7 @@ function moveHero(dt,keys,worldTime=0){
  Arts.update(hero);VFX.retire(hero);
  Heaven.step(hero,dt);Saga.step(hero,dt);Spirit.tick(hero);Fate.step(hero,dt);
  if(typeof Gameplay!=='undefined')Gameplay.tick(hero,dt);
- if(Fate.mode){Society.tick(hero,dt);Relics.tick(hero,dt);Discipline.tick(hero,dt);Travel.tick(hero,dt)}
+ if(Fate.mode){Society.tick(hero,dt);Relics.tick(hero,dt);Discipline.tick(hero,dt);Travel.tick(hero,dt);Chronicle.step(hero,dt)}
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
 }
