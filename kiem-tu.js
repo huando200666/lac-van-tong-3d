@@ -309,7 +309,7 @@ const KiemTu=(()=>{
  }
  if(style>=40){frag=vec4(brocade(),1.);return;}
 `;
-   return [v,SilkRoad.inject(f.replace('void main(){',material))]
+   return [v,SilkRoad.ocean(f.replace('void main(){',material))]
  }
  return {tailor,impact,step,rig,attack,landing,attire,blade,shaders,send}
 })();

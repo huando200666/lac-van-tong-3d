@@ -6,6 +6,7 @@ const Cinema=(()=>{
  precision highp sampler2D;
  uniform sampler2D frame,zbuf;
  uniform vec2 px,sun;
+ uniform vec4 ripple;
  uniform vec4 opt; // quality, focused distance, light shafts, lens ripple
  uniform float age;
  in vec2 uv;
@@ -20,6 +21,11 @@ const Cinema=(()=>{
      vec2 r=q-.5;r.x*=px.y/px.x;
      float x=length(r)-age;
      q+=.009*opt.w*r*sin(93.*x)*exp(-x*x*178.);
+   }
+   if(ripple.w>.001){
+      vec2 r=q-ripple.xy;r.x*=px.y/px.x;
+      float gap=length(r)-ripple.z;
+      q+=r*.024*exp(-gap*gap*1300.)*ripple.w;
    }
    vec3 c=texture(frame,q).rgb;
    vec3 a=texture(frame,q+vec2(-px.x,-px.y)).rgb,b=texture(frame,q+vec2(px.x,-px.y)).rgb;
@@ -104,6 +110,19 @@ const Cinema=(()=>{
    gl.uniform4f(loc(pr,'opt'),chosenQuality,chosenQuality===3&&(film||hero?.inspect)?dist:0,
      Math.max(0,w)*(1-tone)*(1-Frontier.climate()[0]),fx*(jump+ritual*.36));
    gl.uniform1f(loc(pr,'age'),jump>0?hero.blink:film?0:(hero.cast*.42)%1);
+   let strength=0,cx=0,cy=0,radius=0;
+   if(!film&&fx>0)for(const a of hero.arts||[]){
+      const t=clock-a.start-[1.27,.71,1.13,.65,.47,.34][a.i];
+      if(t<0||t>.62||a.i>=4)continue;
+      const v=add(add(a.target,Y,a.shift-(offshore?oceanSpan:0)),add(aim,forward,-dist),-1);
+      const project=u=>v[0]*u[0]+v[1]*u[1]+v[2]*u[2];
+      const z=project(forward);
+      if(z<2.1)continue;
+      cx=.5+project(right)*f*.5/z;cy=.5+project(up)*f*aspect*.5/z;
+      strength=fx*curve(0,.13,.27,.62,t);
+      radius=Math.min(.64,t*f*aspect*7.28/z);
+   }
+   gl.uniform4f(loc(pr,'ripple'),cx,cy,radius,strength);
    gl.uniform2f(loc(pr,'px'),1/width,1/height);
    gl.uniform1i(loc(pr,'frame'),8);gl.uniform1i(loc(pr,'zbuf'),9);
    gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,color);

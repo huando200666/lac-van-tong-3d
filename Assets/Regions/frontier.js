@@ -166,13 +166,16 @@ const Frontier=(()=>{
  }
  function people(t,h,eye,instance,glow,rune,beam){
    const [x,y,z]=h.p,level=opt.fx??[.34,.67,1,1.2][chosenQuality];
-   const w=weather(),rain=w===2||w===4;
+   const w=weather(),rain=w===2||w===4,gust=climate()[2];
    if(rain||w===6||idx===2||idx===7||idx===8||w===5||(!offshore&&idx<0&&night>.65)){
       for(let j=0;j<(rain?118:46)*level;j++){
         let a=j*13.23,u=floor(x/18)*18+22*sin(a)+4*cos(t+a),v=floor(y/19)*19+26*cos(a*3.1)+5*sin(t+a);
         const p=[u,v,z+19-((rain?t*21:t*1.2)+j*17)%23];
-        if(rain)beam(p,add(p,[.18*climate()[2],.05,-1.2],1),.018,W,.28);
-        else glow(p,.09,idx===7?[1,.52,.58]:w===6?W:night>.65?[.98,1,.51]:Gold,.69,true)
+        if(rain)beam(p,add(p,[.18*gust,.05,-1.2],1),.018,W,.28);
+        else if(w!==6&&chosenQuality>0&&j%3===0&&(idx===7||idx===8||w===5)){
+           const pink=idx===7||idx===8;
+           instance('bud',compose(at(p),RZ(a+t*gust),RX(1.93*sin(t+a)),sc(pink?.134:.19)),pink?[1,.65,.74]:[.69,.69,.256],.84,3)
+        }else glow(p,.09,idx===7?[1,.52,.58]:w===6?W:night>.65?[.98,1,.51]:Gold,.69,true)
       }
    }
    if(!loaded||h.p[0]<edge||offshore)return;

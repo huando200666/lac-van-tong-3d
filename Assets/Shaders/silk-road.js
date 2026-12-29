@@ -90,7 +90,9 @@ const SilkRoad=(()=>{
     vec3 finalColor=mix(palette(rgb,d),mist,fog+veil);`)
  }
  function heavens(fs){
-   return inject(fs).replace('vec3 sunGlow=',`
+   return inject(fs)
+   .replace('smoothstep(.99843,.99872,moon)*night','smoothstep(.99843,.99872,moon)*night*(.65+.35*cos(time*.00225))*(1.-.74*climate.x)')
+   .replace('vec3 sunGlow=',`
    if(library.y>.5&&v.z>.0){
      vec3 ray=normalize(vec3(v.xy+vec2(.018,.006)*sin(time*.019),v.z));
      vec3 l=envLight(ray,.37);
@@ -146,10 +148,37 @@ const SilkRoad=(()=>{
     if(k==8)rgb=mix(rgb,sqrt(envLight(reflect(-view,N),2.4))*(.76-.51*night),.13+.38*pow(1.-clamp(dot(view,N),0.,1.),3.));
     if(k==4||k==12)rgb`)
  }
+ function ocean(fs){
+   return inject(fs)
+   .replace('float a=motion.x;','float a=motion.x+.43*sin(motion.x*.76)*climate.z;')
+   .replace('sea+=vec3(.29,.58,.61)*wake*facet;',`
+    sea+=vec3(.29,.58,.61)*wake*facet;
+    vec3 n=normalize(vec3(phase-.5,facet-.5,3./climate.z));
+    if(library.y>.5){
+      vec3 ray=reflect(-v,n);
+      vec3 light=envLight(ray,2.3);
+      sea=mix(sea,sqrt(light/(1.+light)),.092+.29*fres);
+    }
+    float foam=smoothstep(.69,.873,ripple+.058*climate.z)*smoothstep(.76,2.2,climate.z);
+    sea=mix(sea,vec3(.84,.933,.96),foam*.55);
+    sea=sea*(1.-.22*climate.x)+climate.y*vec3(.165,.216,.229);`)
+   .replace('float h=motion.w;', 'float h=motion.w;')
+   .replace('float grain=field(pt.xy*1.45', `float portRough=.71;
+     if(abs(key-6.)<.1||abs(key-7.)<.1)surfaceDetail(col,n,portRough,pt,d,abs(key-6.)<.1?1.:3.,.75);
+     col*=1.-.113*climate.x;
+     float grain=field(pt.xy*1.45`)
+   .replace('float groove=0.;',`
+     if(library.y>.5)spec+=.24*sheen(v,n,light,c,.78,.286,1.-h);
+     float groove=0.;`)
+   .replace('vec3 light=normalize(vec3(.661,-.62,.798));',`
+     float palaceRough=.61;
+     if(key<21.8)surfaceDetail(c,n,palaceRough,pt,d,3.,.49);
+     vec3 light=normalize(mix(vec3(.661,-.62,.798),keySun,.28));`)
+ }
  function bind(pr){
     SkyVault.bind(pr);
     gl.uniform3fv(loc(pr,'keySun'),Frontier.sun());
     gl.uniform4fv(loc(pr,'climate'),Frontier.climate())
  }
- return {mainland,heavens,east,bind,inject}
+ return {mainland,heavens,east,bind,inject,ocean}
 })();

@@ -32,6 +32,18 @@ const VFX=(()=>{
      if(lit)glow(add(p,Z,.097),.32,amber,k,true)
    }
  }
+ // Project the local crack pattern onto the nearby tangent, never onto the sky.
+ function imprint(o,r,kind,u,life,instance){
+   if(u<=0||life<=u||r<.01)return;
+   const floor=surface(o[0],o[1],o[2]+.43);
+   if(floor==null||abs(o[2]-floor)>1.55)return;
+   const slope=(x,y)=>{
+     const a=surface(o[0]+x,o[1]+y,floor+.59);
+     return a==null||abs(a-floor)>.56?0:a-floor
+   };
+   const x=[r,0,r*(slope(.5,0)-slope(-.5,0))],y=[0,r,r*(slope(0,.5)-slope(0,-.5))];
+   instance('glow',[x,y,Z,[o[0],o[1],floor+.054]],[-3,kind,u],curve(0,.099,life*.54,life,u)*.82,3)
+ }
  function transient(h,t,rt,up,instance,glow,beam,rune,bolt){
    retire(h);
    const q=Seals.level(),shift=offshore?oceanSpan:0;
@@ -40,6 +52,7 @@ const VFX=(()=>{
      if(e.id==='land'){
        const g=curve(-.08,.1,.47,1.22,u),fall=1-smooth(0,.49,u),r=.19+smooth(-.04,.89,u)*3.73;
        const base=add(p,Z,.048);
+       if(q>0)imprint(base,2.72,4,u,1.19,instance);
        rune(band(),base,X,Y,r,.7*u,amber,g);
        rune('lotus',base,X,Y,r*.84,-u,goldleaf,g*.77);
        rune('ring',base,X,Y,1.47*r,-u,amber,g*(1-u*.74));
@@ -132,6 +145,20 @@ const VFX=(()=>{
  }
  function shaders(v,f){
    const optics=`
+ if(style==3&&tone.r<-2.5){
+   vec2 d=modelPt.xy;
+   float radius=length(d);
+   float cracks=texture(grainMap,d*.7+.28).r;
+   float a=atan(d.y,d.x),k=tone.g;
+   float drift=.53*sin(radius*17.)+.87*sin(a*3.+radius*10.)+4.*cracks;
+   float fissure=abs(sin(a*6.+drift));
+   float vein=1.-smoothstep(.012,.129,fissure);
+   float hot=exp(-tone.b*1.54);
+   float mask=(1.-smoothstep(.52,1.,radius+cracks*.15))*(.49+cracks);
+   vec3 edge=k<.5?vec3(.26,.94,.83):k<1.5?vec3(.69,.49,.96):k<2.5?vec3(1.,.48,.09):k<3.5?vec3(.57,.84,.97):vec3(1.,.84,.49);
+   vec3 soot=mix(vec3(.081,.04,.033),edge,.09+hot*.21);
+   frag=vec4(mix(soot,edge,vein*(.38+hot)),tone.a*mask*(.36+vein+.22*hot));return;
+ }
  if(style==3&&tone.r<-.5){
    float rim=1.-abs(dot(normalize(normal),normalize(eye-pt)));
    frag=vec4(.23+.4*rim,tone.g,1.,tone.a*(.47+.64*rim));return;
@@ -201,6 +228,31 @@ const VFX=(()=>{
       rune('ring',p,X,Y,size*1.033,-u,Gold,power*.59);
       rune(band(),p,X,Y,size*1.11,-.34*u,i===3?W:amber,power*.77);
       const foot=i<4?add(b,Z,-1.149):p;
+      const contact=[1.27,.71,1.13,.65,.47,.34][i];
+      const residue=u-contact;
+      if(i<4&&residue>0&&q>0){
+         imprint(p,6.88*smooth(-.17,.38,residue),i,residue,len-contact,instance);
+         for(let j=0;j<6*q;j++){
+            const a=j*2.4+residue*.38,s=(j*.617+residue*.729)%1;
+            const o=orbit(p,a,1.86+.22*j+.47*s,.1+3.6*s);
+            glow(o,.138,i===2?amber:c,sin(s*3.14)*power*.81,true);
+            if(i===2)beam(o,add(o,Z,.446),.05,goldleaf,power*(1-s))
+         }
+      }
+      if(i>=4&&q>0){
+         // Orbiting vertical arcs keep the screen centre and player silhouette clear.
+         for(let k=0;k<3;k++){
+            const a=u*(i===4?1.16:-.88)+k*2.094;
+            let prev;
+            for(let j=0;j<=12;j++){
+               const f=j/12,th=a+f*2.85,r=(i===4?1.79:1.47)*(.72+.28*sin(f*3.142));
+               const tip=orbit(p,th,r,.09+f*2.97);
+               if(prev)beam(prev,tip,.064,c,.46*power*sin(f*3.14));
+               if(j===4||j===9)glow(tip,.156,goldleaf,power,true);
+               prev=tip
+            }
+         }
+      }
       rune(band(),foot,X,Y,1.85+.47*smooth(0,.72,u),u*.74,amber,charge*.89);
       for(let k=0;k<12+q*7&&charge>.01;k++){
         const f=(k*.618+.87*u)%1,sp=orbit(foot,2.4*k+u*2.36,(1-f)*2.74,.32+f*1.31);
