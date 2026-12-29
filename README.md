@@ -4,6 +4,12 @@
 
 Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhân Tu Tiên*. Địa hình và kiến trúc được dựng lại theo video tham khảo. Các điểm dừng phụ, lời thoại và hoạt động trong game là phần sáng tạo của bản chơi này.
 
+## Pháp thuật · Elemental Sandbox
+
+[Ảnh thi triển và hướng dẫn](docs/elemental.md) · [Mã nguồn hiệu ứng](Assets/Shaders/Elemental/) · [Ghi công](Assets/SOURCES.md#hiệu-ứng-elemental-sandbox)
+
+Nhấn **R** để mở Đại Canh Kiếm Trận. Khi vòng kiếm bay lên, thiên kiếm xuất hiện giữa những dải linh khí rồi giáng xuống tâm trận. Thử **3** để gọi lôi điện, **4** để xem thiên thạch làm nứt mặt đất hoặc **6** để mở kết giới sen vàng. Trong bảng **FPS**, mục **Hiệu ứng** cho phép đặt riêng ba mức Thấp, Trung bình và Cao.
+
 ## Sơn Hà · Linh thú và khí hậu
 
 [Thử Tiên Hạc ở Thiên Vân](https://huando200666.github.io/lac-van-tong-3d/?vung=thien-van&linh=tien-hac) · [Kỳ Lân ở Mộ Lan](https://huando200666.github.io/lac-van-tong-3d/?vung=mo-lan&linh=ky-lan) · [Xưởng kiếm tu](https://huando200666.github.io/lac-van-tong-3d/?xuong)
