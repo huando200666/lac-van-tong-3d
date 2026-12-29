@@ -4,6 +4,16 @@
 
 Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhân Tu Tiên*. Địa hình và kiến trúc được dựng lại theo video tham khảo. Các điểm dừng phụ, lời thoại và hoạt động trong game là phần sáng tạo của bản chơi này.
 
+## Sơn Hà · Linh thú và khí hậu
+
+[Thử Tiên Hạc ở Thiên Vân](https://huando200666.github.io/lac-van-tong-3d/?vung=thien-van&linh=tien-hac) · [Kỳ Lân ở Mộ Lan](https://huando200666.github.io/lac-van-tong-3d/?vung=mo-lan&linh=ky-lan) · [Xưởng kiếm tu](https://huando200666.github.io/lac-van-tong-3d/?xuong)
+
+Chọn nút hiển thị **FPS** để đổi **Linh thú**, cài thời tiết, tầm nhìn và hậu kỳ. Phím **F** chuyển nhanh giữa bốn mức đồ họa. **F2** mở bản đồ.
+
+![Chu Tước ở Hư Thiên Điện](docs/chu-tuoc.jpg)
+
+[Ảnh và báo cáo hiệu năng](docs/son-ha.md) · [Danh mục tài sản](Assets/catalog.json) · [Nguồn và giấy phép](Assets/SOURCES.md)
+
 ## Đại thế giới · Miền đông
 
 Nhấn **F2** hoặc chọn **Đại thế giới** dưới la bàn, chọn mốc rồi bấm **Dẫn đường**. Dùng **O** để xoay theo chỉ dẫn, **X** mở cánh, **W + Shift** bay nhanh, **E / Q** đổi độ cao và **L** tương tác. **F** đổi giữa bốn mức đồ họa. Phím **M** vẫn mở danh sách điểm đến và hải đồ.
