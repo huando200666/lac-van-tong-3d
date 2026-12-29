@@ -119,6 +119,11 @@ try {
  }
  const data=()=>run(()=>[Saga.data.chapter,Saga.data.step,Saga.task()?.type,dao.stage,Saga.task()?.i]);
  for(let count=0;count<60;count++){
+    // A large chapter reward can also fill Hóa Thần on the promotion frame.
+    if(await run(()=>Spirit.busy||Spirit.active)){
+       await p.waitForFunction(()=>Spirit.active&&!Spirit.busy);
+       await check(()=>Spirit.leave())
+    }
     const [chapter,step,type,stage,target]=await data();
     if(chapter===10)break;
     const here=chapter+'-'+step+'-'+stage;
@@ -127,6 +132,10 @@ try {
     if(type==='rank'){
        if(stage<target){
          await run(()=>{learn(cost[dao.stage]);savePath()});
+         if(stage===5&&await run(()=>Spirit.needsEntry())){
+           await key('k');await p.waitForFunction(()=>Spirit.active);
+           await check(()=>dao.stage===5&&!Heaven.trial)
+         }
          await key('k');
          await run(()=>{
            defend();if(!Heaven.bloom)throw Error('no promotion');
@@ -135,7 +144,8 @@ try {
            for(const q of [0,1,2]){selectQuality(q);verifyPose()}
            selectQuality(0);skip(Math.ceil(e.duration*24)+4)
          });
-         await check(()=>!Heaven.bloom&&!Heaven.trial)
+         await check(()=>!Heaven.bloom&&!Heaven.trial);
+         if(await run(()=>Spirit.active))await check(()=>Spirit.leave())
        }else await run(()=>skip(2));
        continue
     }

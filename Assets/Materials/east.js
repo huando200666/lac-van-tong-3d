@@ -221,8 +221,9 @@ const EastView=(()=>{
  }
  let ebo;
  const mesh=new Float32Array((n+1)**2*9);
- function tile(x,y){
-   const key=x+32768*y;
+ function tile(x,y,other){
+   // Separate tile keys even when two realms use the same local coordinates.
+   const key=x+32768*y+(other?1e10:0),sample=other?other.cell:cell;
    let obj=terrain.get(key);
    if(obj){obj.used=stamp;return obj}
    obj=spare.pop();
@@ -234,10 +235,10 @@ const EastView=(()=>{
    }
    let v=0;
    for(let b=y;b<=y+chunk;b+=step)for(let a=x;a<=x+chunk;a+=step){
-     const q=cell(a,b);
+     const q=sample(a,b);
      mesh[v++]=a;mesh[v++]=b;mesh[v++]=q[0];
-     mesh[v++]=(cell(a-step,b)[0]-cell(a+step,b)[0])/(step*2);
-     mesh[v++]=(cell(a,b-step)[0]-cell(a,b+step)[0])/(step*2);
+     mesh[v++]=(sample(a-step,b)[0]-sample(a+step,b)[0])/(step*2);
+     mesh[v++]=(sample(a,b-step)[0]-sample(a,b+step)[0])/(step*2);
      mesh[v++]=1;mesh[v++]=q[1];mesh[v++]=q[2];mesh[v++]=q[3]
    }
    gl.bindBuffer(gl.ARRAY_BUFFER,obj.buf);gl.bufferSubData(gl.ARRAY_BUFFER,0,mesh);
@@ -256,13 +257,17 @@ const EastView=(()=>{
  function place(o){
    if(o.loot!=null&&Frontier.gone(o.loot))return;
    const {id,x,y,z,l,w,h,a,color}=o,dx=x-eyePos[0],dy=y-eyePos[1],d=hypot(dx,dy),r=max(w,l);
-   if(d>range+r*4||!seen(x,y,z+h*3,r*9,h*9))return;
+   if(settings.realm){
+     if(d>range+r*2||!seen(x,y,z+h*2,r*8,h*12))return;
+     if(d>settings.realm.limit(id,l,settings.q))return
+   }else if(d>range+r*4||!seen(x,y,z+h*3,r*9,h*9))return;
    if(id==='cascade'&&settings.clouds&&settings.q){
       for(let j=0;j<3;j++)queue('cloud',x-sin(.27*clock+j)*7,y-2+j*2,z+1.6+h*(.09+.076*j),20+j*8,0,26+j*9,1)
    }
    if(['wild','creeper','waterlily'].includes(id)&&d>59+settings.q*43)return;
    if(d>range*.78&&['lamp','rail','urn','herb','crystal','coffer','pennant'].includes(id))return;
    let far=d>min(340,(settings.q?52+settings.q*43:29)*max(1,l*.69))&&shapes.has(id+'Far');
+   if(settings.realm&&d>(settings.q?45+settings.q*24:33)*max(1,l*.29)&&shapes.has(id+'Far'))far=true;
    const sway=o.sail?.22*sin(clock*.73+x):id==='waterlily'?.023*sin(clock*2.3+x):0;
    queue(id+(far?'Far':''),x,y+sway*(o.sail?9:1),z+sway*(o.sail?.3:1),l,a,w,h,color);
    if(settings.shadow&&d<225&&['inn','court','villa','pavilion','watch','jade','bloom','pine','yurt','idol','lamp'].includes(id)){
@@ -347,6 +352,7 @@ const EastView=(()=>{
  function draw(eye,fx,aspect,tone,options){
    shader=options.q===0?economy:(regular??=program(V,SilkRoad.east(F)));
    if(!shader)return;
+   if(options.realm&&!shapes.has('spire'))importKit(SpiritSky.kit());
    stamp++;settings=options;offset=offshore?oceanSpan:0;
    const [x,b,z]=eye,y=b+offset;
    eyePos=[x,y,z];range=options.distance;
@@ -357,19 +363,23 @@ const EastView=(()=>{
    uniform('lens',fx,fx*aspect);gl.uniform1i(loc(shader,'grain'),2);
    gl.uniform1i(loc(shader,'shadowDepth'),7);
    gl.uniform1i(loc(shader,'land'),0);
-   Provinces.scan(x,y,range+99,place);
-   Frontier.animals(x,y,queue,z);
+   const other=options.realm;
+   if(other)other.scan(x,y,range+165,place,queue,options.q);
+   else{
+     Provinces.scan(x,y,range+99,place);
+     Frontier.animals(x,y,queue,z)
+   }
    const tiles=[];
    gl.uniform1i(loc(shader,'land'),1);
-   const start=edge+floor((x-range-edge)/chunk)*chunk;
-   for(let a=max(start,edge);a<x+range;a+=chunk)for(let v=floor((y-range)/chunk)*chunk;v<y+range;v+=chunk){
+   const west=other?-2080:edge,start=west+floor((x-range-west)/chunk)*chunk;
+   for(let a=max(start,west);a<x+range;a+=chunk)for(let v=floor((y-range)/chunk)*chunk;v<y+range;v+=chunk){
      const d=hypot(x-a-80,y-v-80);
      if(d>range+114||!seen(a+80,v+80,118,81,212))continue;
-     const obj=tile(a,v);
+     const obj=tile(a,v,other);
      obj.coarse=d>(options.q?225+options.q*49:167);tiles.push(obj);
-     landscape(a,v,d)
+     if(!other)landscape(a,v,d)
    }
-   if(hero?.flying){
+   if(hero?.flying&&!other){
      const ahead=range+chunk*.86;
      const a=edge+floor((x+forward[0]*ahead-edge)/chunk)*chunk,b=floor((y+forward[1]*ahead)/chunk)*chunk;
      if(a>=edge)tile(a,b)

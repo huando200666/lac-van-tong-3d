@@ -177,6 +177,7 @@ const Gameplay=(()=>{
  }
 
  function resolveGround(x,y,guessZ,sea){
+  if(Spirit.active)return surface(x,y,guessZ+22)??SpiritLand.ground(x,y);
   if(sea&&typeof seaFloor==='function'){
    const ly=y-oceanSpan;
    const g=seaFloor(x,ly,-9,guessZ+18,false);
@@ -288,6 +289,11 @@ const Gameplay=(()=>{
   }
  }
 
+ function changeRealm(){
+   enemies=[];lastCheck=0;lastTargetId=null;uiDirty=true;lastSlashPos=lastArrayPos=null;
+   if(targetHud)targetHud.hidden=true;
+   for(const tag of tagNodes)tag.hidden=true
+ }
  function maintainSpawns(){
   if(typeof hero==='undefined'||!hero)return;
   const hx=hero.p[0],hy=typeof latitude==='function'?latitude():hero.p[1],sea=typeof offshore!=='undefined'&&offshore;
@@ -298,7 +304,16 @@ const Gameplay=(()=>{
    if(e.sea!==sea)return false;
    return hypot(e.home[0]-hx,e.home[1]-hy)<240;
   });
-  for(const v of veins){
+  if(Spirit.active){
+    for(const m of Spirit.hunts){
+      if(m.id==='linh-lang'&&Spirit.data.step!==4)continue;
+      if(hypot(m.x-hx,m.y-hy)<126&&!enemies.some(e=>e.spotId===m.id)&&(cooldowns.get('s_'+m.id)||0)<=clock){
+        enemies.push(makeEnemy({...m,spotId:m.id,sea:false}))
+      }
+    }
+    return
+  }
+  if(!Spirit.active)for(const v of veins){
    if(data.veins[v.id]||v.sea!==sea)continue;
    if(hypot(v.x-hx,v.y-hy)<155&&!enemies.some(e=>e.veinId===v.id)){
     if((cooldowns.get('v_'+v.id)||0)<=clock)spawnForVein(v);
@@ -348,6 +363,7 @@ const Gameplay=(()=>{
  }
 
  function onEnemyKilled(e,opts={}){
+  if(Spirit.active)Spirit.slain(e);
   data.kills++;
   if(e.isBoss)data.bossKills++;
   if(opts.fromRace||Races.isSkillActive())data.raceKills++;
@@ -612,7 +628,7 @@ const Gameplay=(()=>{
   const hx=h.p[0],hy=sea?h.p[1]+oceanSpan:h.p[1];
 
   // Vẽ các Linh Mạch Cổ
-  for(const v of veins){
+  if(!Spirit.active)for(const v of veins){
    if(v.sea!==sea)continue;
    if(hypot(v.x-hx,v.y-hy)>140)continue;
    const ly=sea?v.y-oceanSpan:v.y;
@@ -758,6 +774,7 @@ const Gameplay=(()=>{
  }
 
  function travelToVein(v){
+  if(Spirit.active||Spirit.busy){closeDialog();Spirit.book();return}
   closeDialog();
   if(v.sea){
    if(typeof steer==='function')steer(33);
@@ -766,6 +783,7 @@ const Gameplay=(()=>{
   if(v.x>=816){
    if(typeof Frontier!=='undefined'){
     Frontier.ready().then(()=>{
+     if(Spirit.active||Spirit.busy)return;
      const z=resolveGround(v.x,v.y,v.z,false);
      if(typeof offshore!=='undefined')offshore=false;
      Object.assign(hero,{p:[v.x,v.y-12,z+.2],viewZ:z+.2,flying:false,air:0,wings:false,drop:false});
@@ -786,6 +804,7 @@ const Gameplay=(()=>{
  }
 
  function guideToVein(v){
+  if(Spirit.active||Spirit.busy){closeDialog();Spirit.book();return}
   closeDialog();
   if(v.sea&&!(typeof offshore!=='undefined'&&offshore)){
    if(typeof steer==='function')steer(25);
@@ -1019,6 +1038,8 @@ const Gameplay=(()=>{
   damageOfficialBoss,
   onRaceChange,
   startWaveChallenge,
+  changeRealm,
+  get inWave(){return !!waveState},
   get enemies(){return enemies},
   get hp(){return hp},
   get mp(){return mp}

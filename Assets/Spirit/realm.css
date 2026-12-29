@@ -1,0 +1,79 @@
+#spBook, #spVeil {
+ --rim:#b3af8355;--ink:#0b202a;--mint:#91dccb;--sun:#ffdf9d;
+ color:#ece7d3;font:14px/1.5 system-ui,sans-serif;
+}
+#spBook{width:min(880px,96vw);max-width:96vw;max-height:94dvh;box-sizing:border-box;overflow:auto;padding:0;border-radius:16px;border:1px solid #cab880;background:radial-gradient(ellipse at top right,#24454490,transparent 56%),var(--ink);box-shadow:0 20px 120px #010912cc;scrollbar-color:#528281 #0c212b}
+#spBook::backdrop{background:#040e17ad;backdrop-filter:blur(5px)}
+#spBook :is(h2,h3,p){margin:0}#spBook h2,#spBook h3,.spQuest b{font:normal 30px/1.25 Georgia,serif;color:var(--sun)}
+#spBook h3{font-size:25px;margin:5px 0}
+#spBook small{color:var(--mint);letter-spacing:.1em;font-size:11px}
+#spBook button{line-height:1.3;color:#e7e8d7;border-radius:8px;border:1px solid var(--rim);background:#102e36;padding:10px 15px;font:inherit;touch-action:manipulation;cursor:pointer}
+#spBook button:disabled{opacity:.45;cursor:default}
+#spBook button:hover:not(:disabled),#spBook button[aria-pressed=true]{background:#27514e;border-color:#aac8a9}
+#spBook button.spGold{background:#e9cc8e;color:#112a30;font-weight:650}
+#spBook button.spGold:hover{background:#ffedbb}
+#spBook :is(.spTop,.spBottom,footer){display:flex;align-items:center;justify-content:space-between;padding:15px 23px;gap:10px}
+#spBook .spTop{border-bottom:1px solid var(--rim)}
+#spBook .spTop button{font-size:23px;line-height:1;padding:8px 13px}
+#spBook footer{padding-block:10px;border-top:1px solid var(--rim);font-size:12px;color:#a8bbb8}
+#spBook .spBottom{padding-top:4px}
+.spHero{display:flex;align-items:end;background:linear-gradient(0deg,#0b202a 0,transparent 70%),url('../../docs/linh-gioi/thien-uyen.jpg') center 50%/cover;min-height:clamp(130px,34vh,320px);padding:0 25px 10px}
+#spBook .spHero h3{font-size:clamp(27px,4vw,38px);color:#fff5da;text-shadow:0 3px 9px #021422}
+.spIntro{padding:10px 25px 20px}.spIntro>div{margin:13px 0}
+.spBody{display:grid;grid-template-columns:48% 1fr;gap:21px;padding:20px 22px 10px}
+#spBook .spQuest{text-align:left;width:100%;background:linear-gradient(120deg,#254747,#112931);padding-block:9px}
+.spQuest b{display:block;font-size:20px;margin:2px 0}
+#spChart{background:radial-gradient(#23545d,#0c242d);border-radius:10px;border:1px solid var(--rim);overflow:hidden;margin-top:8px}
+#spChart svg{display:block;width:100%;height:auto}
+#spChart text{fill:#f4e8cb;stroke:#0b2228;stroke-width:3px;paint-order:stroke;font:12px Georgia,serif;text-anchor:middle}
+#spChart g[data-site]{cursor:pointer}
+#spChart g[data-site]:hover text,#spChart g[aria-pressed=true] text{fill:#ffdf73}
+#spChart :is(circle,path){pointer-events:none}#spChart g[data-site] circle{pointer-events:all}
+.spList{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:205px;overflow-y:auto;padding-right:4px;scrollbar-color:#558983 #0b242b;scrollbar-width:thin}
+#spBook .spList button{text-align:left;padding:9px;font-size:13px}
+.spInfo{margin-top:12px;padding-top:12px;border-top:1px solid var(--rim)}
+.spInfo b{font-size:13px;font-weight:500}
+#spBook .spInfo p{color:#adc4c5;min-height:43px;margin:6px 0 10px}
+.spInfo>div{display:flex;gap:8px}
+#spVeil:not([hidden]){display:grid;position:fixed;inset:0;z-index:1000;place-items:center;text-align:center;background:radial-gradient(#27464dd9,#051628f5)}
+#spVeil b{font:38px/1.6 Georgia,serif;color:var(--sun)}
+body.spiritRealm :is(#marketOpen,#marketGo,#guardian,#filmSwitch,#tour,#eastPrompt){display:none!important}
+#disciples .tier5{color:#ffdd90}#disciples .tier6{color:#e8c7ff}#disciples .tier7{color:#c4ffff}
+#daoBook .daoTabs{grid-template-columns:repeat(4,1fr)}
+@media(max-width:690px){
+ .spBody{display:flex;flex-direction:column;padding:10px;gap:10px}
+ #spChart{display:none}.spList{max-height:148px}
+ #spBook :is(.spTop,.spBottom,footer){padding:10px 12px;font-size:12px}
+ #spBook .spList button{font-size:12px;padding:9px 4px}#spBook h2{font-size:24px}
+ #spBook .spInfo p{font-size:13px;min-height:0}
+ #spBook .spIntro h3,#spBook .spInfo h3{font-size:19px}
+ .spIntro{padding:10px 15px}
+ #daoBook .daoTabs button{font-size:12px;padding-inline:2px}
+}
+/* Keep the journey shortcut, health and touch potions in separate rows. */
+#combatHud{top:318px}
+@media(max-width:1150px){#combatHud{top:305px}}
+@media(max-width:880px){#combatHud{top:297px}}
+@media(max-width:750px){#combatHud{top:247px}}
+@media(max-width:677px){#combatHud{top:284px}}
+@media(max-height:520px){
+ #combatHud{top:222px;width:150px;left:12px;padding:4px 6px}
+ #combatHud .raceBadge,#combatHud #waveBtn{display:none}
+ #combatHud button{padding:3px!important;font-size:10px}
+ #combatHud :is(.barHp,.barMp){height:4px}
+ #daoPin{top:188px}
+}
+@media(max-width:677px) and (max-height:686px){#combatHud{top:276px}}
+@media(max-height:440px){#combatHud{display:none}}
+@media(max-height:665px) and (min-width:691px){
+ #spBook .spTop{padding:8px 18px}
+ #spBook .spTop h2{font-size:23px}
+ .spBody{padding:10px 18px;grid-template-columns:43% 1fr}
+ .spList{max-height:148px}
+ #spBook footer{display:none}
+ #spBook .spBottom{padding-bottom:10px}
+}
+@media(max-width:690px){
+ #spChart{display:block;position:relative;max-height:158px}
+ #spChart svg{height:158px}
+}

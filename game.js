@@ -944,21 +944,24 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     instance(name,compose([bx,by,cross(bx,by),p],RZ(th),sc(rad)),c,a,2)
  }
  if(hero&&!film)VFX.transient(hero,t,rt,camUp,instance,glow,beam,rune,bolt);
+ let spine=null;
+ if(!Spirit.active){
  if(!offshore&&eye[0]<1130)Landscape.banks(eye,t,rt,camUp,instance,sunlight);
- const spine=offshore||eye[0]>815||eye[1]>353?null:guardian(t,hero,eye,instance,glow,rune,beam);
+ spine=offshore||eye[0]>815||eye[1]>353?null:guardian(t,hero,eye,instance,glow,rune,beam);
  if(!offshore&&!film&&eye[0]<1390)Highlands.draw(t,hero,eye,instance,glow,rune,beam,bolt);
  if(!film&&eye[0]<1350){openSea(t,hero,eye,instance,glow,rune,beam);Voyage.sceneObjects(t,hero,eye,instance,glow,rune,beam)}
  if(offshore&&eye[1]+oceanSpan>=3370)seaScene(t,hero,eye,instance,glow,rune,beam,bolt);
  else if(!offshore&&eye[0]<816&&eye[1]<360)sectPeople(t,hero,eye,instance,glow,rune,beam,bolt);
  else {nearest=null;nameTags.length=0}
+ }else if(hero&&!film)Spirit.draw(t,hero,eye,instance,glow,rune,beam);
  if(hero&&!film)Arts.fx(hero,t,eye,instance,glow,rune);
- if(hero&&!film)Frontier.people(t,hero,eye,instance,glow,rune,beam);
+ if(hero&&!film&&!Spirit.active)Frontier.people(t,hero,eye,instance,glow,rune,beam);
  if(hero&&!film){
     Heaven.draw(hero,t,rt,camUp,instance,rune,glow,beam,bolt);
-    Saga.draw(hero,t,instance,rune,glow,beam)
+    if(!Spirit.active)Saga.draw(hero,t,instance,rune,glow,beam)
  }
  if(hero&&!film)Orders.draw(t,hero,eye,instance,glow,rune,beam,bolt);
- if(hero&&!film)Familiars.draw(t,hero,eye,instance,glow,rune,beam);
+ if(hero&&!film&&!Spirit.active)Familiars.draw(t,hero,eye,instance,glow,rune,beam);
  if(hero&&!film&&typeof Gameplay!=='undefined')Gameplay.draw(t,hero,eye,instance,glow,rune,beam,bolt);
  const guard=list;list={};bank=1;
  if(hero)shrink=smooth(.06,.93,Voyage.strength(hero));
@@ -1276,12 +1279,12 @@ const dao={stage:0,xp:0,elapsed:0,saveOK:true,learned:[]};
 try{
  const rec=JSON.parse(localStorage.getItem(daoKey));
  if(rec&&Number.isInteger(rec.stage)&&rec.stage>=0&&rec.stage<stages.length&&Number.isFinite(rec.xp)){
-   Saga.restore(rec.journey);dao.stage=rec.stage;dao.xp=max(0,min(cost[dao.stage],rec.xp));
+   Saga.restore(rec.journey);Spirit.restore(rec.spirit);dao.stage=rec.stage;dao.xp=max(0,min(cost[dao.stage],rec.xp));
    dao.learned=Array.isArray(rec.learned)?rec.learned.filter(n=>Number.isInteger(n)&&n>=0&&(n<65||n===77)):[]
  }
 }catch(e){dao.saveOK=false}
 function savePath(){
- try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
+ try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
  dao.elapsed=0
 }
 function learn(n){
@@ -1301,6 +1304,7 @@ function practice(){
  h.notice=h.meditating?'Tụ linh · Di chuyển để kết thúc':'Đã thu công';h.noticeTime=2.06;savePath()
 }
 function daoRate(h){
+ if(Spirit.active)return Spirit.rate(h);
  if(Arts.active(h,4))return 16;
  if(Orders.retreat(h))return 12;
  if(offshore&&cauldronNear(h.p))return 14;
@@ -2243,6 +2247,7 @@ function passFloor(x,y,z,hi,block){
  return block?z<=top&&hi>=.24:top<=hi?top:null
 }
 function axisBlocked(x,y,z,air){
+ if(Spirit.active)return abs(x)>SpiritLand.edge||y<SpiritLand.south||y>SpiritLand.north;
  const v=y+(offshore?oceanSpan:0);
  if(x>=816)return x>11800||v< -1900||v>7350;
  if(v< -900||v>oceanSpan+900||abs(x)>900)return true;
@@ -2250,6 +2255,7 @@ function axisBlocked(x,y,z,air){
  return v>=northCape&&v<southReef&&(!air||z<.28)
 }
 function crossing(h){
+ if(Spirit.active)return;
  const v=latitude();
  const swap=h.p[0]>=816?(offshore?-1:0):!offshore&&v>originLine+45?1:offshore&&v<originLine-45?-1:0;
  if(swap){
@@ -2304,6 +2310,7 @@ function steer(i){
  h.noticeTime=4;lastMap=-Infinity;redraw()
 }
 function pointCourse(){
+ if(Spirit.active)return Spirit.face();
  if(Frontier.target)return Frontier.aim();
  if(film&&hero)resumeRoam();
  if(!hero)return;
@@ -3275,6 +3282,7 @@ function tileAt(x,y){
  return i<0||i>=1536||j<0||j>=1920?-1:offsets[j*1536+i]
 }
 function surface(x,y,maxZ){
+ if(Spirit.active)return SpiritLand.hit(x,y,-100,maxZ,false);
  if(x>=816)return Provinces.hit(x,y+(offshore?oceanSpan:0),-100,maxZ,false);
  if(offshore)return seaFloor(x,y,-9,maxZ,false);
  if(y>=northCape)return passFloor(x,y,-9,maxZ,false);
@@ -3288,6 +3296,7 @@ function surface(x,y,maxZ){
  return null
 }
 function barrier(x,y,a,b){
+ if(Spirit.active)return SpiritLand.hit(x,y,a,b,true);
  if(x>=816)return Provinces.hit(x,y+(offshore?oceanSpan:0),a,b,true);
  if(offshore)return seaFloor(x,y,a,b,true);
  if(y>=northCape)return passFloor(x,y,a,b,true);
@@ -3350,7 +3359,7 @@ function flyUp(dz){
  const h=hero,p=h.p;
  if(dz>0&&barrier(p[0],p[1],p[2]+1.84,p[2]+dz+1.87)){h.launch=0;return}
  let z=min(462,max(offshore||p[1]>=northCape?.29:-53.45,p[2]+dz));
- if((offshore||p[0]>=816||p[1]>=northCape)&&dz<0)h.floor=surface(p[0],p[1],p[2]+.025);
+ if((Spirit.active||offshore||p[0]>=816||p[1]>=northCape)&&dz<0)h.floor=surface(p[0],p[1],p[2]+.025);
  if(dz<0&&h.floor!==null&&z<=h.floor+.025){
     z=h.floor+.021;VFX.burst(h,'land',[p[0],p[1],z]);KiemTu.landing(h);
     h.drop=false;h.flying=false;h.wings=false;h.launch=0;
@@ -3358,13 +3367,12 @@ function flyUp(dz){
  p[2]=z;
 }
 function moveHero(dt,keys,worldTime=0){
- if(!dt)return;
+ if(!dt||Spirit.busy)return;
  const before=[hero.p[0],latitude(),hero.p[2]];
  walkOrFly(dt,keys,worldTime);
- Frontier.tick(hero,dt);
- Orders.tick(hero);
+ if(!Spirit.active){Frontier.tick(hero,dt);Orders.tick(hero)}
  Arts.update(hero);VFX.retire(hero);
- Heaven.step(hero,dt);Saga.step(hero,dt);
+ Heaven.step(hero,dt);Saga.step(hero,dt);Spirit.tick(hero);
  if(typeof Gameplay!=='undefined')Gameplay.tick(hero,dt);
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
@@ -3401,7 +3409,7 @@ function walkOrFly(dt,keys,worldTime=0){
  if(z!==0){h.launch=0;h.drop=false;if(z>0)h.flying=true}
  const len=hypot(x,y);
  const raceSpd=typeof Races!=='undefined'?Races.current().stats.speedMul*(Races.isSkillActive('yeu')?1.35:1):1;
- const speed=(h.flying?((offshore||p[1]>northCape)&&fast&&h.wings?1.49:1)*(h.wings?(fast?58:24):(fast?34:13.4))*(1+dao.stage*.048):(fast?10.2:5.45))*raceSpd,d=dt*speed/max(1,len);
+ const speed=(h.flying?((Spirit.active||offshore||p[1]>northCape)&&fast&&h.wings?1.49:1)*(h.wings?(fast?58:24):(fast?34:13.4))*(1+dao.stage*.048):(fast?10.2:5.45))*raceSpd,d=dt*speed/max(1,len);
  const dx=(x*cos(h.yaw)-y*sin(h.yaw))*d,dy=(x*sin(h.yaw)+y*cos(h.yaw))*d;
  const dz=h.flying?(h.launch>0?min(dt,h.launch)*6.41:h.drop?-19*dt:z*dt*(h.wings?(fast?34:16):(fast?22:9.5))):0;
  h.launch=max(0,h.launch-dt);
@@ -3638,7 +3646,7 @@ function render(now=performance.now()){
  let dt=last?Math.max(0,(now-last)*.001):0;
  last=now;
  if(playing){
-   clock+=Math.min(dt,.28);if(!film){
+   clock+=Math.min(dt,.28);if(!film&&!Spirit.active){
       elapsedNPC+=Math.min(.28,dt);
       if(elapsedNPC>=(offshore||atSea()?.16:.032)){advanceDisciples(clock,elapsedNPC);elapsedNPC=0}
    }
@@ -3650,7 +3658,7 @@ function render(now=performance.now()){
    viewAt(eye,target,f);filmTime=t;targetNight=light;
    $('#line').style.transform='scaleX('+((clock%cycle)/cycle)+')';
  }
- const desired=lightMode?(lightMode-1)*.5:film?targetNight:Frontier.day(clock);
+ const desired=lightMode?(lightMode-1)*.5:film?targetNight:Spirit.active?Spirit.day(clock):Frontier.day(clock);
  if(film&&!lightMode||Math.abs(desired-night)<.001)night=desired;
  else night+=(desired-night)*(1-Math.exp(-5*Math.min(dt,.15)));
 
@@ -3679,6 +3687,8 @@ function render(now=performance.now()){
  if(!film)fx=lens*1.77778/Math.max(.62,aspect);
  frustum(eye,fx,fx*aspect);
  scene=!film&&quality===0?liteScene:normalScene;
+ if(Spirit.active)SpiritSky.draw(eye,fx,aspect,tone);
+ else{
  for(const p of [scene,sky]){
    gl.useProgram(p);setAtmosphere(p);
    gl.uniform1f(loc(p,'night'),tone);gl.uniform1f(loc(p,'ritual'),ritual);
@@ -3693,8 +3703,9 @@ function render(now=performance.now()){
    else world(eye,w,h,fx);
  }
  if(!film)Frontier.draw(eye,fx,aspect,tone);
+ }
  drawPlayer(eye,fx,aspect,tone,ritual);
- if(!film){Voyage.lights(eye,fx,aspect,tone);showVisitors(eye,fx,aspect);if(typeof Gameplay!=='undefined')Gameplay.updateTags(eye,fx,aspect)}
+ if(!film){if(!Spirit.active)Voyage.lights(eye,fx,aspect,tone);showVisitors(eye,fx,aspect);if(typeof Gameplay!=='undefined')Gameplay.updateTags(eye,fx,aspect)}
  Cinema.resolve(fx,aspect,tone,ritual);
  if((playing||moveKeys.size||night!==desired)&&!document.hidden)redraw();
 }
@@ -3734,6 +3745,7 @@ function closeAtlas(){
  if($('#atlas').open)$('#atlas').close()
 }
 function goto(i){
+ if(Spirit.active||Spirit.busy)return Spirit.book();
  Frontier.cancel();
  if(film&&hero)resumeRoam();
  if(routeNeeded(i)){steer(i);return}
@@ -3760,6 +3772,7 @@ function resumeRoam(){
  targetNight=views[selected][4];last=0;playing=true;land(selected);mark(selected);state();hud();redraw()
 }
 function tour(){
+ if(Spirit.active||Spirit.busy)return Spirit.book();
  if(!film&&hero&&(offshore||atSea()))return steer(0);
  if(!landReady)return mainland(tour);
  if(!bookPanel.hidden)toggleLedger(false);
@@ -3803,6 +3816,7 @@ function destination(i,grid){
 for(const i of [14,15,16,20,22,13])$('#quick').appendChild(destination(i,false));
 for(const i of [43,44,45,46,47,48,33,34,35,36,37,38,39,40,41,42,25,26,27,28,29,30,31,32,24,23,21,14,15,16,18,20,19,17,22,13,8,9,10,11,12,0,1,2,3,4,5,6,7])$('#gallery').appendChild(destination(i,true));
 $('#openAtlas').onclick=()=>{
+ if(Spirit.active||Spirit.busy)return Spirit.book();
  if(film)resumeRoam();
  if(!hero)return;
  lastMap=-Infinity;updateCompass();
@@ -3925,6 +3939,7 @@ function updateCompass(){
  const now=performance.now();
  if(now-lastMap<(quality===0?104:72))return;
  lastMap=now;
+ if(Spirit.active)return Spirit.compass(pen);
  const g=pen,{dx,dy,d,lat}=bearing(),zone=sectorAt(lat),x=hero.p[0],h=hero.p[2],yaw=hero.yaw;
  if(!Frontier.target&&x<816&&!routeNeeded(destinationId)&&d<55){destinationId=zone===2?0:25;lastMap=-Infinity;return updateCompass()}
  const going=marine(destinationId),r=zone===1?475:zone===2?265:145;
@@ -4036,6 +4051,7 @@ function exitPortrait(){
  if(hero&&hero.inspect){[hero.yaw,hero.tilt,hero.zoom]=hero.inspect;hero.inspect=null}
 }
 function followMode(){
+ if(Spirit.active||Spirit.busy)return Spirit.book();
  if(hero&&(offshore||atSea()))return steer(23);
  if(!landReady)return mainland(followMode);
  if(!gameReady())return;
@@ -4058,9 +4074,9 @@ function hud(){
  const h=hero,casting=h.cast>=0;
  const txt=(q,v)=>{const el=$(q);if(el.textContent!==v)el.textContent=v};
  const cap=cost[dao.stage],full=dao.xp>=cap;
- txt('#stageName',stages[dao.stage]);
+ txt('#stageName',dao.stage===5&&full?'Hóa Thần viên mãn':stages[dao.stage]);
  txt('#xpCount',cap?(h.meditating?'+'+Saga.trainRate(h)+'/s  ':'Tu vi  ')+Math.floor(dao.xp)+' / '+cap:'Viên mãn');
- txt('#verb',Heaven.trial?'Hộ thể':full&&cap?(Heaven.events[dao.stage+1].waves?'Độ kiếp':'Đột phá'):h.meditating?'Thu công':'Nhập định');
+ txt('#verb',Spirit.needsEntry()?'Phi thăng':Heaven.trial?'Hộ thể':full&&cap?(Heaven.events[dao.stage+1].waves?'Độ kiếp':'Đột phá'):h.meditating?'Thu công':'Nhập định');
  $('#experience').style.transform='scaleX('+(cap?dao.xp/cap:1)+')';
  $('#practice').classList.toggle('radiant',full||h.meditating);
  const flight=h.drop?'Dừng hạ':h.flying?'Hạ cánh':'Cất cánh';
@@ -4085,6 +4101,7 @@ function hud(){
 }
 const regions=[[0,-274,-52,24],[4,-146,27,23],[0,-60,5,2],[0,-92,-2,1],[0,-16,16,3],[0,35,43,4],[0,43,32,5],[-52,43,36,6],[61,-28,15,7],[-96,-39,14,8],[-163,53,30,9],[-24,138,63,10],[98,117,65,11],[146,-52,35,12],[0,-204,-50,15],[-39,-244,-52,16],[0,-139,-31,17],[0,-246,-49,18],[-28,-192,-34,19],[67,-268,-48,20],[0,-307,-50,14]];
 function updateRegion(){
+ if(Spirit.active)return Spirit.region();
  if(hero.p[0]>=816){Frontier.region();return}
  if(atSea()){
     const label='Đại hải · '+(1+Math.min(8,Math.max(0,Math.round((latitude()-320)/470))))+' / 9';
@@ -4108,6 +4125,7 @@ function updateRegion(){
  land(best)
 }
 function gameReady(){
+ if(Spirit.busy||Spirit.open)return false;
  if(!ready||$('#atlas').open)return false;
  if(film)resumeRoam();
  if(!playing)toggle();
@@ -4556,7 +4574,7 @@ async function init(){
   prepareTerrain(grid);setup(landData);makeShadow();makeMirror();landReady=true;
   ready=true;goto(0);
   Object.assign(hero,{p:[34,-135,42],origin:[34,-135,42],heading:.206,yaw:.206,viewZ:42,zoom:10.8,tilt:.19,notice:navigator.maxTouchPoints?'Đẩy hết cần để hóa độn quang · Chạm tên đích để xoay hướng':'W · Bay    X · Mở cánh    Shift · Hóa độn quang    O · Định hướng',noticeTime:6});
-  Frontier.start();Saga.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
+  Frontier.start();Saga.install();Spirit.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
  }catch(e){console.warn(e);fallback();
    if(gl&&window.DecompressionStream){
      $('#load').innerHTML='<b>Chưa tải được bản đồ</b><small>Kiểm tra kết nối và thử lại.</small><button id="retryMap">Tải lại</button>';

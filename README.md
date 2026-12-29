@@ -4,6 +4,20 @@
 
 Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhân Tu Tiên*. Địa hình và kiến trúc được dựng lại theo video tham khảo. Các điểm dừng phụ, lời thoại và hoạt động trong game là phần sáng tạo của bản chơi này.
 
+## Linh Giới · Thiên Uyên Thành
+
+[Mở giới môn](https://huando200666.github.io/lac-van-tong-3d/?linhgioi=1) · [Cảnh đêm](docs/linh-gioi/dem.jpg)
+
+![Thiên Uyên Thành nhìn từ Phi Linh Đài](docs/linh-gioi/thien-uyen.jpg)
+
+- Khi Hóa Thần hậu kỳ đủ 1.200 tu vi, nhân vật tự phi thăng sau khi kết thúc trận hiện tại. Bản lưu cao hơn đã đủ điều kiện. Đường dẫn giới môn hiển thị hướng dẫn cho người chưa đủ tu vi.
+- Tại Phi Linh Đài, nhấn **L** gặp Doãn Thương. Theo dấu vàng để nhận Diệt Trần Đan, đi tuần ở cửa bắc, hạ Huyền Giác Lang Vương tại Man Hoang, nghe giảng và lĩnh ngộ Thanh Hư tại Thánh Đảo. **K** vẫn là phím độ kiếp Luyện Hư.
+- **F4** mở bản đồ hoặc vào từ tab Linh Giới của Thiên thư. Chọn một trong 14 điểm rồi bấm Dẫn đường. **O** xoay về đích, **E/Q** lên xuống. Đến gần trong 12 m để mở truyền tống. Chọn **Về Nhân Giới** để làm tiếp tuyến Chuông không tiếng.
+- Tên, chiêu thức và nhiệm vụ của 140 tu sĩ do dự án sáng tác. Bản đồ thu nhỏ khoảng cách giữa các địa danh để phù hợp với tốc độ bay. Cơ chế đi về hai giới là lựa chọn riêng của trò chơi.
+- Bản lưu cũ dùng tiếp khóa `LacVanTong.TuVi.1`. Nhánh `spirit.v=1` ghi nhận giới hiện tại, điểm dừng, tu sĩ đã gặp, truyền tống và tiến độ nhiệm vụ. Sau khi tải lại, người chơi trở về điểm Linh Giới gần nhất đã ghé.
+
+Bộ thử mới nằm trong [tests/spirit.mjs](tests/spirit.mjs). Chạy với Playwright, URL của máy chủ tĩnh và đường dẫn Chromium. Dùng hồ sơ thử riêng, kiểm tra cả trước và sau mốc phi thăng.
+
 ## Thiên thư · Chuông không tiếng
 
 [Chơi cốt truyện](https://huando200666.github.io/lac-van-tong-3d/?truyen=1) · [Diễn luyện độ kiếp](https://huando200666.github.io/lac-van-tong-3d/?kiep=1) · [Ảnh và bảng cảnh giới](docs/thien-thu.md)

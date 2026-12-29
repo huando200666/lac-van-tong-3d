@@ -157,6 +157,7 @@ const Saga=(()=>{
      beat+=dt;if(beat>=4){beat-=4;used=false}
    }else{beat=0;used=false}
    Journal.breath(beat,used);
+   if(Spirit.active)return;
    if(Heaven.trial||h.watch)return;
    if(hunt()&&dist(hunt())<4.3)collect();
    const a=task();if(!a)return;

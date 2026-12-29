@@ -1,6 +1,6 @@
 // Settlement plans are data. Render and collision consume the same transforms.
-const Provinces=(()=>{
- const {edge,sites,height,random,river}=RangeLand,{abs,max,min,sin,cos,floor,hypot,PI,sqrt}=Math;
+function makeProvince(height=RangeLand.height){
+ const {edge,sites,random,river}=RangeLand,{abs,max,min,sin,cos,floor,hypot,PI,sqrt}=Math;
  const bins=new Map(),solids=new Map(),marks=[],actors=[],fx=[],T=PI*2,half=PI/2;
  const ivory=[.89,.86,.78],stone=[.58,.6,.58],wood=[.39,.24,.14],green=[.44,.64,.48],pure=[1,1,1],blue=[.29,.52,.87];
  const key=(x,y)=>floor(x/80)+floor(y/80)*500;
@@ -329,5 +329,6 @@ const Provinces=(()=>{
   mark('coffer','Cổ chiến trường',2980,3570,height(2980,3570));
   Estates.build({put,hall,flag,tile,collider})
  }
- return {init,marks,actors,fx,scan,hit}
-})();
+ return {init,marks,actors,fx,scan,hit,put,collider,hall,flag,tile,peak,fort}
+}
+const Provinces=makeProvince();

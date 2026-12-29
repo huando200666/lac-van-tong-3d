@@ -42,6 +42,7 @@ const Heaven=(()=>{
     audioCue('burst',.46)
  }
  function begin(rehearse=false){
+    if(!rehearse&&Spirit.needsEntry()){Spirit.enter();return}
     const h=hero;
     if(trial||h.cast>=0||h.watch||Orders.trial||bloom){
       tell('Hãy chờ trận hiện tại kết thúc');return

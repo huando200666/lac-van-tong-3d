@@ -3,7 +3,7 @@
 // Only convert to the local rendering frame on the way to the GPU.
 const Orders=(()=>{
  const {cos,sin,PI,hypot,min,max,abs,floor}=Math,turn=2*PI;
- const tiers=['Luyện Khí','Trúc Cơ','Kim Đan','Nguyên Anh','Hóa Thần'];
+ const tiers=['Luyện Khí','Trúc Cơ','Kim Đan','Nguyên Anh','Hóa Thần','Luyện Hư','Hợp Thể','Đại Thừa'];
  // Abbot, school art, manifestation, spectral rig (0 = humanoid),
  // guardian, guardian rig, accent. Index also selects the school's orbit.
  const schools=[
@@ -127,11 +127,13 @@ const Orders=(()=>{
    return trial&&h.cast<0&&!h.inspect&&!h.watch?smooth(0,.74,clock-trial.start):0
  }
  function focus(h){
+   if(Spirit.active)return 0;
    if(!witness||h.cast>=0||h.inspect||h.watch||trial)return 0;
    const d=here(witness,h);
    return d<11?curve(0,1.16,6.35,8,clock-witness.last)*(1-smooth(6,11,d)):0
  }
  function neighbors(){
+   if(Spirit.active)return Spirit.nearby;
    const x=hero.p[0],y=latitude();
    if(abs(x-anchorX)<32&&abs(y-anchorY)<32)return nearby;
    anchorX=x;anchorY=y;nearby=[];
@@ -156,6 +158,7 @@ const Orders=(()=>{
    return best
  }
  function action(){
+   if(Spirit.active)return Spirit.action();
    if(Heaven.trial)return true;
    if(film||!hero||hero.cast>=0||hero.inspect||hero.watch)return false;
    if(retreat(hero)){practice();redraw();return true}
@@ -445,7 +448,12 @@ const Orders=(()=>{
      }
      if(d>(m.chief?125:49+q*14)||!visible([...p,6,6,m.chief?19:6],0,false))continue;
      const A=(!trial&&h.cast<0&&d<(m.chief?54:22+12*fx))?strengthAt(m,t):0;
-     const angle=facing(p,h);
+     const angle=m.air?m.angle:facing(p,h);
+     if(m.air){
+       const d=[-sin(angle),cos(angle),0],a=add(p,d,1.77);
+       instance('spirit',compose(direct(a,mul(d,-1)),sc(2.7)),m.group.color,.28,1);
+       beam(p,add(p,d,-5),.14,m.group.color,.74)
+     }
      monk(m,p,1+.029*m.rank,angle,0,A);
      if(m.chief){
        rune('lotus',add(p,Z,.096),X,Y,2.47,.16*t,m.group.color,.69);
@@ -509,7 +517,7 @@ const Orders=(()=>{
        if(points.some(p=>abs(p.x-x)<191&&abs(p.y-y)<48))continue;
        const tag=slots[i++];
        const title=boss?'✦ '+m.name+' · Boss':m.name+' · '+tiers[m.rank];
-       const state=boss?m.group.name:m.chief?(strengthAt(m,clock)>.1?m.group.form:'Tông chủ · '+m.group.name):strengthAt(m,clock)>.1?m.art:m.role+' · '+m.group.name;
+       const state=boss?m.group.name:m.chief?(strengthAt(m,clock)>.1?m.group.form:(Spirit.active?m.role:'Tông chủ')+' · '+m.group.name):strengthAt(m,clock)>.1?m.art:m.role+' · '+m.group.name;
        const text=title+'\n'+state;
        if(tag.textContent!==text){tag.textContent=text;tag.className=boss?'guardianTag':'tier'+m.rank}
        tag.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';

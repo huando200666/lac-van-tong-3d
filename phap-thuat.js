@@ -50,7 +50,7 @@ const Arts=(()=>{
    const ground=surface(target[0],target[1],target[2]+3);
    target[2]=ground!==null&&abs(ground-target[2])<8?ground+.157:base[2]-1;
    let shrine=-1;
-   if(!offshore&&i<4){
+   if(!Spirit.active&&!offshore&&i<4){
       const [k,d]=Highlands.nearest(h.p[0],h.p[1]);
       if(d<48){
          const p=Highlands.sigil(k),v=add(p,base,-1),dist=hypot(...v);

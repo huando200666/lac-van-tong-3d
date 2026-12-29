@@ -368,7 +368,7 @@ const Frontier=(()=>{
      }else if(e.code==='F2'&&!Journal.open&&readyToOpen()){e.preventDefault();e.stopImmediatePropagation();open()}
    },true)
  }
- function readyToOpen(){return !!hero&&!!prompt}
+ function readyToOpen(){return !!hero&&!!prompt&&!Spirit.active&&!Spirit.open&&!Spirit.busy}
  function choose(o){
    choice=o;
    info.textContent=o.name+(o.level?'  ·  Nguy hiểm '+o.level+'/6':'');
@@ -378,6 +378,7 @@ const Frontier=(()=>{
    [...$('#destinations').children].forEach(b=>b.classList.toggle('selected',b.place===o))
  }
  function open(){
+   if(Spirit.active||Spirit.busy)return Spirit.book();
    if(!hero)return;
    if(film)resumeRoam();
    if($('#atlas').open)closeAtlas();
