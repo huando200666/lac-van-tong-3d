@@ -953,6 +953,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  else {nearest=null;nameTags.length=0}
  if(hero&&!film)Arts.fx(hero,t,eye,instance,glow,rune);
  if(hero&&!film)Frontier.people(t,hero,eye,instance,glow,rune,beam);
+ if(hero&&!film)Orders.draw(t,hero,eye,instance,glow,rune,beam,bolt);
  if(hero&&!film)Familiars.draw(t,hero,eye,instance,glow,rune,beam);
  const guard=list;list={};bank=1;
  if(hero)shrink=smooth(.06,.93,Voyage.strength(hero));
@@ -1293,6 +1294,7 @@ function practice(){
 }
 function daoRate(h){
  if(Arts.active(h,4))return 16;
+ if(Orders.retreat(h))return 12;
  if(offshore&&cauldronNear(h.p))return 14;
  if(offshore)return hypot(h.p[0],h.p[1]-132,h.p[2]-142)<11?10:4;
  const [x,y,z]=h.p;
@@ -2947,7 +2949,25 @@ function buildIslands(){
      addProp('cay',0,0,0,rad,rad,1,0,rad*1.05,8,5);
      seaBounds.push([x,y,1.041,rad,rad,-6,4]);
    }
-   if(type===1){
+   if(type>=6){
+     const k=type-6;
+     dock(0,-44,7,31);dock(0,-31,43,4);
+     const z=1.041;
+     addProp('quay',0,16,z+5,35,22,8,0,23,11);
+     ground(x,y+16,z+5,35,22,-2);
+     addProp('hSteps',0,-7,z,.47,.4,.5,0,15,9);
+     for(let j=0;j<40;j++)ground(x,y-7+(j+.5)*.3,z+(j+1)*.125,5.54,.30001,z-1);
+     home(0,18,z+5,k===3?2:1.58,k%2===0);
+     for(let s of [-1,1]){
+       home(s*21,-5,z,1.25,k===1||k===3&&s===1);
+       for(let j=0;j<3;j++){
+         garden(s*(27-4*j),9+j*7,.96+sin(j)*.34,k%2===0);
+         addProp('flag',s*7,-23+7*j,z,1,1,1,0,3,7,2)
+       }
+       if(k!==1)addProp('bazaar',14*s,-18,z,1.14,1.14,1.14,0,6,7,2);
+       addProp('junk',s*13,-46,0,.86,.86,.86,s*.46,11,15,6)
+     }
+   }else if(type===1){
      dock(0,-51,47,11);
      for(let s of [-1,1]){
         dock(s*19,-68,6,28);dock(s*36,-52,32,5);
@@ -3017,6 +3037,7 @@ function buildIslands(){
    if(abs(x)<297&&y> -330||hypot(x+537,y-504)<197||hypot(x-18,y+716)<101||taken.some(k=>hypot(x-k[0],y-k[1])<r+k[2]+42))continue;
    island(x,y,r,rnd()<.54?4:0);taken.push([x,y,r])
  }
+ for(const [j,[x,y]] of Estates.islands.entries())island(x,y,51,j+6);
  for(const [u,v,r] of [[-504,-339,119],[468,-291,94],[567,490,106],[-537,409,118],[6,-664,135]])for(let j=0;j<4;j++)tideways.push([u,v,r,j])
 }
 function drawIslands(t,hero,e,q,instance,glow,rune,beam,bolt){
@@ -3344,6 +3365,7 @@ function moveHero(dt,keys,worldTime=0){
  const before=[hero.p[0],latitude(),hero.p[2]];
  walkOrFly(dt,keys,worldTime);
  Frontier.tick(hero,dt);
+ Orders.tick(hero);
  Arts.update(hero);VFX.retire(hero);
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
@@ -3436,6 +3458,18 @@ function heroCamera(aspect,light){
     light+=(.92-light)*curve(.12,1.22,5.23,6.39,a)*.89;
  }
  const spell=h.cast<0&&!h.inspect?Arts.mood(h):0;
+ const spar=Orders.spar(h)*(1-spell);
+ if(spar>.001){
+    eye=add(eye,vec(M,[3.15,-2.14,4.32]),spar);
+    target=add(target,vec(M,[0,3.2,1.02]),spar);
+    f*=1-.14*spar
+ }
+ const audience=Orders.focus(h)*(1-spell);
+ if(audience>.001){
+    eye=add(eye,vec(M,[2.85,-2.23,2.85]),audience);
+    target=add(target,vec(M,[0,4.21,3.73]),audience);
+    f*=1-.29*audience
+ }
  if(spell>.001){
     eye=add(eye,vec(M,[3.7,-4.78,6.18]),spell);
     target=add(target,vec(M,[0,4.37,1.05]),spell);light+=(.82-light)*spell*.69;
@@ -3888,13 +3922,15 @@ function updateCompass(){
  const dif=Math.atan2(sin(angle+yaw),cos(angle+yaw));
  const dir=abs(dif)<.125?'Thẳng':abs(dif)>2.92?'Quay lại':dif>0?'Phải':'Trái';
  const str=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};
- str('#sailName',label);str('#navDist',meters(d));
+ const dz=Frontier.target?.cat?Math.round(Frontier.target.z-h):0;
+ const vertical=d<85&&abs(dz)>4?(dz>0?'↑':'↓')+abs(dz)+' m':'';
+ str('#sailName',label);str('#navDist',vertical||meters(d));
  str('#heightReadout',Math.round(h)+' m');
  $('#sailArrow').style.transform='rotate('+dif+'rad)';
  const progress=clamp((lat-northCape)/(southReef-northCape),0,1);
  $('#wakeLine').style.width=(progress*100).toFixed(2)+'%';
  str('#sailText',zone===1?(going?'Tới Loạn Tinh Hải':'Về Thiên Nam')+' · '+meters(d):zone===0?'Vượt biển tới Loạn Tinh Hải':'Bay về Thiên Nam');
- const tip=routeNeeded(destinationId)&&h<85&&zone!==1?'Bay lên 90 m':dir;
+ const tip=Frontier.target?(vertical?(dz>0?'Bay lên':'Hạ thấp'):dir):routeNeeded(destinationId)&&h<85&&zone!==1?'Bay lên 90 m':dir;
  str('#turnHint',tip);
  $('#navFocus').title='Xoay về '+label+' (O) · '+tip;
  $('#returnSail').hidden=zone!==1;
@@ -3926,6 +3962,7 @@ function updateCompass(){
  }
  Highlands.chart(g,x,lat,scale,r);
  Frontier.mini(g,x,lat,scale,r);
+ Orders.mini(g,x,lat,scale,r);
  for(const [a,b,r] of trackIsles)island(a,b,r,r);
  g.strokeStyle='#e7edcc20';g.lineWidth=.52/scale;
  const step=r*.46;g.beginPath();
@@ -4038,6 +4075,8 @@ function updateRegion(){
     if($('#here').textContent!==label)$('#here').textContent=label;
     return
  }
+ const residence=Orders.placeName(hero.p[0],latitude());
+ if(residence){if($('#here').textContent!==residence)$('#here').textContent=residence;return}
  if(offshore){land(oceanLocation(...hero.p));return}
  const [x,y,z]=hero.p;
  const zone=Highlands.region(x,y);
@@ -4174,7 +4213,7 @@ addEventListener('blur',stopMovement);
 const tagSlots=['#tag0','#tag1','#tag2'].map(s=>$(s));
 const talkBox=$('#talk');
 function talk(){
- if(Frontier.action())return;
+ if(Orders.action()||Frontier.action())return;
  if(nearest&&!film&&hero.cast<0){
     selectedMonk=selectedMonk===nearest.i?null:nearest.i;
     if(selectedMonk!==null&&!dao.learned.includes(selectedMonk)&&dao.xp<cost[dao.stage]){
@@ -4186,6 +4225,7 @@ function talk(){
 }
 talkBox.onclick=talk;
 function showVisitors(eye,fx,aspect){
+ const taken=Orders.labels(eye,fx,aspect);
  const allow=bookPanel.hidden&&hero.cast<0&&!hero.inspect&&!hero.watch;
  const seen=[];
  const product=(p,v)=>p[0]*v[0]+p[1]*v[1]+p[2]*v[2];
@@ -4197,7 +4237,7 @@ function showVisitors(eye,fx,aspect){
        const v=add(add(feet,Z,2.19+.06*npc[1]),eye,-1),d=product(v,forward);
        if(d<.9)continue;
        const x=(1+fx*product(v,right)/d)*innerWidth*.5,y=(1-fx*aspect*product(v,up)/d)*innerHeight*.5;
-       if(x<width*.51||x>innerWidth-width*.51||y<54||y>innerHeight*.78||seen.some(p=>abs(p.x-x)<width&&abs(p.y-y)<44))continue;
+       if(x<width*.51||x>innerWidth-width*.51||y<54||y>innerHeight*.78||taken.some(p=>abs(p.x-x)<width+29&&abs(p.y-y)<46)||seen.some(p=>abs(p.x-x)<width&&abs(p.y-y)<44))continue;
        const tag=tagSlots[seen.length];
        const visitor=market.people[i-sect.length],kinTag=visitor&&visitor.g>=0&&market.clans[visitor.g].members.includes(visitor.id)?kinNames[visitor.g]+' gia · ':'';
        const label=npc[0]+' · '+ranks[npc[1]]+'\n'+(plan.chat||kinTag+plan.action);
@@ -4208,7 +4248,7 @@ function showVisitors(eye,fx,aspect){
     }
  }
  for(let j=seen.length;j<tagSlots.length;j++)tagSlots[j].hidden=true;
- if(!allow||!nearest){talkBox.hidden=true;selectedMonk=null;return}
+ if(!allow||!nearest||Orders.busy){talkBox.hidden=true;selectedMonk=null;return}
  if(selectedMonk!==null&&selectedMonk!==nearest.i)selectedMonk=null;
  const npc=nearest.npc,opened=selectedMonk!==null;
  const pct=nearest.i>=6&&npc[6]==='practice'&&npc[1]<2?' · '+Math.floor((sectProgress[nearest.i]-(npc[1]?48:0))/(npc[1]?87:48)*100)+'%':'';

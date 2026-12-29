@@ -326,7 +326,8 @@ const Provinces=(()=>{
   }
   index=2;
   for(let j=0;j<20;j++){let x=2980+56*sin(j),y=3570+65*cos(j);put(j%2?'totem':'rock',x,y,height(x,y)-3,1+j%4*.38)}
-  mark('coffer','Cổ chiến trường',2980,3570,height(2980,3570))
+  mark('coffer','Cổ chiến trường',2980,3570,height(2980,3570));
+  Estates.build({put,hall,flag,tile,collider})
  }
  return {init,marks,actors,fx,scan,hit}
 })();

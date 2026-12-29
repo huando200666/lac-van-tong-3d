@@ -62,7 +62,7 @@ const Frontier=(()=>{
  function region(){
    const k=zone(hero.p[0],latitude());
    if(k!==idx){idx=k;nextCheck=0}
-   const label=sites[k][0]+' · '+skies[weather()]+' · '+sites[k][4]+'◆';
+   const label=Orders.placeName(hero.p[0],latitude())||sites[k][0]+' · '+skies[weather()]+' · '+sites[k][4]+'◆';
    if($('#here').textContent!==label)$('#here').textContent=label
  }
  function bearing(){const lat=latitude(),dx=target.x-hero.p[0],dy=target.y-lat;return {dx,dy,lat,d:hypot(dx,dy)}}
@@ -139,7 +139,7 @@ const Frontier=(()=>{
    const key=floor(x/320)+','+floor(y/320);
    let dirty=false;
    if(grid!==key){grid=key;if(!store.seen[key]){store.seen[key]=1;dirty=true}}
-   if(target&&bearing().d<6){notice('Đã tới '+target.name);target=null;lastMap=-Infinity}
+   if(target&&bearing().d<6&&(!target.cat||abs(target.z-h.p[2])<5)){notice('Đã tới '+target.name);target=null;lastMap=-Infinity}
    if(x>=edge){
      region();let dist=5.7;near=null;
      for(const m of marks){
@@ -261,13 +261,50 @@ const Frontier=(()=>{
  let prompt;
  function start(){
    prompt=document.createElement('button');prompt.id='eastPrompt';prompt.hidden=true;prompt.onclick=action;$('#hud').append(prompt);
-   install();recommend(0);
+   Orders.install();install();recommend(0);
+   const params=new URLSearchParams(location.search);
+   const school=Orders.groups.find(o=>o.key===params.get('mon'));
+   if(school){
+     const mode=params.get('den');
+     const spawn=()=>{
+       const p=mode==='boss'?school.arena:mode==='tong-chu'?school.summit:school.gate;
+       const sea=p.y>4202&&p.x<edge;
+       let back=mode==='boss'?10:mode==='tong-chu'?5:0;
+       const y=p.y-(sea?oceanSpan:0)-back;
+       setPosition(p.x,y,p.z+.15,mode==='boss'?.155:-.08);
+       offshore=sea;hero.floor=surface(p.x,y,p.z+.45);
+       if(hero.floor!=null&&abs(hero.floor-p.z)<.4){
+         hero.p[2]=hero.viewZ=hero.floor+.021;hero.flying=false;hero.air=0
+       }
+       if(p.x>=edge)region();
+       notice(school.name+' · '+(mode==='boss'?'L khiêu chiến linh thú':mode==='tong-chu'?'L thỉnh giáo tông chủ':'Lên thang gặp tông chủ · F2 mở bản đồ'));
+       lastMap=-Infinity;redraw()
+     };
+     if(school.gate.x>=edge)ready().then(spawn).catch(()=>notice('Không tải được bản đồ miền đông'));else spawn();
+     return
+   }
    const i=tags.indexOf(new URLSearchParams(location.search).get('vung'));
    if(i>=0)ready().then(()=>preview(i)).catch(()=>notice('Không tải được bản đồ miền đông'))
  }
  const ink={boss:'#ff816a',crystal:'#81e8ff',coffer:'#ffc151',guide:'#ffda8a',herb:'#92f2a2',portal:'#c3a5ff',shop:'#fff3cc'};
  const locations=sites.map(([name,x,y,z,level],i)=>({name,x,y,z,level,i})).concat([{name:'Lạc Vân Tông',x:34,y:-135,level:1,i:12},{name:'Loạn Tinh Hải',x:0,y:5100,level:4,i:13}]);
- let dialog,map,info,go,base,choice,scale,cx,cy,w,h,points,drag;
+ let dialog,map,info,go,base,choice,scale,cx,cy,w,h,points,drag,filter;
+ function directory(key){
+    filter.value=key;
+    const nav=$('#destinations');nav.replaceChildren();
+    const legend=dialog.querySelector('.legend');
+    if(!legend.dataset.base)legend.dataset.base=legend.innerHTML;
+    if(key==='sites')legend.innerHTML=legend.dataset.base;
+    else legend.textContent=Orders.symbols[key]+'  '+Orders.headings[key]+(key==='boss'?'   ·   '+Orders.wins+'/'+Orders.groups.length+' ấn   ·   L khiêu chiến':key==='masters'?'   ·   L thỉnh giáo':key==='caves'?'   ·   K nhập định':key==='sects'?'   ·   Lối lên chính điện':'   ·   L luận đạo');
+    const pool=key==='sites'?locations:Orders.places.filter(p=>p.cat===key);
+    for(const p of pool){
+      const b=document.createElement('button');b.place=p;
+      const label=document.createElement('span'),note=document.createElement('small');
+      label.textContent=p.name;note.textContent=Orders.badge(p);b.append(label,note);
+      b.onclick=()=>{choose(p);cx=p.x;cy=p.y;scale=Math.max(scale,p.cat?Math.min(2.1,w/288):.85);paint()};nav.append(b)
+    }
+    nav.scrollTop=nav.scrollLeft=0
+ }
  function install(){
    const panel=$('#fine');Familiars.install(panel);
    for(const [key,title,values] of [
@@ -283,17 +320,22 @@ const Frontier=(()=>{
      label.append(s);panel.append(label)
    }
    dialog=document.createElement('dialog');dialog.id='explore';
-   dialog.innerHTML=`<header><h2>Đại thế giới</h2><span id="geo"></span><button aria-label="Đóng" id="fold">×</button></header>
+   dialog.innerHTML=`<header><h2>Đại thế giới</h2><select id="lineageFilter" aria-label="Loại địa điểm"></select><span id="geo"></span><button aria-label="Đóng" id="fold">×</button></header>
     <div class="spread"><div class="sheet"><canvas id="survey" aria-label="Bản đồ đại thế giới"></canvas>
     <div class="zoomers"><button id="closer" aria-label="Phóng to">+</button><button id="further" aria-label="Thu nhỏ">−</button><button id="locate">Vị trí</button><button id="full">Toàn cảnh</button></div>
     <div class="legend"> <b>◆</b> Địa danh　<em>✦</em> Boss　<i>●</i> Vật phẩm　<span>◎</span> Trận　<b>!</b> Nhiệm vụ</div></div>
     <nav id="destinations" aria-label="Chọn vùng"></nav></div>
     <footer><div><strong id="province"></strong><small id="brief"></small></div><button id="abort">Bỏ mốc</button><button id="follow">Dẫn đường</button></footer>`;
    document.body.append(dialog);map=$('#survey');info=$('#province');go=$('#follow');
-   for(const p of locations){
-      const b=document.createElement('button');b.innerHTML='<span>'+p.name+'</span><small>'+p.level+' ◆</small>';
-      b.onclick=()=>{choose(p);cx=p.x;cy=p.y;scale=Math.max(scale,.85);paint()};$('#destinations').append(b)
-   }
+   filter=$('#lineageFilter');
+   for(const [k,v] of Object.entries(Orders.headings))filter.add(new Option(v,k));
+   filter.onchange=()=>{
+     directory(filter.value);
+     let p=[...$('#destinations').children].map(b=>b.place).sort((a,b)=>
+       hypot(a.x-hero.p[0],a.y-latitude())-hypot(b.x-hero.p[0],b.y-latitude()))[0];
+     choose(p);fit()
+   };
+   directory('sites');
    $('#eastButton').onclick=open;
    const btn=document.createElement('button');btn.textContent='Đại thế giới';btn.title='Bản đồ đại thế giới · F2';btn.id='eastMap';btn.onclick=open;$('#compass').append(btn);
    $('#full').onclick=fit;$('#fold').onclick=()=>dialog.close();$('#locate').onclick=()=>{cx=hero.p[0];cy=latitude();scale=1.17;paint()};
@@ -307,7 +349,7 @@ const Frontier=(()=>{
      if(drag&&hypot(drag[0]-e.offsetX,drag[1]-e.offsetY)<6){
        const x=cx+(e.offsetX-w/2)/scale,y=cy-(e.offsetY-h/2)/scale;
        let a=points.map(o=>[hypot(x-o.x,y-o.y)*scale,o]).sort((a,b)=>a[0]-b[0])[0];
-       if(a&&a[0]<16)choose(a[1]);
+       if(a&&a[0]<16){if(a[1].cat&&a[1].cat!==filter.value)directory(a[1].cat);choose(a[1])}
        else if(x>=edge&&x<=11800&&y>=-1900&&y<=7350||abs(x)<840&&y>=-900&&y<=6000)choose({name:'Mốc tự chọn',x,y});
        paint()
      }
@@ -327,8 +369,9 @@ const Frontier=(()=>{
    choice=o;
    info.textContent=o.name+(o.level?'  ·  Nguy hiểm '+o.level+'/6':'');
    const seen=o.i!=null&&store.done[o.i];
-   $('#brief').textContent=(seen?'Đã hoàn tất  ·  ':sites[o.i]?sites[o.i][5]+'  ·  ':'')+Math.round(hypot(hero.p[0]-o.x,latitude()-o.y))+' m'+(o.z!=null?'  ·  Cao '+Math.round(o.z)+' m':'');
-   [...$('#destinations').children].forEach((b,i)=>b.classList.toggle('selected',i===o.i))
+   if(o.cat)info.textContent=o.name+'  ·  '+o.detail;
+   $('#brief').textContent=(o.cat==='boss'?'Ấn linh thú '+Orders.wins+'/'+Orders.groups.length+'  ·  ':'')+(seen?'Đã hoàn tất  ·  ':sites[o.i]?sites[o.i][5]+'  ·  ':'')+Math.round(hypot(hero.p[0]-o.x,latitude()-o.y))+' m'+(o.z!=null?'  ·  Cao '+Math.round(o.z)+' m':'');
+   [...$('#destinations').children].forEach(b=>b.classList.toggle('selected',b.place===o))
  }
  function open(){
    if(!hero)return;
@@ -337,6 +380,7 @@ const Frontier=(()=>{
    stopMovement();hidePanel();if(!bookPanel.hidden)toggleLedger(false);
    Provinces.init();dialog.showModal();
    $('#geo').textContent=Math.round(hero.p[0])+' Đ   /   '+Math.round(latitude())+' B';
+   directory(target?.cat||'sites');
    choose(target||locations[idx<0?0:idx]);fit()
  }
  function fit(){w=map.clientWidth;h=map.clientHeight;scale=min((w-32)/12800,(h-42)/9400);cx=5440;cy=2440;paint()}
@@ -376,18 +420,22 @@ const Frontier=(()=>{
    if(x+r<edge)return;
    g.save();g.fillStyle=idx===2?'#817849':'#376655';g.fillRect(edge,-7350,11000,9250);
    routes(g,s);
-   Provinces.scan(x,y,r+28,o=>{
-     if(!['court','villa','inn','jade','yurt','wall','span','arch','watch','pavilion','isle','ropeway'].includes(o.id))return;
-     g.save();g.translate(o.x,-o.y);g.rotate(-o.a);g.fillStyle=o.id==='isle'?'#94a470':o.id==='court'?'#e3bf61':'#a89a79';
-     if(o.id==='isle'){g.beginPath();g.arc(0,0,o.l,0,2*PI);g.fill()}
-     else if(['span','ropeway'].includes(o.id))g.fillRect(-20*o.l,-4*o.w,40*o.l,8*o.w);
-     else g.fillRect(-5*o.l,-4*o.w,10*o.l,8*o.w);
-     g.restore()
-   });
+   footprints(g,x,y,r);
    for(const m of marks)if(!gone(m.id)&&hypot(m.x-x,m.y-y)<r){
       g.fillStyle=ink[m.type];g.beginPath();g.arc(m.x,-m.y,(m.type==='boss'?3.6:2.35)/s,0,2*PI);g.fill()
    }
    g.restore()
+ }
+ function footprints(g,x,y,r){
+   Provinces.scan(x,y,r+28,o=>{
+     if(!['court','villa','inn','jade','yurt','wall','span','arch','watch','pavilion','isle','ropeway','stair','altar'].includes(o.id))return;
+     g.save();g.translate(o.x,-o.y);g.rotate(-o.a);g.fillStyle=o.id==='isle'?'#94a470':o.id==='court'?'#e3bf61':'#a89a79';
+     if(o.id==='isle'){g.beginPath();g.arc(0,0,o.l,0,2*PI);g.fill()}
+     else if(o.id==='stair'){g.fillStyle='#f4daac';for(let j=0;j<6;j++)g.fillRect(-5*o.l,-2*j,10*o.l,1.35)}
+     else if(['span','ropeway'].includes(o.id))g.fillRect(-20*o.l,-4*o.w,40*o.l,8*o.w);
+     else g.fillRect(-5*o.l,-4*o.w,10*o.l,8*o.w);
+     g.restore()
+   })
  }
  function paint(){
    const ratio=min(devicePixelRatio||1,2);w=map.clientWidth;h=map.clientHeight;
@@ -403,17 +451,51 @@ const Frontier=(()=>{
      if(!store.seen[x+','+y])g.fillRect(320*x,-320*y-320,321,321)
    }
    routes(g,scale);
+   if(scale>.39){
+     const reach=.52*max(w,h)/scale;
+     if(cx+reach>edge)footprints(g,cx,cy,reach);
+     if(cx-reach<edge){
+       for(const [a,b,r] of keysOfSea){
+         g.fillStyle='#70865c';g.beginPath();g.arc(a,-b-oceanSpan,r*.9,0,2*PI);g.fill()
+       }
+       for(let i=0;i<6;i++){
+         const a=Highlands.ascent(i),p=Highlands.sites[i];
+         g.fillStyle='#a4af8766';
+         for(const [x,y,r] of [[p[1],p[2],48],[p[1],p[2]+89,24],[p[1],p[2]-102,24]]){
+           g.beginPath();g.arc(x,-y,r,0,2*PI);g.fill()
+         }
+         line(g,[[p[1],p[2]-102],[p[1],p[2]-19],[a.x,a.y],[a.x,a.y+80],[p[1],a.y+80]],'#d8c18c',3)
+       }
+     }
+   }
    if(choice)line(g,[[hero.p[0],latitude()],[choice.x,choice.y]],'#f4e7b6c9',1.2/scale,[3/scale,5/scale]);
    g.restore();
    points=[];
    g.textAlign='center';g.shadowColor='#00171d';g.shadowBlur=4;g.lineWidth=3;
-   if(scale>.26)for(let m of marks){
+   if(scale>.26&&filter.value==='sites')for(let m of marks){
      if(gone(m.id)||!store.visit[m.id]&&m.type!=='guide'&&m!==choice)continue;
      points.push(m);g.fillStyle=ink[m.type];g.font='bold 16px serif';
      g.fillText(({boss:'✦',portal:'◎',guide:'!',shop:'◇'})[m.type]||'•',px(m.x),py(m.y)+4);
      if(scale>1.7){g.font='11px Arial';g.fillText(m.name,px(m.x),py(m.y)-11)}
    }
-   for(const o of locations){
+   const category=filter.value;
+   for(const o of Orders.places){
+      if(o!==choice&&(category==='sites'?(scale<.29||o.cat==='masters'):category!==o.cat))continue;
+      const x=px(o.x),y=py(o.y);
+      if(x< -6||x>w+6||y< -6||y>h+6)continue;
+      points.push(o);
+      g.font='bold 16px serif';g.fillStyle=Orders.colors[o.cat];g.fillText(Orders.symbols[o.cat],x,y+4);
+      if(scale>.56||o===choice){
+        g.font='bold 12px Georgia,serif';g.strokeStyle='#123236';g.strokeText(o.name,x,y-12);g.fillText(o.name,x,y-12)
+      }
+   }
+   if(category!=='sites'&&scale>.55&&choice.group)for(const p of [choice.group.gate,choice.group.summit,choice.group.arena]){
+     if(p.cat===category||hypot(p.x-choice.x,p.y-choice.y)*scale<22)continue;
+     points.push(p);
+     g.fillStyle=Orders.colors[p.cat];g.font='bold 16px serif';g.fillText(Orders.symbols[p.cat],px(p.x),py(p.y)+5);
+     if(scale>1.15){g.font='bold 11px Arial';g.strokeStyle='#123236';g.strokeText(p.name,px(p.x),py(p.y)-11);g.fillText(p.name,px(p.x),py(p.y)-11)}
+   }
+   if(category==='sites')for(const o of locations){
       points.push(o);
       const x=px(o.x),y=py(o.y);g.fillStyle=choice===o?'#fff5ce':'#f6ca75';g.font='15px serif';
       g.fillText('◆',x,y+5);
@@ -435,5 +517,5 @@ const Frontier=(()=>{
     const hint='Gợi ý '+graphicsProfiles[q].label+(count>=4?' · đo trong game':' · theo thiết bị');
     if($('#suggest').textContent!==hint)$('#suggest').textContent=hint
  }
- return {climate,weather,get settings(){return opt},recommend,ready,start,tick,preview,action,draw,region,people,animals,mini,cancel,aim,bearing,day,sun,cover,gone,get target(){return target},get resolution(){return opt.resolution??1}}
+ return {guide,climate,weather,get settings(){return opt},recommend,ready,start,tick,preview,action,draw,region,people,animals,mini,cancel,aim,bearing,day,sun,cover,gone,get target(){return target},get resolution(){return opt.resolution??1}}
 })();

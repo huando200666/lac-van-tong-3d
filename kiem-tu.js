@@ -288,6 +288,17 @@ const KiemTu=(()=>{
    return min(result,vec3(.84))+.16*(1.-exp(-6.25*max(result-.84,vec3(0.))));
  }
  void main(){
+ // Order manifestations share the actual animated bones. The dedicated
+ // translucent pass keeps the underlying character and terrain readable.
+ if(style==3&&tone.a>71.&&tone.a<=72.){
+    vec3 n=normalize(normal),v=normalize(eye-pt);
+    float edge=pow(max(0.,1.-abs(dot(n,v))),1.5);
+    float pulse=.5+.5*sin(pt.z*3.2-motion.x*3.+sin(pt.x*2.+motion.x));
+    float metal=smoothstep(.48,.93,pigment.r)*.53;
+    vec3 base=mix(tone.rgb,vec3(1.,.81,.42),metal);
+    vec3 radiance=base*(.43+.44*max(n.z,0.)+.27*pulse)+vec3(.81,.96,1.)*edge*.83;
+    frag=vec4(radiance,(tone.a-71.)*(.23+.41*edge+.14*pulse));return;
+ }
  if(style==36){
     vec3 n=normalize(normal),v=normalize(eye-pt);
     if(dot(n,v)<0.)n=-n;

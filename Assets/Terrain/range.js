@@ -32,6 +32,24 @@ const RangeLand=(()=>{
    for(let i=0;i<sites.length;i++){const p=sites[i],d=(x-p[1])**2+(y-p[2])**2;if(m>d){k=i;m=d}}
    return k
  }
+ // Foundations have a flat core and a smooth shoulder. Index them by chunk
+ // so distant estates never add work to a ground contact or a terrain vertex.
+ const pads=new Map(), padKey=(x,y)=>floor(x/chunk)+256*floor(y/chunk);
+ function reserve(x,y,w,d,shoulder){
+   const z=Math.round(sample(x,y)[0]*8)/8;
+   const pad={x,y,w,d,z,shoulder};
+   for(let a=floor((x-w-shoulder)/chunk);a<=floor((x+w+shoulder)/chunk);a++)
+    for(let b=floor((y-d-shoulder)/chunk);b<=floor((y+d+shoulder)/chunk);b++){
+     const k=a+256*b;if(!pads.has(k))pads.set(k,[]);
+     pads.get(k).push(pad)
+    }
+   cache.clear();
+   return z
+ }
+ function reserved(x,y){
+   const group=pads.get(padKey(x,y));
+   return group&&group.some(p=>abs(x-p.x)<p.w+3&&abs(y-p.y)<p.d+3)
+ }
  function sample(x,y){
    const i=region(x,y),p=sites[i],d=hypot(x-p[1],y-p[2]),steppe=s(1750,2700,y)*s(5770,4940,y)*s(4610,3810,x);
    let road=100,level=0;
@@ -61,6 +79,11 @@ const RangeLand=(()=>{
    // Canal loops round the central avenue. Three pairs of bridges span the parallel reaches.
    const canal=max(abs(abs(x-7744)-88),abs(y-1336)-128);
    if(canal<=16){h=26-4*s(16,8,canal);water=canal<16?24.81:0}
+   const group=pads.get(padKey(x,y));
+   if(group)for(const p of group){
+     const t=max(abs(x-p.x)-p.w,abs(y-p.y)-p.d);
+     if(t<p.shoulder)h=mix(h,p.z,s(p.shoulder,0,t))
+   }
    let turf=steppe*.84+.21*sin(x*.024)*cos(y*.033)+.06*f;
    return [h,1-s(2,10,road),turf,water]
  }
@@ -77,5 +100,5 @@ const RangeLand=(()=>{
    return u>v?h*(1-u)+k*v+cell(a+step,b)[0]*(u-v):h*(1-v)+k*u+cell(a,b+step)[0]*(v-u)
  }
  function random(x,y){let i=(x*137+y*677+76123)|0;return ()=>((i=Math.imul(1664525,i)+1013904223>>>0)/4294967296)}
- return {edge,chunk,step,sites,roads,river,s,region,sample,cell,height,random}
+ return {reserve,reserved,edge,chunk,step,sites,roads,river,s,region,sample,cell,height,random}
 })();

@@ -56,6 +56,58 @@ const Highlands=(()=>{
    }
  }
  function sideRadius(k){return k===0?96:k===1?108:91}
+ // Reuse the 40 stone treads from the sky citadel. Four flights climb
+ // 48 metres. Keep their colliders independent of the visual LOD.
+ function ascent(k){
+   const [,x,y,z]=sites[k];
+   return {x:x+(k%2?1:-1)*19.2,y:y-14,z}
+ }
+ function stairway(k){
+   const {x,y,z}=ascent(k),cx=sites[k][1];
+   for(let j=0;j<4;j++){
+     const base=z+j*12,v=y+j*16;
+     pieces.push(['hSteps',x,v,base,.352,.5,1.2,k,0,21,0]);
+     for(let t=0;t<40;t++){
+       const H=base+(t+1)*.3;
+       block(x,v+(t+.5)*.375,H,2.08,.18751,H-1.65)
+     }
+     plate(x,v+15.5,base+12,4.23,1,k);
+     for(const s of [-1,1]){
+        plate(x+s*2.45,v+15.5,base+12,1.1,1.5,k,3);
+        pieces.push(['hLight',x+s*2.45,v+15.5,base+12,.34,.34,.34,k,0,6,2])
+     }
+   }
+   plate(x,y+70,z+48,4.24,12,k);
+   plate((cx+x)/2,y+80,z+48,abs(cx-x)+5,8,k,3);
+   plate(cx,y+85,z+48,7,3,k)
+ }
+ // Side courtyards branch off the existing gate islands. Their own stairs
+ // and upper halls are reached without interfering with the main aisle.
+ function branch(k){
+   const [,x,y,z]=sites[k];return [x+(k%2?-1:1)*51,y-108,z]
+ }
+ function branchCourt(k){
+   const [x,y,z]=branch(k),cx=sites[k][1];
+   plate((cx+x)/2,y-8,z,51,6,k,1.8);
+   plate(x,y,z,40,35,k,5);
+   plate(x,y+11,z+5,29,16,k,6.5);
+   pieces.push(['hSteps',x,y-6,z,.37,.3,.5,k,0,13,0]);
+   for(let t=0;t<40;t++){
+     const h=z+(t+1)*.125;
+     block(x,y-6+(t+.5)*.225,h,2.19,.11251,z-1)
+   }
+   const tower=k===1||k===5;
+   pieces.push([tower?'hPagoda':'hHall',x,y+13,z+5,1.25,1.25,1.25,k,0,31,1]);
+   block(x,y+13,z+(tower?32:15),4.9,4.9,z+5);
+   for(const s of [-1,1]){
+     pieces.push([k%3?'hKiosk':'hHall',x+13*s,y-1,z,1,1,1,k,0,13,1]);
+     if(!(k%3))block(x+13*s,y-1,z+9,4,4,z);
+     pieces.push(['hLight',x+4*s,y-6,z,.47,.47,.47,k,0,9,2]);
+     flora.push([x+17*s,y-14,z,1.5,k===2?'sakura0':'cedar',k,s]);
+     // Taper the hanging platform into the cliff below.
+     peak(x+10*s,y,10,z-.38,k);
+   }
+ }
  function build(){
    let seed=7201;
    const rng=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -113,8 +165,9 @@ const Highlands=(()=>{
        }
      }
      block(x,y-95,z+17,12,2.8,z+9.9);
-     peak(x,y+89,35,z+48-.32,k,1);
-     part(k===5?'hPagoda':'hPalace',0,89,48,k===5?2.87:1.61,22,k===5?24:22);
+     peak(x,y+89,24,z+48-.32,k,1);
+     stairway(k);
+     part(k===5?'hPagoda':'hPalace',0,89,48,k===5?2.87:1.61,k===5?16:22,k===5?24:22);
      part('hPalace',0,22,0,1.21,23);
      // Recognizable ornaments on the secondary courtyards.
      if(k===0)for(const side of [-1,1]){
@@ -138,7 +191,7 @@ const Highlands=(()=>{
      if(k===0||isGarden)part('hDing',0,-6,.1,k===0?1.73:1.13,11,0);
      if(k===1){
        for(let j=-4;j<=4;j++){
-          const a=j*.31,u=39*sin(a),v=37*cos(a);
+          const a=j*.31,u=39*sin(a)+(j===2?4:0),v=37*cos(a);
           const h=(j===0?76:47-Math.abs(j)*3);
           pieces.push(['greatblade',x+u,y+v,z-2,4.35,3.6,h,k,-a*.14,h,0]);
           block(x+u,y+v,z+h,1.22,1.12,z)
@@ -163,8 +216,15 @@ const Highlands=(()=>{
         const a=tau*j/n+k*.73+.25*rng(),w=r*(.81+rng()*.32);
         const u=x+cos(a)*w,v=y+sin(a)*w,h=z-(9+44*rng());
         if(h< -28)continue;
-        peak(u,v,4+r*.21*rng(),h,k);
-        for(let f=0;f<2;f++)flora.push([u+f*2,v-f,h,1.38+rng()*1.39,'cedar',k,rng()*tau])
+        const radius=4+r*.21*rng(),lane=ascent(k);
+        const crossesLane=abs(u-lane.x)<=radius+4&&v>=lane.y-radius&&v<=lane.y+82+radius;
+        const crossesBend=abs(v-lane.y-80)<=radius+5&&abs(u-sites[k][1])<=radius+25;
+        const clear=h<lane.z-3||!(crossesLane||crossesBend);
+        if(clear)peak(u,v,radius,h,k);
+        for(let f=0;f<2;f++){
+          const size=1.38+rng()*1.39,yaw=rng()*tau;
+          if(clear)flora.push([u+f*2,v-f,h,size,'cedar',k,yaw])
+        }
      }
    }
    // Valleys, mountain chains and tree clusters outside the old survey.
@@ -182,6 +242,7 @@ const Highlands=(()=>{
      }
      if(i%4===0&&z>21)pieces.push(['hPagoda',x,y,z,1,1,1,k,0,24,1])
    }
+   for(let k=0;k<sites.length;k++)branchCourt(k)
  }
  // A handful of reusable profiles supply the terrain and the new effects.
  function enrich(bytes,shapes){
@@ -497,5 +558,5 @@ const Highlands=(()=>{
      if(views)views.push([name,[x,y-122,z+36],[x,y,z+18],19,night]);
    }
  }
- return {install,sites,append,hit,region,nearest,chart,draw,flight,enrich,shaders,sigil,get legacy(){return legacyCount}}
+ return {install,sites,ascent,branch,append,hit,region,nearest,chart,draw,flight,enrich,shaders,sigil,get legacy(){return legacyCount}}
 })();

@@ -58,12 +58,12 @@ const Familiars=(()=>{
    visibleCount=partCount=0;
    if(!ready||!h)return;
    const q=chosenQuality,level=Frontier.settings.fx??1,air=h.air;
-   function animal(kind,p,yaw,size,phase,pace=1,hover=0,bond=false){
+   function animal(kind,p,yaw,size,phase,pace=1,hover=0,bond=false,spirit=null){
       const dist=hypot(...add(eye,p,-1)),id=ids[kind],aura=colors[kind];
       if(dist>(70+q*36)*Math.max(1,size)||!visible([...p,size*3,size*3,size*3],0,false))return;
       const lite=dist>size*(12+q*8);
       visibleCount++;
-      const piece=(part,m)=>{partCount++;instance('ling'+id+part+(lite?'Far':''),m,aura,1,36)};
+      const piece=(part,m)=>{partCount++;instance('ling'+id+part+(lite?'Far':''),m,spirit?spirit.color:aura,spirit?71+spirit.alpha:1,spirit?3:36)};
       const root=compose(at(p),RZ(yaw),sc(size)),flap=sin(phase),sway=sin(phase*.411);
       if(kind===1||kind===3){
          const fire=kind===3;
@@ -130,6 +130,7 @@ const Familiars=(()=>{
          }
       }
    }
+   Orders.beasts(t,h,eye,animal);
    if(selected&&!h.inspect){
       const bird=[1,3,4].includes(selected),size=factor[selected];
       const frameScale=Math.min(1,Math.max(.48,h.zoom/5.75),Math.max(.57,canvas.width/canvas.height));

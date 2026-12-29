@@ -4,6 +4,12 @@
 
 Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhân Tu Tiên*. Địa hình và kiến trúc được dựng lại theo video tham khảo. Các điểm dừng phụ, lời thoại và hoạt động trong game là phần sáng tạo của bản chơi này.
 
+## Tông môn và linh thú hộ sơn
+
+[Khám phá Vân Kính Tiên Phủ](https://huando200666.github.io/lac-van-tong-3d/?mon=van-kinh) · [Ảnh trong game và danh sách 20 tông chủ](docs/mon-phai.md)
+
+Mở **F2** để chọn tông môn, gia tộc, động phủ hoặc boss. Dùng **L** để thỉnh giáo tu sĩ, xem pháp tướng của tông chủ hoặc khiêu chiến linh thú. Nhấn **K** trên đài đá trong động phủ để nhập định.
+
 ## Pháp thuật · Elemental Sandbox
 
 [Ảnh thi triển và hướng dẫn](docs/elemental.md) · [Mã nguồn hiệu ứng](Assets/Shaders/Elemental/) · [Ghi công](Assets/SOURCES.md#hiệu-ứng-elemental-sandbox)

@@ -275,7 +275,7 @@ const EastView=(()=>{
    const region=RangeLand.region(x+80,y+80),meadow=region===2||region===3;
    for(let i=0;i<(full?59:23);i++){
      const a=x+chunk*rnd(),b=y+chunk*rnd(),v=rnd(),l=.79+2.07*rnd(),q=cell(8*Math.round(a/8),8*Math.round(b/8));
-     if(q[1]>.24||q[3]||a<edge+35||!seen(a,b,q[0]+6,11,19))continue;
+     if(q[1]>.24||q[3]||RangeLand.reserved(a,b)||a<edge+35||!seen(a,b,q[0]+6,11,19))continue;
      const c=RangeLand.sites[RangeLand.region(a,b)];
      if(hypot(a-c[1],b-c[2])<((c===RangeLand.sites[6]||c===RangeLand.sites[7])?346:c===RangeLand.sites[8]?158:117))continue;
      const dx=height(a+6,b)-height(a-6,b),dy=height(a,b+6)-height(a,b-6);
