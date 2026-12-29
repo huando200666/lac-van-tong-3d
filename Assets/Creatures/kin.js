@@ -3,9 +3,9 @@
 // secondary motions are evaluated per visible rig, not per vertex on the CPU.
 const Familiars=(()=>{
  const names=['Tự nhiên','Tiên Hạc','Bạch Hổ','Chu Tước','Huyền Vũ','Linh Hồ','Kỳ Lân'];
- const ids=['','Hac','Ho','Tuoc','Quy','HoLy','Lan','Ma'];
+ const ids=['','Hac','Ho','Tuoc','Quy','HoLy','Lan','Ma','Lang'];
  const queries=['','tien-hac','bach-ho','chu-tuoc','huyen-vu','linh-ho','ky-lan'];
- const colors=[[1,1,1],[.65,.92,1],[.52,.83,1],[1,.45,.063],[.21,.99,.84],[1,.54,.47],[1,.85,.31],[.63,.49,.23]];
+ const colors=[[1,1,1],[.65,.92,1],[.52,.83,1],[1,.45,.063],[.21,.99,.84],[1,.54,.47],[1,.85,.31],[.63,.49,.23],[1,.36,.096]];
  let ready=false,visibleCount=0,partCount=0,selected=0;
  const factor=[0,.71,.81,.706,.73,.622,.723,1],sides=[-1,1];
  function install(panel){
@@ -24,6 +24,8 @@ const Familiars=(()=>{
     label.append(opt);panel.append(label)
  }
  async function enrich(base,shapes){
+   // Independent instance list for falling leaves and medicinal petals.
+   shapes.windLeaf=shapes.bud;
    try{
      const {doc,view,floats}=await SkyVault.gltf('Creatures/guardians.glb.gz');
      let bytes=new Uint32Array(base,0,1)[0],offset=bytes/40,oldSize=(base.byteLength-4-bytes)/4;
@@ -155,6 +157,13 @@ const Familiars=(()=>{
       circle(5,-4,-280,null,4.35,.278,.609,.7);
       circle(5,-96,-53,null,4.659,.237,.72,2)
    }else{
+      for(const m of Provinces.actors){
+        if(m.type!=='boss'||Frontier.gone(m.id))continue;
+        const dist=hypot(eye[0]-m.x,eye[1]-m.y,eye[2]-m.z);
+        if(dist>217)continue;
+        const dir=Math.atan2(m.x-h.p[0],h.p[1]-m.y);
+        animal(8,[m.x,m.y,m.z],dir,3.33,t*2.8+m.id,.121)
+      }
       for(let i=0;i<[3,5,8,10][q];i++)circle(7,2327+i*1.76,3798+i*1.77,null,16+i*.88,.184,1.17,i*.364);
       circle(2,5185,6201,null,10,.182,1.74,0);
       circle(2,3072,4979,null,9.52,.19,1.24,2);

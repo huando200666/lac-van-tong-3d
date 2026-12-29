@@ -1,0 +1,4113 @@
+{
+ "version": 1,
+ "unit": "metre",
+ "files": [
+  {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "bytes": 485639,
+   "scale": 1,
+   "collider": null,
+   "texture": "COLOR_0 + vật liệu theo mã _SURFACE",
+   "animation": null,
+   "lod": "Xem mục từng mesh",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình.",
+   "uncompressed": 3358520,
+   "meshes": 14,
+   "compression": [],
+   "unit": "m"
+  },
+  {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "bytes": 136700,
+   "scale": 1,
+   "collider": null,
+   "texture": "COLOR_0 + vật liệu theo mã _SURFACE",
+   "animation": null,
+   "lod": "Xem mục từng mesh",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình.",
+   "uncompressed": 975228,
+   "meshes": 14,
+   "compression": [],
+   "unit": "m"
+  },
+  {
+   "path": "Architecture/steppe.glb.gz",
+   "type": "Architecture",
+   "bytes": 118478,
+   "scale": 1,
+   "collider": null,
+   "texture": "COLOR_0 + vật liệu theo mã _SURFACE",
+   "animation": null,
+   "lod": "Xem mục từng mesh",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình.",
+   "uncompressed": 795264,
+   "meshes": 9,
+   "compression": [],
+   "unit": "m"
+  },
+  {
+   "path": "Characters/fauna.glb.gz",
+   "type": "Characters",
+   "bytes": 28576,
+   "scale": 1,
+   "collider": null,
+   "texture": "COLOR_0 + vật liệu theo mã _SURFACE",
+   "animation": null,
+   "lod": "Xem mục từng mesh",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình.",
+   "uncompressed": 135648,
+   "meshes": 3,
+   "compression": [],
+   "unit": "m"
+  },
+  {
+   "path": "Terrain/mount.glb.gz",
+   "type": "Terrain",
+   "bytes": 34935,
+   "scale": 1,
+   "collider": null,
+   "texture": "COLOR_0 + vật liệu theo mã _SURFACE",
+   "animation": null,
+   "lod": "Xem mục từng mesh",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình.",
+   "uncompressed": 106188,
+   "meshes": 8,
+   "compression": [],
+   "unit": "m"
+  },
+  {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "bytes": 497792,
+   "scale": 1,
+   "collider": null,
+   "texture": "COLOR_0 + vật liệu theo mã _SURFACE",
+   "animation": null,
+   "lod": "Xem mục từng mesh",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình.",
+   "uncompressed": 1822948,
+   "meshes": 13,
+   "compression": [],
+   "unit": "m"
+  },
+  {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "bytes": 478660,
+   "scale": 1,
+   "collider": null,
+   "texture": "COLOR_0 + vật liệu theo mã _SURFACE",
+   "animation": "Các khớp được điều khiển trong Creatures/kin.js",
+   "lod": "Xem mục từng mesh",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình.",
+   "uncompressed": 1290560,
+   "meshes": 78,
+   "compression": [
+    "EXT_meshopt_compression"
+   ],
+   "unit": "m"
+  },
+  {
+   "path": "Textures/dye-1024.ktx2",
+   "type": "Textures",
+   "bytes": 208508,
+   "scale": 1,
+   "collider": null,
+   "texture": "diffuse + ambient occlusion",
+   "animation": null,
+   "lod": "11 mip levels",
+   "source": "SOURCES.md",
+   "license": "CC0-1.0",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "path": "Textures/dye-2048.ktx2",
+   "type": "Textures",
+   "bytes": 791279,
+   "scale": 1,
+   "collider": null,
+   "texture": "diffuse + ambient occlusion",
+   "animation": null,
+   "lod": "12 mip levels",
+   "source": "SOURCES.md",
+   "license": "CC0-1.0",
+   "width": 2048,
+   "height": 2048
+  },
+  {
+   "path": "Textures/dye-4096.ktx2",
+   "type": "Textures",
+   "bytes": 3281252,
+   "scale": 1,
+   "collider": null,
+   "texture": "diffuse + ambient occlusion",
+   "animation": null,
+   "lod": "13 mip levels",
+   "source": "SOURCES.md",
+   "license": "CC0-1.0",
+   "width": 4096,
+   "height": 4096
+  },
+  {
+   "path": "Textures/vector-1024.ktx2",
+   "type": "Textures",
+   "bytes": 205418,
+   "scale": 1,
+   "collider": null,
+   "texture": "normal XY + roughness",
+   "animation": null,
+   "lod": "11 mip levels",
+   "source": "SOURCES.md",
+   "license": "CC0-1.0",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "path": "Textures/vector-2048.ktx2",
+   "type": "Textures",
+   "bytes": 804763,
+   "scale": 1,
+   "collider": null,
+   "texture": "normal XY + roughness",
+   "animation": null,
+   "lod": "12 mip levels",
+   "source": "SOURCES.md",
+   "license": "CC0-1.0",
+   "width": 2048,
+   "height": 2048
+  },
+  {
+   "path": "HDRI/kloofendal.hdr",
+   "type": "HDRI",
+   "bytes": 1435119,
+   "scale": 1,
+   "collider": null,
+   "texture": "RGBE → RGBM",
+   "animation": null,
+   "lod": "Cao / Ultra",
+   "source": "SOURCES.md",
+   "license": "CC0-1.0"
+  },
+  {
+   "path": "../character-0f9e022ad7.bin",
+   "type": "Characters / Weapons / Artifacts",
+   "bytes": 5210673,
+   "scale": 1,
+   "collider": "game.js: barrier / surface",
+   "texture": "vertex color + shared materials",
+   "animation": "kiem-tu.js, game.js, vfx.js",
+   "lod": "native + econ",
+   "source": "Tệp có sẵn trong game, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../data-1e88fce776-1.bin",
+   "type": "Environment / Architecture",
+   "bytes": 9193321,
+   "scale": 1,
+   "collider": null,
+   "texture": "vertex color + shared materials",
+   "animation": "wind, time of day",
+   "lod": "native sectors",
+   "source": "Tệp có sẵn trong game, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../data-1e88fce776-2.bin",
+   "type": "Environment / Architecture",
+   "bytes": 9193321,
+   "scale": 1,
+   "collider": null,
+   "texture": "vertex color + shared materials",
+   "animation": "wind, time of day",
+   "lod": "native sectors",
+   "source": "Tệp có sẵn trong game, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../terrain-4235cfeafa.bin",
+   "type": "Terrain",
+   "bytes": 8649445,
+   "scale": 1,
+   "collider": "height intervals",
+   "texture": null,
+   "animation": null,
+   "lod": null,
+   "source": "Tệp có sẵn trong game, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/2.webp",
+   "type": "VFX / interface",
+   "bytes": 59734,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/3.webp",
+   "type": "VFX / interface",
+   "bytes": 58226,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/4.webp",
+   "type": "VFX / interface",
+   "bytes": 62230,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/5.webp",
+   "type": "VFX / interface",
+   "bytes": 66742,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/6.webp",
+   "type": "VFX / interface",
+   "bytes": 64318,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/7.webp",
+   "type": "VFX / interface",
+   "bytes": 60526,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/j.webp",
+   "type": "VFX / interface",
+   "bytes": 57972,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/r.webp",
+   "type": "VFX / interface",
+   "bytes": 68320,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/space.webp",
+   "type": "VFX / interface",
+   "bytes": 57254,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/x.webp",
+   "type": "VFX / interface",
+   "bytes": 62368,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  },
+  {
+   "path": "../icons/z.webp",
+   "type": "VFX / interface",
+   "bytes": 59794,
+   "scale": 1,
+   "collider": null,
+   "texture": "WebP RGBA",
+   "animation": "linh-an.css / linh-an.js",
+   "lod": null,
+   "source": "Bộ biểu tượng tham chiếu của dự án, bản ffb1aef5",
+   "license": "Giữ nguyên quyền của bản gốc"
+  }
+ ],
+ "meshes": {
+  "court": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 529008,
+   "metres": [
+    14.83,
+    9.14,
+    11.21
+   ],
+   "triangles": 5736,
+   "materials": [
+    "stone",
+    "wood",
+    "gold",
+    "light",
+    "tile"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "court",
+    "courtFar"
+   ],
+   "collider": "hall, columns and roof",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "courtFar": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 73560,
+   "metres": [
+    14.49,
+    9.14,
+    10.91
+   ],
+   "triangles": 804,
+   "materials": [
+    "stone",
+    "wood",
+    "light",
+    "tile",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "court",
+    "courtFar"
+   ],
+   "collider": "hall, columns and roof",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "jade": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 529008,
+   "metres": [
+    14.83,
+    9.14,
+    11.21
+   ],
+   "triangles": 5736,
+   "materials": [
+    "stone",
+    "wood",
+    "gold",
+    "light",
+    "tile"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "jade",
+    "jadeFar"
+   ],
+   "collider": "hall, columns and roof",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "jadeFar": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 73560,
+   "metres": [
+    14.49,
+    9.14,
+    10.91
+   ],
+   "triangles": 804,
+   "materials": [
+    "stone",
+    "wood",
+    "light",
+    "tile",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "jade",
+    "jadeFar"
+   ],
+   "collider": "hall, columns and roof",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "inn": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 529008,
+   "metres": [
+    14.83,
+    9.14,
+    11.21
+   ],
+   "triangles": 5736,
+   "materials": [
+    "stone",
+    "wood",
+    "gold",
+    "light",
+    "tile"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "inn",
+    "innFar"
+   ],
+   "collider": "hall, columns and roof",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "innFar": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 73560,
+   "metres": [
+    14.49,
+    9.14,
+    10.91
+   ],
+   "triangles": 804,
+   "materials": [
+    "stone",
+    "wood",
+    "light",
+    "tile",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "inn",
+    "innFar"
+   ],
+   "collider": "hall, columns and roof",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "villa": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 529008,
+   "metres": [
+    14.83,
+    9.14,
+    11.21
+   ],
+   "triangles": 5736,
+   "materials": [
+    "stone",
+    "wood",
+    "gold",
+    "light",
+    "tile"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "villa",
+    "villaFar"
+   ],
+   "collider": "hall, columns and roof",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "villaFar": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 73560,
+   "metres": [
+    14.49,
+    9.14,
+    10.91
+   ],
+   "triangles": 804,
+   "materials": [
+    "stone",
+    "wood",
+    "light",
+    "tile",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "villa",
+    "villaFar"
+   ],
+   "collider": "hall, columns and roof",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "pavilion": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 469032,
+   "metres": [
+    14.83,
+    9.14,
+    11.21
+   ],
+   "triangles": 5148,
+   "materials": [
+    "stone",
+    "wood",
+    "gold",
+    "tile",
+    "light"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "pavilion",
+    "pavilionFar"
+   ],
+   "collider": "columns and roof",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "pavilionFar": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 57648,
+   "metres": [
+    14.49,
+    9.14,
+    10.91
+   ],
+   "triangles": 648,
+   "materials": [
+    "stone",
+    "wood",
+    "tile",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "pavilion",
+    "pavilionFar"
+   ],
+   "collider": "columns and roof",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "eave": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 313176,
+   "metres": [
+    14.65,
+    4.08,
+    10.61
+   ],
+   "triangles": 3620,
+   "materials": [
+    "tile",
+    "gold",
+    "wood",
+    "light"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "eave",
+    "eaveFar"
+   ],
+   "collider": null,
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "eaveFar": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 28680,
+   "metres": [
+    14.32,
+    3.77,
+    10.32
+   ],
+   "triangles": 364,
+   "materials": [
+    "tile",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "eave",
+    "eaveFar"
+   ],
+   "collider": null,
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "post": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 12240,
+   "metres": [
+    0.86,
+    5,
+    0.82
+   ],
+   "triangles": 120,
+   "materials": [
+    "wood",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "post"
+   ],
+   "collider": null,
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "doors": {
+   "path": "Architecture/dian.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Vân",
+   "bytes": 49368,
+   "metres": [
+    3,
+    4,
+    0.31
+   ],
+   "triangles": 484,
+   "materials": [
+    "wood",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "doors"
+   ],
+   "collider": null,
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "block": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 1224,
+   "metres": [
+    1,
+    1,
+    1
+   ],
+   "triangles": 12,
+   "materials": [
+    "stone"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "block"
+   ],
+   "collider": "box",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "timber": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 1224,
+   "metres": [
+    1,
+    1,
+    1
+   ],
+   "triangles": 12,
+   "materials": [
+    "wood"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "timber"
+   ],
+   "collider": "box",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "rail": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 22032,
+   "metres": [
+    8.44,
+    1.7,
+    0.38
+   ],
+   "triangles": 216,
+   "materials": [
+    "stone",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "rail",
+    "railFar"
+   ],
+   "collider": "box",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "railFar": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 9792,
+   "metres": [
+    8.29,
+    1.26,
+    0.29
+   ],
+   "triangles": 96,
+   "materials": [
+    "stone"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "rail",
+    "railFar"
+   ],
+   "collider": "box",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "wall": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 59160,
+   "metres": [
+    12.21,
+    16.15,
+    4.63
+   ],
+   "triangles": 580,
+   "materials": [
+    "stone",
+    "silk",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "wall",
+    "wallFar"
+   ],
+   "collider": "box",
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "wallFar": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 11016,
+   "metres": [
+    12.21,
+    16.15,
+    4.63
+   ],
+   "triangles": 108,
+   "materials": [
+    "stone"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "wall",
+    "wallFar"
+   ],
+   "collider": "box",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "stair": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 29376,
+   "metres": [
+    10,
+    5.04,
+    12.01
+   ],
+   "triangles": 288,
+   "materials": [
+    "stone"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "stair"
+   ],
+   "collider": "stairs",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lamp": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 21624,
+   "metres": [
+    1.56,
+    5.07,
+    1.35
+   ],
+   "triangles": 212,
+   "materials": [
+    "stone",
+    "wood",
+    "light",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lamp"
+   ],
+   "collider": "cylinder",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "urn": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 79488,
+   "metres": [
+    3.26,
+    2.72,
+    2.44
+   ],
+   "triangles": 808,
+   "materials": [
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "urn"
+   ],
+   "collider": "cylinder",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "arch": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 337656,
+   "metres": [
+    21.97,
+    18.1,
+    10.81
+   ],
+   "triangles": 3860,
+   "materials": [
+    "stone",
+    "silk",
+    "tile",
+    "gold",
+    "wood",
+    "light"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "arch",
+    "archFar"
+   ],
+   "collider": "arch",
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "archFar": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 53160,
+   "metres": [
+    21.66,
+    18.1,
+    10.54
+   ],
+   "triangles": 604,
+   "materials": [
+    "stone",
+    "silk",
+    "tile",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "arch",
+    "archFar"
+   ],
+   "collider": "arch",
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "span": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 120960,
+   "metres": [
+    40.2,
+    7.91,
+    8.31
+   ],
+   "triangles": 1728,
+   "materials": [
+    "stone",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "span",
+    "spanFar"
+   ],
+   "collider": "bridge",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "spanFar": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 78336,
+   "metres": [
+    40.2,
+    7.68,
+    8.28
+   ],
+   "triangles": 768,
+   "materials": [
+    "stone"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "span",
+    "spanFar"
+   ],
+   "collider": "bridge",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "ropeway": {
+   "path": "Architecture/gong.glb.gz",
+   "type": "Architecture",
+   "region": "Đại Tấn • Thiên Môn Quan • Thiên Vân",
+   "bytes": 132600,
+   "metres": [
+    40.15,
+    2.73,
+    4.04
+   ],
+   "triangles": 1300,
+   "materials": [
+    "wood",
+    "stone"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "ropeway"
+   ],
+   "collider": "bridge",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "yurt": {
+   "path": "Architecture/steppe.glb.gz",
+   "type": "Architecture",
+   "region": "Mộ Lan • chợ ven sông",
+   "bytes": 163200,
+   "metres": [
+    11.67,
+    8.04,
+    11.68
+   ],
+   "triangles": 1600,
+   "materials": [
+    "wood",
+    "stone",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "yurt",
+    "yurtFar"
+   ],
+   "collider": "cylinder",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "yurtFar": {
+   "path": "Architecture/steppe.glb.gz",
+   "type": "Architecture",
+   "region": "Mộ Lan • chợ ven sông",
+   "bytes": 61608,
+   "metres": [
+    10.92,
+    8.04,
+    10.64
+   ],
+   "triangles": 604,
+   "materials": [
+    "wood",
+    "stone",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "yurt",
+    "yurtFar"
+   ],
+   "collider": "cylinder",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "pennant": {
+   "path": "Architecture/steppe.glb.gz",
+   "type": "Architecture",
+   "region": "Mộ Lan • chợ ven sông",
+   "bytes": 11160,
+   "metres": [
+    5.28,
+    11.28,
+    0.48
+   ],
+   "triangles": 204,
+   "materials": [
+    "wood",
+    "gold",
+    "silk"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "pennant"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "watch": {
+   "path": "Architecture/steppe.glb.gz",
+   "type": "Architecture",
+   "region": "Mộ Lan • chợ ven sông",
+   "bytes": 332352,
+   "metres": [
+    7.97,
+    15.16,
+    7.91
+   ],
+   "triangles": 3808,
+   "materials": [
+    "wood",
+    "tile",
+    "gold",
+    "light"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "watch",
+    "watchFar"
+   ],
+   "collider": null,
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "watchFar": {
+   "path": "Architecture/steppe.glb.gz",
+   "type": "Architecture",
+   "region": "Mộ Lan • chợ ven sông",
+   "bytes": 47856,
+   "metres": [
+    7.59,
+    15.16,
+    7.57
+   ],
+   "triangles": 552,
+   "materials": [
+    "wood",
+    "tile",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "watch",
+    "watchFar"
+   ],
+   "collider": null,
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "totem": {
+   "path": "Architecture/steppe.glb.gz",
+   "type": "Architecture",
+   "region": "Mộ Lan • chợ ven sông",
+   "bytes": 44064,
+   "metres": [
+    5.22,
+    15.49,
+    4.72
+   ],
+   "triangles": 432,
+   "materials": [
+    "stone",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "totem"
+   ],
+   "collider": "cylinder",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "altar": {
+   "path": "Architecture/steppe.glb.gz",
+   "type": "Architecture",
+   "region": "Mộ Lan • chợ ven sông",
+   "bytes": 106080,
+   "metres": [
+    16.8,
+    2.4,
+    16.8
+   ],
+   "triangles": 1040,
+   "materials": [
+    "stone",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "altar"
+   ],
+   "collider": "stacked cylinders",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "skiff": {
+   "path": "Architecture/steppe.glb.gz",
+   "type": "Architecture",
+   "region": "Mộ Lan • chợ ven sông",
+   "bytes": 11088,
+   "metres": [
+    12,
+    2.75,
+    3.08
+   ],
+   "triangles": 208,
+   "materials": [
+    "wood",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "skiff"
+   ],
+   "collider": null,
+   "animation": "tide",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "coffer": {
+   "path": "Architecture/steppe.glb.gz",
+   "type": "Architecture",
+   "region": "Mộ Lan • chợ ven sông",
+   "bytes": 6120,
+   "metres": [
+    1.57,
+    1.24,
+    1.09
+   ],
+   "triangles": 60,
+   "materials": [
+    "wood",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "coffer"
+   ],
+   "collider": null,
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "wolf": {
+   "path": "Characters/fauna.glb.gz",
+   "type": "Characters",
+   "region": "Mộ Lan • Linh Thú",
+   "bytes": 31680,
+   "metres": [
+    0.66,
+    1.73,
+    2.45
+   ],
+   "triangles": 568,
+   "materials": [
+    "hide",
+    "stone",
+    "light"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "wolf"
+   ],
+   "collider": null,
+   "animation": "actor path",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "stag": {
+   "path": "Characters/fauna.glb.gz",
+   "type": "Characters",
+   "region": "Mộ Lan • Linh Thú",
+   "bytes": 38208,
+   "metres": [
+    1.23,
+    2.54,
+    2.45
+   ],
+   "triangles": 632,
+   "materials": [
+    "hide",
+    "stone",
+    "light"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "stag"
+   ],
+   "collider": null,
+   "animation": "actor path",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "idol": {
+   "path": "Characters/fauna.glb.gz",
+   "type": "Characters",
+   "region": "Mộ Lan • Linh Thú",
+   "bytes": 61464,
+   "metres": [
+    2.68,
+    3.72,
+    2.51
+   ],
+   "triangles": 860,
+   "materials": [
+    "hide",
+    "stone",
+    "light",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "idol"
+   ],
+   "collider": "cylinder",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "rock": {
+   "path": "Terrain/mount.glb.gz",
+   "type": "Terrain",
+   "region": "Đông Lĩnh • Thiên Vân",
+   "bytes": 4416,
+   "metres": [
+    1.88,
+    1.37,
+    1.92
+   ],
+   "triangles": 120,
+   "materials": [
+    "stone"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "rock"
+   ],
+   "collider": null,
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "isle": {
+   "path": "Terrain/mount.glb.gz",
+   "type": "Terrain",
+   "region": "Đông Lĩnh • Thiên Vân",
+   "bytes": 44112,
+   "metres": [
+    2.13,
+    1,
+    2.15
+   ],
+   "triangles": 1120,
+   "materials": [
+    "stone"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "isle",
+    "isleFar"
+   ],
+   "collider": "floating plateau",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "isleFar": {
+   "path": "Terrain/mount.glb.gz",
+   "type": "Terrain",
+   "region": "Đông Lĩnh • Thiên Vân",
+   "bytes": 17880,
+   "metres": [
+    2.13,
+    1,
+    2.13
+   ],
+   "triangles": 292,
+   "materials": [
+    "stone"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "isle",
+    "isleFar"
+   ],
+   "collider": "floating plateau",
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "crystal": {
+   "path": "Terrain/mount.glb.gz",
+   "type": "Terrain",
+   "region": "Đông Lĩnh • Thiên Vân",
+   "bytes": 20400,
+   "metres": [
+    2.25,
+    3.68,
+    2.25
+   ],
+   "triangles": 200,
+   "materials": [
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "crystal"
+   ],
+   "collider": null,
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "pond": {
+   "path": "Terrain/mount.glb.gz",
+   "type": "Terrain",
+   "region": "Đông Lĩnh • Thiên Vân",
+   "bytes": 204,
+   "metres": [
+    1,
+    0,
+    1
+   ],
+   "triangles": 2,
+   "materials": [
+    "lake"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "pond"
+   ],
+   "collider": null,
+   "animation": "flow",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "cascade": {
+   "path": "Terrain/mount.glb.gz",
+   "type": "Terrain",
+   "region": "Đông Lĩnh • Thiên Vân",
+   "bytes": 8712,
+   "metres": [
+    1,
+    1,
+    0.2
+   ],
+   "triangles": 252,
+   "materials": [
+    "cascade"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "cascade"
+   ],
+   "collider": null,
+   "animation": "flow",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "cloud": {
+   "path": "Terrain/mount.glb.gz",
+   "type": "Terrain",
+   "region": "Đông Lĩnh • Thiên Vân",
+   "bytes": 204,
+   "metres": [
+    1,
+    0,
+    1
+   ],
+   "triangles": 2,
+   "materials": [
+    "mist"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "cloud"
+   ],
+   "collider": null,
+   "animation": "drift",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "shade": {
+   "path": "Terrain/mount.glb.gz",
+   "type": "Terrain",
+   "region": "Đông Lĩnh • Thiên Vân",
+   "bytes": 204,
+   "metres": [
+    1,
+    0,
+    1
+   ],
+   "triangles": 2,
+   "materials": [
+    "shade"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "shade"
+   ],
+   "collider": null,
+   "animation": null,
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "pine": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 384192,
+   "metres": [
+    12.29,
+    11.31,
+    10.4
+   ],
+   "triangles": 5088,
+   "materials": [
+    "wood",
+    "leaves"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "pine",
+    "pineFar"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "pineFar": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 16056,
+   "metres": [
+    8.59,
+    10.06,
+    6.45
+   ],
+   "triangles": 276,
+   "materials": [
+    "wood",
+    "leaves"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "pine",
+    "pineFar"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "bloom": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 488088,
+   "metres": [
+    12.26,
+    8.95,
+    10.19
+   ],
+   "triangles": 7428,
+   "materials": [
+    "wood",
+    "leaves"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "bloom",
+    "bloomFar"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "bloomFar": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 16056,
+   "metres": [
+    8.59,
+    8.24,
+    6.45
+   ],
+   "triangles": 276,
+   "materials": [
+    "wood",
+    "leaves"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "bloom",
+    "bloomFar"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "bamboo": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 248064,
+   "metres": [
+    5.79,
+    11.84,
+    6.31
+   ],
+   "triangles": 2432,
+   "materials": [
+    "wood",
+    "leaves"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "bamboo",
+    "bambooFar"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "bambooFar": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 21264,
+   "metres": [
+    3.83,
+    11.01,
+    5.1
+   ],
+   "triangles": 344,
+   "materials": [
+    "wood",
+    "leaves"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "bamboo",
+    "bambooFar"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "willow": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 479664,
+   "metres": [
+    11.95,
+    9.43,
+    10.49
+   ],
+   "triangles": 6024,
+   "materials": [
+    "wood",
+    "leaves"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "willow",
+    "willowFar"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "willowFar": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 16056,
+   "metres": [
+    8.27,
+    8.55,
+    7.05
+   ],
+   "triangles": 276,
+   "materials": [
+    "wood",
+    "leaves"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "willow",
+    "willowFar"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "tuft": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 6120,
+   "metres": [
+    1.79,
+    0.59,
+    1.61
+   ],
+   "triangles": 60,
+   "materials": [
+    "grass"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "tuft"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "herb": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 14112,
+   "metres": [
+    1.86,
+    0.63,
+    1.96
+   ],
+   "triangles": 240,
+   "materials": [
+    "grass"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "herb"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "wild": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 14112,
+   "metres": [
+    2.05,
+    0.63,
+    1.78
+   ],
+   "triangles": 240,
+   "materials": [
+    "grass"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "wild"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "waterlily": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 44028,
+   "metres": [
+    1.85,
+    0.98,
+    1.62
+   ],
+   "triangles": 1018,
+   "materials": [
+    "leaves",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "waterlily"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "creeper": {
+   "path": "Vegetation/forest.glb.gz",
+   "type": "Vegetation",
+   "region": "Toàn tuyến",
+   "bytes": 57120,
+   "metres": [
+    2.26,
+    2.91,
+    0.56
+   ],
+   "triangles": 560,
+   "materials": [
+    "leaves"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "creeper"
+   ],
+   "collider": null,
+   "animation": "wind",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHo": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 67464,
+   "metres": [
+    0.81,
+    0.94,
+    1.81
+   ],
+   "triangles": 1084,
+   "materials": [
+    "hide",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHo",
+    "lingHoFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 35448,
+   "metres": [
+    0.81,
+    0.89,
+    1.81
+   ],
+   "triangles": 468,
+   "materials": [
+    "hide",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHo",
+    "lingHoFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoFace": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 114468,
+   "metres": [
+    0.94,
+    0.59,
+    0.64
+   ],
+   "triangles": 2646,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoFace",
+    "lingHoFaceFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoFaceFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 31848,
+   "metres": [
+    0.68,
+    0.59,
+    0.63
+   ],
+   "triangles": 604,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoFace",
+    "lingHoFaceFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoArm": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 10884,
+   "metres": [
+    0.32,
+    0.67,
+    0.39
+   ],
+   "triangles": 254,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoArm",
+    "lingHoArmFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoArmFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 4704,
+   "metres": [
+    0.31,
+    0.67,
+    0.39
+   ],
+   "triangles": 80,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoArm",
+    "lingHoArmFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoFoot": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 15168,
+   "metres": [
+    0.19,
+    0.51,
+    0.33
+   ],
+   "triangles": 296,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoFoot",
+    "lingHoFootFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoFootFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 5316,
+   "metres": [
+    0.18,
+    0.51,
+    0.27
+   ],
+   "triangles": 86,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoFoot",
+    "lingHoFootFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoTail": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 9792,
+   "metres": [
+    0.1,
+    0.57,
+    1.07
+   ],
+   "triangles": 96,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoTail",
+    "lingHoTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoTailFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 9792,
+   "metres": [
+    0.1,
+    0.57,
+    1.07
+   ],
+   "triangles": 96,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoTail",
+    "lingHoTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLan": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 337896,
+   "metres": [
+    1.06,
+    1.43,
+    2.01
+   ],
+   "triangles": 8980,
+   "materials": [
+    "hide",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLan",
+    "lingLanFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLanFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 30672,
+   "metres": [
+    1.05,
+    1.39,
+    2.01
+   ],
+   "triangles": 424,
+   "materials": [
+    "hide",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLan",
+    "lingLanFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLanFace": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 101676,
+   "metres": [
+    0.82,
+    1.09,
+    1.03
+   ],
+   "triangles": 2226,
+   "materials": [
+    "hide",
+    "crystal",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLanFace",
+    "lingLanFaceFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLanFaceFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 37944,
+   "metres": [
+    0.82,
+    1.09,
+    1.03
+   ],
+   "triangles": 596,
+   "materials": [
+    "hide",
+    "crystal",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLanFace",
+    "lingLanFaceFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLanArm": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 9456,
+   "metres": [
+    0.3,
+    0.67,
+    0.39
+   ],
+   "triangles": 240,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLanArm",
+    "lingLanArmFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLanArmFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 3888,
+   "metres": [
+    0.29,
+    0.67,
+    0.39
+   ],
+   "triangles": 72,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLanArm",
+    "lingLanArmFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLanFoot": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 10884,
+   "metres": [
+    0.19,
+    0.51,
+    0.27
+   ],
+   "triangles": 254,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLanFoot",
+    "lingLanFootFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLanFootFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 5316,
+   "metres": [
+    0.18,
+    0.51,
+    0.27
+   ],
+   "triangles": 86,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLanFoot",
+    "lingLanFootFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLanTail": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 9792,
+   "metres": [
+    0.3,
+    0.72,
+    1.09
+   ],
+   "triangles": 96,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLanTail",
+    "lingLanTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLanTailFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 9792,
+   "metres": [
+    0.3,
+    0.72,
+    1.09
+   ],
+   "triangles": 96,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLanTail",
+    "lingLanTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoLy": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 44616,
+   "metres": [
+    1.06,
+    0.94,
+    1.81
+   ],
+   "triangles": 860,
+   "materials": [
+    "hide",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoLy",
+    "lingHoLyFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoLyFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 22392,
+   "metres": [
+    1.05,
+    0.89,
+    1.81
+   ],
+   "triangles": 340,
+   "materials": [
+    "hide",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoLy",
+    "lingHoLyFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoLyFace": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 87396,
+   "metres": [
+    0.82,
+    0.76,
+    0.68
+   ],
+   "triangles": 2086,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoLyFace",
+    "lingHoLyFaceFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoLyFaceFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 27336,
+   "metres": [
+    0.82,
+    0.76,
+    0.68
+   ],
+   "triangles": 492,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoLyFace",
+    "lingHoLyFaceFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoLyArm": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 9456,
+   "metres": [
+    0.3,
+    0.67,
+    0.39
+   ],
+   "triangles": 240,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoLyArm",
+    "lingHoLyArmFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoLyArmFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 3888,
+   "metres": [
+    0.29,
+    0.67,
+    0.39
+   ],
+   "triangles": 72,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoLyArm",
+    "lingHoLyArmFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoLyFoot": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 15168,
+   "metres": [
+    0.19,
+    0.51,
+    0.33
+   ],
+   "triangles": 296,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoLyFoot",
+    "lingHoLyFootFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoLyFootFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 5316,
+   "metres": [
+    0.18,
+    0.51,
+    0.27
+   ],
+   "triangles": 86,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoLyFoot",
+    "lingHoLyFootFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoLyTail": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 6768,
+   "metres": [
+    0.37,
+    0.67,
+    1.4
+   ],
+   "triangles": 168,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoLyTail",
+    "lingHoLyTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHoLyTailFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 3120,
+   "metres": [
+    0.37,
+    0.65,
+    1.4
+   ],
+   "triangles": 72,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHoLyTail",
+    "lingHoLyTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingMa": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 39096,
+   "metres": [
+    0.81,
+    1.43,
+    2.01
+   ],
+   "triangles": 748,
+   "materials": [
+    "hide",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingMa",
+    "lingMaFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingMaFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 20880,
+   "metres": [
+    0.81,
+    1.39,
+    2.01
+   ],
+   "triangles": 328,
+   "materials": [
+    "hide",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingMa",
+    "lingMaFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingMaFace": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 75972,
+   "metres": [
+    0.55,
+    0.65,
+    0.76
+   ],
+   "triangles": 1974,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingMaFace",
+    "lingMaFaceFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingMaFaceFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 20808,
+   "metres": [
+    0.55,
+    0.65,
+    0.76
+   ],
+   "triangles": 428,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingMaFace",
+    "lingMaFaceFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingMaArm": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 9456,
+   "metres": [
+    0.3,
+    0.67,
+    0.39
+   ],
+   "triangles": 240,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingMaArm",
+    "lingMaArmFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingMaArmFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 3888,
+   "metres": [
+    0.29,
+    0.67,
+    0.39
+   ],
+   "triangles": 72,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingMaArm",
+    "lingMaArmFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingMaFoot": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 10884,
+   "metres": [
+    0.19,
+    0.51,
+    0.27
+   ],
+   "triangles": 254,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingMaFoot",
+    "lingMaFootFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingMaFootFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 5316,
+   "metres": [
+    0.18,
+    0.51,
+    0.27
+   ],
+   "triangles": 86,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingMaFoot",
+    "lingMaFootFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingMaTail": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 9792,
+   "metres": [
+    0.3,
+    0.72,
+    1.09
+   ],
+   "triangles": 96,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingMaTail",
+    "lingMaTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingMaTailFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 9792,
+   "metres": [
+    0.3,
+    0.72,
+    1.09
+   ],
+   "triangles": 96,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingMaTail",
+    "lingMaTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLang": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 96024,
+   "metres": [
+    1.02,
+    1.05,
+    1.81
+   ],
+   "triangles": 1364,
+   "materials": [
+    "hide",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLang",
+    "lingLangFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLangFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 51768,
+   "metres": [
+    1.02,
+    1.01,
+    1.81
+   ],
+   "triangles": 628,
+   "materials": [
+    "hide",
+    "gold",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLang",
+    "lingLangFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLangFace": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 98820,
+   "metres": [
+    0.86,
+    0.78,
+    0.72
+   ],
+   "triangles": 2198,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLangFace",
+    "lingLangFaceFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLangFaceFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 33864,
+   "metres": [
+    0.86,
+    0.78,
+    0.72
+   ],
+   "triangles": 556,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLangFace",
+    "lingLangFaceFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLangArm": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 9456,
+   "metres": [
+    0.3,
+    0.67,
+    0.39
+   ],
+   "triangles": 240,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLangArm",
+    "lingLangArmFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLangArmFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 3888,
+   "metres": [
+    0.29,
+    0.67,
+    0.39
+   ],
+   "triangles": 72,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLangArm",
+    "lingLangArmFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLangFoot": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 15168,
+   "metres": [
+    0.19,
+    0.51,
+    0.33
+   ],
+   "triangles": 296,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLangFoot",
+    "lingLangFootFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLangFootFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 5316,
+   "metres": [
+    0.18,
+    0.51,
+    0.27
+   ],
+   "triangles": 86,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLangFoot",
+    "lingLangFootFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLangTail": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 12840,
+   "metres": [
+    0.32,
+    0.65,
+    1.52
+   ],
+   "triangles": 196,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLangTail",
+    "lingLangTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingLangTailFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 6864,
+   "metres": [
+    0.32,
+    0.64,
+    1.51
+   ],
+   "triangles": 96,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingLangTail",
+    "lingLangTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHac": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 6312,
+   "metres": [
+    0.45,
+    0.46,
+    1.79
+   ],
+   "triangles": 132,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHac",
+    "lingHacFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHacFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 4008,
+   "metres": [
+    0.45,
+    0.41,
+    1.79
+   ],
+   "triangles": 68,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHac",
+    "lingHacFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHacNeck": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 37884,
+   "metres": [
+    0.24,
+    0.77,
+    1.12
+   ],
+   "triangles": 1050,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHacNeck",
+    "lingHacNeckFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHacNeckFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 12216,
+   "metres": [
+    0.24,
+    0.75,
+    1.12
+   ],
+   "triangles": 292,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHacNeck",
+    "lingHacNeckFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHacWing": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 42096,
+   "metres": [
+    0.96,
+    0.25,
+    1.15
+   ],
+   "triangles": 560,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHacWing",
+    "lingHacWingFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHacWingFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 10824,
+   "metres": [
+    0.92,
+    0.24,
+    1.15
+   ],
+   "triangles": 140,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHacWing",
+    "lingHacWingFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHacTip": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 34272,
+   "metres": [
+    1.29,
+    0.45,
+    1.22
+   ],
+   "triangles": 336,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHacTip",
+    "lingHacTipFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHacTipFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 13464,
+   "metres": [
+    1.33,
+    0.5,
+    1.25
+   ],
+   "triangles": 132,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHacTip",
+    "lingHacTipFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHacTail": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 3384,
+   "metres": [
+    0.17,
+    0.23,
+    0.49
+   ],
+   "triangles": 84,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHacTail",
+    "lingHacTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingHacTailFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 1560,
+   "metres": [
+    0.17,
+    0.23,
+    0.49
+   ],
+   "triangles": 36,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingHacTail",
+    "lingHacTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingTuoc": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 6312,
+   "metres": [
+    0.45,
+    0.46,
+    1.79
+   ],
+   "triangles": 132,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingTuoc",
+    "lingTuocFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingTuocFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 4008,
+   "metres": [
+    0.45,
+    0.41,
+    1.79
+   ],
+   "triangles": 68,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingTuoc",
+    "lingTuocFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingTuocNeck": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 40740,
+   "metres": [
+    0.24,
+    0.87,
+    1.12
+   ],
+   "triangles": 1078,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingTuocNeck",
+    "lingTuocNeckFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingTuocNeckFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 13848,
+   "metres": [
+    0.24,
+    0.86,
+    1.12
+   ],
+   "triangles": 308,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingTuocNeck",
+    "lingTuocNeckFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingTuocWing": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 42096,
+   "metres": [
+    0.96,
+    0.25,
+    1.15
+   ],
+   "triangles": 560,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingTuocWing",
+    "lingTuocWingFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingTuocWingFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 10824,
+   "metres": [
+    0.92,
+    0.24,
+    1.15
+   ],
+   "triangles": 140,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingTuocWing",
+    "lingTuocWingFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingTuocTip": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 34272,
+   "metres": [
+    1.29,
+    0.45,
+    1.22
+   ],
+   "triangles": 336,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingTuocTip",
+    "lingTuocTipFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingTuocTipFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 13464,
+   "metres": [
+    1.33,
+    0.5,
+    1.25
+   ],
+   "triangles": 132,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingTuocTip",
+    "lingTuocTipFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingTuocTail": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 19032,
+   "metres": [
+    0.17,
+    0.29,
+    2.12
+   ],
+   "triangles": 532,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingTuocTail",
+    "lingTuocTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingTuocTailFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 6072,
+   "metres": [
+    0.17,
+    0.28,
+    2.12
+   ],
+   "triangles": 148,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingTuocTail",
+    "lingTuocTailFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingQuy": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 292404,
+   "metres": [
+    1.69,
+    1.42,
+    2.28
+   ],
+   "triangles": 8022,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingQuy",
+    "lingQuyFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingQuyFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 89568,
+   "metres": [
+    1.68,
+    1.42,
+    2.28
+   ],
+   "triangles": 2064,
+   "materials": [
+    "hide",
+    "gold"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingQuy",
+    "lingQuyFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingQuyHead": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 22776,
+   "metres": [
+    0.77,
+    0.76,
+    1.02
+   ],
+   "triangles": 588,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingQuyHead",
+    "lingQuyHeadFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingQuyHeadFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 8112,
+   "metres": [
+    0.77,
+    0.74,
+    1.02
+   ],
+   "triangles": 176,
+   "materials": [
+    "hide",
+    "crystal"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingQuyHead",
+    "lingQuyHeadFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingQuyFin": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 3384,
+   "metres": [
+    0.78,
+    0.41,
+    0.81
+   ],
+   "triangles": 84,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingQuyFin",
+    "lingQuyFinFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingQuyFinFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 1560,
+   "metres": [
+    0.78,
+    0.41,
+    0.81
+   ],
+   "triangles": 36,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingQuyFin",
+    "lingQuyFinFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingQuySnake": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 1836,
+   "metres": [
+    0.13,
+    0.14,
+    0.2
+   ],
+   "triangles": 18,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingQuySnake",
+    "lingQuySnakeFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  },
+  "lingQuySnakeFar": {
+   "path": "Creatures/guardians.glb.gz",
+   "type": "Creatures",
+   "region": "Linh thú",
+   "bytes": 1836,
+   "metres": [
+    0.13,
+    0.14,
+    0.2
+   ],
+   "triangles": 18,
+   "materials": [
+    "hide"
+   ],
+   "scale": 1,
+   "axes": "x y z (glTF), metres",
+   "lod": [
+    "lingQuySnake",
+    "lingQuySnakeFar"
+   ],
+   "collider": null,
+   "animation": "procedural rigid joint",
+   "texture": "COLOR_0 + _SURFACE",
+   "source": "Lạc Vân Tông 3D · mô hình gốc của dự án",
+   "license": "Quyền thuộc dự án. Không gán giấy phép CC0 cho mô hình."
+  }
+ }
+}

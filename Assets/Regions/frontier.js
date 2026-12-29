@@ -44,7 +44,7 @@ const Frontier=(()=>{
  function draw(eye,fx,aspect,tone){
    if(!loaded||eye[0]<170)return;
    const q=chosenQuality,w=weather(),wet=climate()[0];
-   EastView.draw(eye,fx,aspect,tone,{q,wet,clouds:(opt.clouds??1)*(.67+.26*wet),water:opt.water??1,storm:w===4?max(0,cos(clock*1.1))**95:0,sun:sun(),gust:climate()[2]*strength,grade:opt.grade??1,shadow:opt.shadow??(q!==0),grass:opt.grass??[.15,.55,1,1.55][q],distance:[470,652,826,1070][q]*(opt.distance??1)*max(.78,landZoom)})
+   EastView.draw(eye,fx,aspect,tone,{q,wet,clouds:(opt.clouds??1)*(.67+.26*wet),water:opt.water??1,storm:w===4?max(0,cos(clock*1.1))**95:0,sun:sun(),gust:climate()[2]*strength,grade:opt.grade??1,shadow:opt.shadow??(q!==0),grass:opt.grass??[.15,.55,1,1.55][q],distance:[391,652,826,1070][q]*(opt.distance??1)*max(.78,landZoom)})
  }
  const tags=['dong-linh','bien-canh','mo-lan','thanh-dien','thien-mon','ngoai-thanh','hoang-thanh','dai-tan','thien-van','bi-canh','linh-thu','vo-danh'];
  function setPosition(x,y,z,tilt){
@@ -157,8 +157,9 @@ const Frontier=(()=>{
    if(dirty)save()
  }
  let retry=0,lastEast=0;
- function animals(x,y,queue){
+ function animals(x,y,queue,eyeHeight){
    for(const a of actors){
+      if(a.type==='boss'&&Familiars.stats.ready&&hypot(a.x-x,a.y-y,a.z-eyeHeight)<=217)continue;
       if(a.model==='person'||gone(a.id)||hypot(a.x-x,a.y-y)>257)continue;
       const b=clock*.37+a.x,u=a.x+(a.walk?7*cos(b):0),v=a.y+(a.walk?7*sin(b):0),z=a.walk?height(u,v):a.z,s=a.size;
       queue(a.model,u,v,z+.035*sin(b*19),s,a.walk?b:Math.atan2(a.x-hero.p[0],hero.p[1]-a.y),s,s*(1+.017*sin(b*7)))
@@ -191,9 +192,9 @@ const Frontier=(()=>{
        if(!visible([...p,1,1,2],0,false))continue;
        const size=.24+.158*(1+sin(j*7));
        const root=compose(at(p),RZ(.19*cos(.5*t+j)),sc(size));
-       for(let i=0;i<6;i++)instance('bud',compose(root,RZ(i*1.047),RX(-1.26),sc(1.819,1,1)),[.176,.521,.312],.93,3);
+       for(let i=0;i<6;i++)instance('windLeaf',compose(root,RZ(i*1.047),RX(-1.26),sc(1.819,1,1)),[.176,.521,.312],.93,3);
        const tip=place(root,0,0,.289);
-       for(let i=0;i<9;i++)instance('bud',compose(root,at([0,0,.29]),RZ(i*2.4),RX(-.896+i*.1),sc(.74)),i>5?[1,.97,.79]:[1,.471,.625],.91,3);
+       for(let i=0;i<9;i++)instance('windLeaf',compose(root,at([0,0,.29]),RZ(i*2.4),RX(-.896+i*.1),sc(.74)),i>5?[1,.97,.79]:[1,.471,.625],.91,3);
        glow(tip,.219,[1,.79,.256],.41+.16*sin(t+j));
        if(j%3===1)rune('ring',p,X,Y,.5+(t*.46+j*.72)%1,t*.17,Mint,.167*level);
      }
@@ -202,7 +203,7 @@ const Frontier=(()=>{
      for(let j=0;j<9*q*level;j++){
         let a=j*2.39+t*.113,k=(t*.115+.618*j)%1;
         const p=[cos(a)*18+6*sin(k*4),y< -157?-278+13*sin(a*2):-60+18*sin(a*1.84),(y< -157?-51:4.3)+10*(1-k)];
-        instance('bud',compose(at(p),RZ(a+t*1.94),RX(t+j),sc(.135)),j%2?[1,.596,.654]:[1,.784,.386],.84*sin(k*3.14),3)
+        instance('windLeaf',compose(at(p),RZ(a+t*1.94),RX(t+j),sc(.135)),j%2?[1,.596,.654]:[1,.784,.386],.84*sin(k*3.14),3)
      }
    }
  }
@@ -217,7 +218,7 @@ const Frontier=(()=>{
         if(rain)beam(p,add(p,[.18*gust,.05,-1.2],1),.018,W,.28);
         else if(w!==6&&chosenQuality>0&&j%3===0&&(idx===7||idx===8||w===5)){
            const pink=idx===7||idx===8;
-           instance('bud',compose(at(p),RZ(a+t*gust),RX(1.93*sin(t+a)),sc(pink?.134:.19)),pink?[1,.65,.74]:[.69,.69,.256],.84,3)
+           instance('windLeaf',compose(at(p),RZ(a+t*gust),RX(1.93*sin(t+a)),sc(pink?.134:.19)),pink?[1,.65,.74]:[.69,.69,.256],.84,3)
         }else glow(p,.09,idx===7?[1,.52,.58]:w===6?W:night>.65?[.98,1,.51]:Gold,.69,true)
       }
    }

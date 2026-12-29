@@ -50,3 +50,9 @@
 #explore canvas{display:block;pointer-events:auto}
 #eastPrompt{white-space:normal}
 @media(max-width:520px){#here{display:block;max-width:139px;line-height:1.28;letter-spacing:.1px}#explore .sheet{min-height:90px}#explore #geo{font-size:11px}}
+#suggest{margin:6px 0;color:#c8dfc9;font:13px/1.3 system-ui,sans-serif}
+#fine label{min-width:0}
+#fine select{width:100%;min-width:0;font-size:13px;padding:7px}
+#fine #linh-thu{color:#ffe6a0;border-color:#cba963;background:#203d41}
+#fine select:focus-visible{outline:2px solid #f6db99;outline-offset:1px}
+#fine select option{color:#fff4cc;background:#122c32}

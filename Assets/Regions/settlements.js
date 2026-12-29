@@ -187,6 +187,12 @@ const Provinces=(()=>{
      put('rock',x+.78*r*cos(a),y+.78*r*sin(a),z-h*.22,r*.241,a,r*.215,h*.206);
      if(j%2===0)put('pine',x+.79*r*cos(a),y+.79*r*sin(a),z,1.36*v)
    }
+   for(let j=0;j<9;j++){
+     const angle=2.4*j;
+     if(sin(angle)>0)continue;
+     const side=cos(angle);
+     put('creeper',x+r*.94*side,y+r*.973*sin(angle),z+.03,r*.063,angle+1.571)
+   }
    if(id)hall(id,x,y,z,size,2);
    for(let j=0;j<5;j++){
      const a=(j*.92+.12)*PI;
@@ -217,6 +223,10 @@ const Provinces=(()=>{
    put('willow',x+41,y+4,z,1.14);
    peak(x+23,y+26,z+38,16,46,'pavilion');
    put('cascade',x+23,y+10,z+.15,18,0,1,38);
+   for(let s of [-1,1])for(let j=0;j<5;j++){
+      const r=2.5+.85*sin(j*5.67);
+      put('rock',x+23+s*(10+2*sin(j)),y+9+cos(j),z+4*j-2,r,j,r*1.123,7.65+1.94*j)
+   }
    for(let j=0;j<5;j++)put('crystal',x+18+4*cos(j),y+3*sin(j),z+.27,1.93);
    for(let s of [-1,1]){
      peak(x+s*105-15,y+25,a,32,86,'jade',1.52);

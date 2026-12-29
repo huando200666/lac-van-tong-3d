@@ -16,10 +16,10 @@ export function sculpt({asset,grid,tube,oval,cord,loop,save,low}){
  }
  const species=[
    ['Ho','efe7d7','343040','65eaef'],['Lan','248881','11354a','ffc656'],
-   ['HoLy','fff0d2','ac512c','ff89a4'],['Ma','ae623d','412320','f2c994']
+   ['HoLy','fff0d2','ac512c','ff89a4'],['Ma','ae623d','412320','f2c994'],['Lang','405369','162639','ffb048']
  ];
  for(const [id,coat,dark,light] of species){
-   const elk=id==='Lan',fox=id==='HoLy',tiger=id==='Ho',hoof=elk||id==='Ma';
+   const elk=id==='Lan',wolf=id==='Lang',fox=id==='HoLy',tiger=id==='Ho',hoof=elk||id==='Ma';
    part(id,()=>{
      loft([[-.94,0,.04,.04],[-.82,.04,.29,.3],[-.6,.06,.37,.38],[-.26,.0,.34,.32],[.08,-.017,.36,.34],[.42,.02,.4,.411],[.64,.084,.34,.355],[.79,.1,.05,.03]],coat);
      if(hoof){
@@ -27,6 +27,10 @@ export function sculpt({asset,grid,tube,oval,cord,loop,save,low}){
        for(let j=0;j<10;j++)spike([0,.18+.063*j,.413+.059*j],[.046*cos(j),-.21+.071*j,.44+.062*j],.108,elk?brass:dark);
      }else o(0,.54,.205,.31,.34,.35,coat);
      for(const s of sides){
+       if(wolf)for(let j=0;j<12;j++){
+         spike([s*.198,.144+j*.044,.222-j*.012],[s*(.397+.109*sin(j*.76)),-.238+j*.053,.58-j*.078],.143,j%3?dark:'778898');
+         spike([s*.095,.26+j*.032,.26],[s*.175,-.29+j*.041,.671-j*.024],.099,j%3?coat:'8b9da7')
+       }
        if(tiger)for(let j=0;j<7;j++){
           let y=-.66+j*.202;
           spike([s*.07,y,.358+.046*cos(6*y)],[s*.379,y-.136,-.046+.09*sin(j)],.068,dark);
@@ -41,7 +45,7 @@ export function sculpt({asset,grid,tube,oval,cord,loop,save,low}){
      o(0,.719,-.22,.077,.045,.096,light,12);
    });
    part(id+'Face',()=>{
-     const muzzle=hoof?.42:fox?.34:.286;
+     const muzzle=hoof?.42:wolf?.379:fox?.34:.286;
      o(0,.028,.007,.272,.25,.268,coat);
      loft([[.065,-.063,.21,.177],[.178,-.085,.197,.154],[muzzle+.074,-.132,hoof?.14:.108,.092],[muzzle+.115,-.116,.03,.042]],hoof?coat:pearl);
      o(0,muzzle+.081,-.098,.081,.045,.053,ink);
@@ -65,6 +69,11 @@ export function sculpt({asset,grid,tube,oval,cord,loop,save,low}){
            cord([[s*.107,.01,.18],[s*.188,-.166,.474],[s*.282,-.345,.56]],.052,brass,3,7);
            for(let j=0;j<3;j++)spike([s*(.15+.066*j),-.136-.114*j,.43+.065*j],[s*(.265+.063*j),-.126-.178*j,.69+.06*j],.041,brass)
         }
+        if(wolf){
+          spike([s*.173,.07,.19],[s*.24,-.15,.491],.129,dark);
+          spike([s*.104,.314,-.11],[s*.117,.355,-.243],.037,pearl);
+          for(let k=0;k<6;k++)spike([s*.134,.073,-.037*k],[s*.43,-.098,.175-.091*k],.094,k%2?'8899ad':dark)
+        }
         if(fox||elk)for(let j=0;j<4;j++)spike([s*.168,.034,-.03*j],[s*.41,-.11,.176-j*.15],.081,pearl);
      }
      spike([0,.167,.225],[0,.281,.068],.057,elk||fox?brass:dark)
@@ -81,7 +90,10 @@ export function sculpt({asset,grid,tube,oval,cord,loop,save,low}){
       if(!hoof&&!low())for(let j=-1;j<2;j++)spike([.053*j,.13,-.412],[.061*j,.238,-.465],.02,brass)
    });
    part(id+'Tail',()=>{
-      if(fox){
+      if(wolf){
+        loft([[-1.49,-.23,.008,.008],[-1.25,-.36,.112,.126],[-.88,-.271,.162,.197],[-.46,-.083,.151,.198],[0,.015,.044,.078]],dark);
+        for(let j=0;j<6;j++)spike([0,-.15*j,-.03*j],[.086*cos(5*j),-.15*j-.498,.164-.037*j],.082,coat)
+      }else if(fox){
         loft([[-1.4,.53,.003,.003],[-1.23,.286,.086,.09],[-.988,.171,.177,.143],[-.74,.102,.174,.179]],pearl);
         loft([[-.955,.157,.161,.149],[-.671,.076,.187,.183],[-.424,0,.139,.137],[0,0,.038,.05]],'e59050')
       }else{

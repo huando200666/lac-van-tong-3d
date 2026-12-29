@@ -1642,6 +1642,164 @@
    "hide"
   ]
  },
+ "lingLang": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 96024,
+  "metres": [
+   1.02,
+   1.05,
+   1.81
+  ],
+  "triangles": 1364,
+  "materials": [
+   "hide",
+   "gold",
+   "crystal"
+  ]
+ },
+ "lingLangFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 51768,
+  "metres": [
+   1.02,
+   1.01,
+   1.81
+  ],
+  "triangles": 628,
+  "materials": [
+   "hide",
+   "gold",
+   "crystal"
+  ]
+ },
+ "lingLangFace": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 98820,
+  "metres": [
+   0.86,
+   0.78,
+   0.72
+  ],
+  "triangles": 2198,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingLangFaceFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 33864,
+  "metres": [
+   0.86,
+   0.78,
+   0.72
+  ],
+  "triangles": 556,
+  "materials": [
+   "hide",
+   "crystal"
+  ]
+ },
+ "lingLangArm": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 9456,
+  "metres": [
+   0.3,
+   0.67,
+   0.39
+  ],
+  "triangles": 240,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingLangArmFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 3888,
+  "metres": [
+   0.29,
+   0.67,
+   0.39
+  ],
+  "triangles": 72,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingLangFoot": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 15168,
+  "metres": [
+   0.19,
+   0.51,
+   0.33
+  ],
+  "triangles": 296,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingLangFootFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 5316,
+  "metres": [
+   0.18,
+   0.51,
+   0.27
+  ],
+  "triangles": 86,
+  "materials": [
+   "hide",
+   "gold"
+  ]
+ },
+ "lingLangTail": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 12840,
+  "metres": [
+   0.32,
+   0.65,
+   1.52
+  ],
+  "triangles": 196,
+  "materials": [
+   "hide"
+  ]
+ },
+ "lingLangTailFar": {
+  "path": "Creatures/guardians.glb.gz",
+  "type": "Creatures",
+  "region": "Linh thú",
+  "bytes": 6864,
+  "metres": [
+   0.32,
+   0.64,
+   1.51
+  ],
+  "triangles": 96,
+  "materials": [
+   "hide"
+  ]
+ },
  "lingHac": {
   "path": "Creatures/guardians.glb.gz",
   "type": "Creatures",

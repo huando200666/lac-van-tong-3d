@@ -34,6 +34,10 @@ const EastView=(()=>{
       else p.xy+=vec2(.95,.34)*gust*wind*(k==6?.113*U.y:.068);
     }
     if(k==14)p.x+=sin(t*.048+A.x)*27.;
+    if(k==9){
+       p.y-=.52+1.984*sqrt(U.y)+.33*sin(18.*U.x+t*.91);
+       p.x+=.19*gust*U.y*sin(t*1.23+U.x*21.);
+    }
    }
    vec3 m=p-origin;
    lightCoord=vec3(dot(m,Uaxis)/183.,dot(m,Vaxis)/183.,-dot(m,lightDir)/370.);
@@ -125,7 +129,13 @@ const EastView=(()=>{
        c=mix(vec3(.094,.422,.47)+waves.x*.17,vec3(.57,.833,.865),.26+.73*f);
        shine=.66;
       }else{
-       c=mix(vec3(.326,.668,.738),vec3(.967,.986,1.),clamp(.49+waves.x+.26*sin(U.x*6.)+.36*smoothstep(.7,1.,uv.y),0.,1.));
+       vec2 st=vec2(p.x*.217+waves.x*.074,p.z*.014+a*.33);
+       vec2 streak=textureLod(grain,st,lod).rg;
+       float mist=smoothstep(.58,.98,uv.y);
+       float curtain=smoothstep(.036,.223,min(uv.x,1.-uv.x)+.13*waves.g);
+       float clear=.33+waves.x*.49+.73*streak.r+.12*sin(U.x*19.)+.25*mist;
+       c=mix(vec3(.169,.485,.595),vec3(.978,.987,1.),clamp(clear,.0,1.));
+       alpha=curtain*(.5+.47*streak.g)*(1.-smoothstep(.75,1.,uv.y));
       }
    }
    float diffuse=max(0.,dot(N,sun));
@@ -148,7 +158,15 @@ const EastView=(()=>{
    vec3 rgb=c*(fill*ao+sunlight*visibility*(.612*diffuse+.047));
    float spec=pow(max(.0,dot(N,normalize(view+sun))),mix(44.,93.,metal));
    rgb+=shine*(.14+.86*visibility)*mix(vec3(1.),c,metal)*(.14+.94*spec);
-   if(k==4||k==12)rgb=mix(rgb,c*(1.15+.19*night),.78);
+   if(k==4)rgb=mix(rgb,c*(1.01+.19*night),.56);
+   if(k==12){
+     float rim=pow(1.-max(.0,dot(N,view)),2.);
+     vec2 sheenUv=vec2(p.x*.1+.08*t,p.z*.4+.14*t);
+     float vein=pow(abs(sin(5.*p.z+textureLod(grain,sheenUv,1.).b*6.+p.y)),13.);
+     rgb=mix(rgb,c*(.46+.36*diffuse+.29*vein),.42);
+     rgb+=vec3(.396,.683,.583)*rim+.08*vein;
+   }
+   if(k==9)rgb=mix(rgb,c*(.94-.32*night),.65);
    rgb+=storm*.16;
    rgb=mix(rgb,clamp((rgb-.31)*1.093+.306,0.,1.),grade);
    float fog=clamp(depth+.115*(1.-exp(-d/220.))+(1.-exp(-r*(.0004+.0027*wet)))+cloud*.24*exp(-abs(p.z-147.)*.023)*smoothstep(60.,290.,d),0.,1.);
@@ -156,7 +174,7 @@ const EastView=(()=>{
  }`;
  const {max,min,sin,cos,hypot,floor,ceil,abs}=Math,{edge,chunk,step,cell,random,height,river}=RangeLand;
  const shapes=new Map(),terrain=new Map(),spare=[],jobs=new Map();
- let lightFbo,depthTexture,shadowSize,shader,stamp=0,eyePos,range,settings,offset=0,stats={};
+ let lightFbo,depthTexture,shadowSize,shader,regular,economy,stamp=0,eyePos,range,settings,offset=0,stats={};
  function attrib(i,n,stride=0,start=0,inst=false){
    gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,stride,start);if(inst)gl.vertexAttribDivisor(i,1)
  }
@@ -180,7 +198,8 @@ const EastView=(()=>{
  }
  function ready(){
    Provinces.init();
-   if(!shader)shader=program(V,SilkRoad.east(F));
+   if(!economy)economy=program(V,EastLite(F));
+   if(chosenQuality>0&&!regular)regular=program(V,SilkRoad.east(F));
    for(const path of ['Terrain/mount','Vegetation/forest','Architecture/gong','Architecture/dian','Architecture/steppe','Characters/fauna']){
      if(!jobs.has(path))jobs.set(path,(async()=>{
        importKit(await SkyVault.gltf(path+'.glb.gz'))
@@ -238,9 +257,12 @@ const EastView=(()=>{
    if(o.loot!=null&&Frontier.gone(o.loot))return;
    const {id,x,y,z,l,w,h,a,color}=o,dx=x-eyePos[0],dy=y-eyePos[1],d=hypot(dx,dy),r=max(w,l);
    if(d>range+r*4||!seen(x,y,z+h*3,r*9,h*9))return;
+   if(id==='cascade'&&settings.clouds&&settings.q){
+      for(let j=0;j<3;j++)queue('cloud',x-sin(.27*clock+j)*7,y-2+j*2,z+1.6+h*(.09+.076*j),20+j*8,0,26+j*9,1)
+   }
    if(['wild','creeper','waterlily'].includes(id)&&d>59+settings.q*43)return;
    if(d>range*.78&&['lamp','rail','urn','herb','crystal','coffer','pennant'].includes(id))return;
-   let far=d>min(340,(52+settings.q*43)*max(1,l*.69))&&shapes.has(id+'Far');
+   let far=d>min(340,(settings.q?52+settings.q*43:29)*max(1,l*.69))&&shapes.has(id+'Far');
    const sway=o.sail?.22*sin(clock*.73+x):id==='waterlily'?.023*sin(clock*2.3+x):0;
    queue(id+(far?'Far':''),x,y+sway*(o.sail?9:1),z+sway*(o.sail?.3:1),l,a,w,h,color);
    if(settings.shadow&&d<225&&['inn','court','villa','pavilion','watch','jade','bloom','pine','yurt','idol','lamp'].includes(id)){
@@ -323,6 +345,7 @@ const EastView=(()=>{
     gl.bindTexture(gl.TEXTURE_2D,depthTexture);gl.activeTexture(gl.TEXTURE0)
  }
  function draw(eye,fx,aspect,tone,options){
+   shader=options.q===0?economy:(regular??=program(V,SilkRoad.east(F)));
    if(!shader)return;
    stamp++;settings=options;offset=offshore?oceanSpan:0;
    const [x,b,z]=eye,y=b+offset;
@@ -335,7 +358,7 @@ const EastView=(()=>{
    gl.uniform1i(loc(shader,'shadowDepth'),7);
    gl.uniform1i(loc(shader,'land'),0);
    Provinces.scan(x,y,range+99,place);
-   Frontier.animals(x,y,queue);
+   Frontier.animals(x,y,queue,z);
    const tiles=[];
    gl.uniform1i(loc(shader,'land'),1);
    const start=edge+floor((x-range-edge)/chunk)*chunk;
@@ -343,7 +366,7 @@ const EastView=(()=>{
      const d=hypot(x-a-80,y-v-80);
      if(d>range+114||!seen(a+80,v+80,118,81,212))continue;
      const obj=tile(a,v);
-     obj.coarse=d>225+options.q*49;tiles.push(obj);
+     obj.coarse=d>(options.q?225+options.q*49:167);tiles.push(obj);
      landscape(a,v,d)
    }
    if(hero?.flying){
@@ -368,9 +391,9 @@ const EastView=(()=>{
       gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.instances);if(m.upload!==stamp)gl.bufferData(gl.ARRAY_BUFFER,m.data.subarray(0,m.n*11),gl.DYNAMIC_DRAW);
       gl.drawElementsInstanced(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0,m.n);triangles+=m.n*m.count/3;m.n=0
    }
-   for(const [id,m] of shapes)if(id!=='shade'&&id!=='cloud')flush(m);
+   for(const [id,m] of shapes)if(id!=='shade'&&id!=='cloud'&&id!=='cascade')flush(m);
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
-   flush(shapes.get('shade'));flush(shapes.get('cloud'));
+   flush(shapes.get('cascade'));flush(shapes.get('shade'));flush(shapes.get('cloud'));
    gl.disable(gl.BLEND);gl.depthMask(true);gl.bindVertexArray(null);
    stats={calls,active:terrain.size,spare:spare.length,assets:shapes.size}
  }

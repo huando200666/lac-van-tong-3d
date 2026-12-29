@@ -19,3 +19,5 @@ Các tệp gốc dùng cho vật liệu tự nhiên và bầu trời được t�
 Lưới bổ sung do dự án tự dựng. Không có tài sản của Fab, Quixel, Sketchfab hoặc Mixamo được đóng gói. Muốn đưa mô hình của các kho đó vào bản công khai cần tệp đã được cấp quyền và điều khoản cho phép phân phối trong dự án web mã nguồn mở.
 
 Dùng ImageMagick 7 và BasisU 1.16.3 chạy `bash /duong/dan/tools/compile-tiles.sh` từ thư mục chứa Ground037_1K-JPG và ba bộ JPG 2K của Poly Haven. Dùng hậu tố `_Diffuse.jpg`, `_arm.jpg` và `_nor_gl.jpg` sau mã từng bộ Poly Haven. Bản đồ màu kết hợp albedo với kênh che sáng môi trường. Bản đồ vector chứa hai thành phần pháp tuyến và độ nhám tuyến tính.
+
+Chạy `npm install --no-save meshoptimizer@0.24.0` trong một bản sao dùng để dựng tài sản. Sau đó chạy `node tools/forge.mjs` và `node tools/catalog.mjs`. Bộ đóng gói giải mã lại và so sánh từng khối dữ liệu với nguyên bản trước khi ghi tệp linh thú. Phiên bản chạy trên web không cần cài Node.
