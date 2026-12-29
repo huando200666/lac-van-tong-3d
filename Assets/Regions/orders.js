@@ -34,7 +34,7 @@ const Orders=(()=>{
  const given='Thanh Huyền Minh Dạ Vãn Tịnh Mặc Huy Lạc Bích Cảnh Thiên Nhược Nghi Dương Hoài Cẩm Thanh Yên Thất Xuân Thương Uyển Kỳ'.split(' ');
  const end='Du Châu Khê Vũ Linh Hà Phong Trúc Nghi Yến Hành Thần Ngạn Ngọc Dương'.split(' ');
  const houses='Hồ Châu Tống Bùi Lạc Đàm Thẩm Lý Tôn Cù Phan Lưu Chung Mã Vương Ngô Hàn Trác Viên Tào'.split(' ');
- const groups=[],folk=[],places=[],dens=[],seats=[],cells=new Map(),book='LacVanTong.lineages.v1';
+ const groups=[],folk=[],places=[],dens=[],seats=[],cells=new Map(),book=Fate.key('LacVanTong.lineages.v1');
  let record={won:{},seen:{},until:{}},temporary=false;
  try{
    const d=JSON.parse(localStorage.getItem(book));

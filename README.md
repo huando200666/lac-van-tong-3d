@@ -4,6 +4,12 @@
 
 Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhân Tu Tiên*. Địa hình và kiến trúc được dựng lại theo video tham khảo. Các điểm dừng phụ, lời thoại và hoạt động trong game là phần sáng tạo của bản chơi này.
 
+## Phàm Nhân Chứng Đạo
+
+[Khởi hành từ Thanh Khê](https://huando200666.github.io/lac-van-tong-3d/?phamnhan=1) · [Hướng dẫn và phạm vi bản chơi](docs/chung-dao.md)
+
+Nhân vật mới bắt đầu năm 16 tuổi. Chọn gia đình và linh căn, dùng **L** hái thuốc, theo dấu tới sân tập rồi dùng **J** ba lần. **F6** mở Đạo lộ để khảo hạch, bế quan, chuẩn bị hộ phù và phá tâm ma. Ô lưu Tự do vẫn ở đường dẫn cũ.
+
 ## Linh Giới · Thiên Uyên Thành
 
 [Mở giới môn](https://huando200666.github.io/lac-van-tong-3d/?linhgioi=1) · [Cảnh đêm](docs/linh-gioi/dem.jpg)

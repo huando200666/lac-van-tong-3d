@@ -352,7 +352,7 @@ const Spirit=(()=>{
      }
    },true);
    const link=new URLSearchParams(location.search);
-   if(['vung','mon','kiep','truyen'].some(k=>link.has(k)))return;
+   if(Fate.early()||['vung','mon','kiep','truyen'].some(k=>link.has(k)))return;
    if(unlocked()&&(data.inside||link.has('linhgioi')||!data.crossed))enter();
    else if(link.has('linhgioi'))book()
  }

@@ -1,0 +1,56 @@
+#fBook{
+ --rim:#b597596b;--leaf:#92ddc4;--glint:#f6d797;
+ width:min(716px,94vw);max-width:94vw;max-height:93dvh;background:radial-gradient(at right top,#173d43,transparent 65%),#091c25;
+ padding:0;color:#f3eddc;border:1px solid #b79862;border-radius:15px;box-shadow:0 24px 116px #000b;
+ font:14px/1.55 system-ui,sans-serif;scrollbar-color:#547273 #10242b
+}
+#fBook::backdrop{background:rgba(2,12,18,.72);backdrop-filter:blur(3px)}
+.fHero{display:flex;align-items:end;justify-content:space-between;padding:20px 25px;min-height:95px;background:linear-gradient(10deg,#071924f5,#0a213650 90%),url('../../docs/mon-phai/thanh-van.jpg') 50% 54%/cover;border-bottom:1px solid var(--rim)}
+#fBook h2,#fBook h3{margin:0;color:var(--glint);font:normal 34px/1.26 Georgia,serif}
+#fBook h3{font-size:21px;margin:18px 0 8px}
+#fBook p{margin:0 0 14px}
+#fBook small{display:block;font-size:12px;color:#bcd2cc;line-height:1.55}
+#fBook .fHero small{letter-spacing:.135em;color:#d3ede6;text-shadow:0 1px 4px #040d11}
+#fBook button,#fBook a,#fQuick,#fHeart button{display:inline-block;padding:11px 14px;background:#123039;border:1px solid var(--rim,#b8996d);border-radius:8px;text-align:left;cursor:pointer;font:inherit;color:inherit;white-space:normal;text-decoration:none;touch-action:manipulation}
+#fBook .fClose{font-size:19px;align-self:start;padding:4px 13px}
+#fBook button:hover,#fBook button[aria-pressed=true],#fBook a:hover{border-color:var(--glint);background:#24534c}
+#fBook button[aria-pressed=true] b{color:#ffdc95}
+#fBook .fGold{background:var(--glint);color:#122932;font-weight:600}
+#fBook .fGold:hover{background:#ffecc1}
+.fBody{padding:19px 24px}
+.fGrid,.fStats,.fStack{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#fBook .fGrid button small{margin-top:5px}
+.fStack{grid-template-columns:1fr}
+.fStats{grid-template-columns:repeat(4,1fr);margin:14px 0;gap:1px;border-radius:8px;overflow:hidden}
+.fStats span{padding:7px 10px;font-size:12px;background:#15343c;color:#b4c7bd}.fStats b{display:block;font-size:15px;color:#fbefd9}
+.fHeading>b{font:23px Georgia,serif;color:var(--glint)}
+.fRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+.fRow strong{font-weight:500;color:var(--leaf);flex:1}
+#fBook .fHint,#fHistory{margin:15px 0 0;color:#bbcec9;font-size:12px}
+#fHistory:not(:empty){padding-top:11px;border-top:1px solid var(--rim);color:#edd9b4}
+#hud #fQuick,#fHeart{position:fixed;z-index:8;left:50%;top:62%;transform:translateX(-50%);font:14px system-ui,sans-serif;color:#ffde98;background:#071f2af0;border:1px solid #f5d79980;border-radius:10px;box-shadow:0 2px 18px #08213155;pointer-events:auto}
+#hud #fQuick{padding:10px 15px}
+#fHeart{top:24%;padding:14px;text-align:center}
+#fHeart strong{display:block;letter-spacing:.08em;margin-bottom:9px}
+#fHeart button{text-align:center;margin:0 3px;color:#befff8}
+#fHeart:not(.recall) button{opacity:.4;pointer-events:none}
+#fQuick[hidden],#fHeart[hidden],body.apprentice:has(#fQuick:not([hidden])) #talk,body.underTrial :is(#combatHud,#fQuick,#targetHud){display:none!important}
+.fLocked{filter:grayscale(.85) brightness(.51)}
+@media(max-width:700px){
+ .fHero{padding:12px 15px;min-height:75px}
+ .fBody{padding:13px 14px}
+ .fStats{grid-template-columns:repeat(3,1fr)}
+ .fStats span{font-size:11px;padding:5px 8px}
+ .fStats b{font-size:13px}
+ .fGrid{grid-template-columns:1fr;gap:5px}
+ #fBook .fGrid button{padding:8px 10px}
+ #fBook .fGrid button small{margin-top:1px}
+ #fBook h2{font-size:27px}
+ #fBook h3{font-size:19px;margin:11px 0 6px}
+ #fBook p{font-size:13px}
+ #fHeart{min-width:253px;top:34%}
+ #hud #fQuick{top:55%;width:max-content;max-width:75vw;font-size:12px}
+ #fRole{font-size:11px}
+}
+#daoBook .daoTop button.fGate{font:13px system-ui,sans-serif;padding:6px 11px}
+@media(max-height:490px){#daoBook .daoTop .fGate{display:none}}

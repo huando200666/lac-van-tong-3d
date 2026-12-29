@@ -958,7 +958,8 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  if(hero&&!film&&!Spirit.active)Frontier.people(t,hero,eye,instance,glow,rune,beam);
  if(hero&&!film){
     Heaven.draw(hero,t,rt,camUp,instance,rune,glow,beam,bolt);
-    if(!Spirit.active)Saga.draw(hero,t,instance,rune,glow,beam)
+    Fate.draw(hero,t,instance,rune,glow,beam);
+    if(!Spirit.active&&!Fate.early())Saga.draw(hero,t,instance,rune,glow,beam)
  }
  if(hero&&!film)Orders.draw(t,hero,eye,instance,glow,rune,beam,bolt);
  if(hero&&!film&&!Spirit.active)Familiars.draw(t,hero,eye,instance,glow,rune,beam);
@@ -1274,21 +1275,22 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
 }
 
 // Cultivation is shared across all travel destinations. Effects apply at the next cast.
-const {stages,cost}=Heaven,daoKey='LacVanTong.TuVi.1';
+const {stages,cost}=Heaven,daoKey=Fate.key('LacVanTong.TuVi.1');
 const dao={stage:0,xp:0,elapsed:0,saveOK:true,learned:[]};
 try{
  const rec=JSON.parse(localStorage.getItem(daoKey));
  if(rec&&Number.isInteger(rec.stage)&&rec.stage>=0&&rec.stage<stages.length&&Number.isFinite(rec.xp)){
-   Saga.restore(rec.journey);Spirit.restore(rec.spirit);dao.stage=rec.stage;dao.xp=max(0,min(cost[dao.stage],rec.xp));
+   Saga.restore(rec.journey);Spirit.restore(rec.spirit);Fate.restore(rec.fate);dao.stage=rec.stage;dao.xp=max(0,min(cost[dao.stage],rec.xp));
    dao.learned=Array.isArray(rec.learned)?rec.learned.filter(n=>Number.isInteger(n)&&n>=0&&(n<65||n===77)):[]
  }
 }catch(e){dao.saveOK=false}
 function savePath(){
- try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
+ try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data,fate:Fate.mode?Fate.data:undefined}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
  dao.elapsed=0
 }
 function learn(n){
  if(Heaven.trial?.rehearse)return;
+ if(Fate.early())return Fate.gain(n);
  const cap=cost[dao.stage];if(!cap||dao.xp>=cap)return;
  dao.xp=min(cap,dao.xp+n);
  if(dao.xp===cap){
@@ -1299,7 +1301,8 @@ function practice(){
  const h=hero;
  if(Heaven.trial){Heaven.guard();return}
  if(h.cast>=0||h.watch)return;
- if(cost[dao.stage]&&dao.xp>=cost[dao.stage]){Heaven.begin();return}
+ if(Fate.early()&&Fate.data.step<3){Fate.show();return}
+ if(Fate.full()){Heaven.begin();return}
  h.meditating=!h.meditating;h.attack=-1;h.drop=false;h.launch=0;h.wings=false;
  h.notice=h.meditating?'Tụ linh · Di chuyển để kết thúc':'Đã thu công';h.noticeTime=2.06;savePath()
 }
@@ -1430,12 +1433,14 @@ function thunderfield(phase,seconds,bo,portal,target,ri,fw,seal,sky,blast,rad,bo
 }
 
 function toggleWings(){
+ if(Fate.deny(19))return;
  const h=hero;if(h.cast>=0)return;
  Seals.flash(6);h.meditating=false;if(!h.flying){takeFlight(true);h.wings=true}
  else h.wings=!h.wings;
  h.drop=false;h.flash=.52;
 }
 function blinkFlight(keys){
+ if(Fate.deny(19))return false;
  const h=hero;
  if(h.cast>=0||h.cool>0)return false;
  if(!h.flying){h.notice='Hãy cất cánh trước khi dịch chuyển';h.noticeTime=1.42;return false}
@@ -1759,7 +1764,7 @@ function sectPeople(t,h,eye,instance,glow,rune,beam,bolt){
 // Ordinary disciples gain experience while the world runs. The named visitors and
 // permanent guards keep their roles so every rank remains represented at the gate.
 const residentBase=sect.map(n=>n[1]);
-const sectKey='LacVanTong.DongMon.1';
+const sectKey=Fate.key('LacVanTong.DongMon.1');
 const sectProgress=sect.map((n,i)=>i<6?0:(i*13)%38);
 const rankFlare=sect.map(()=>0);
 function refreshDisciple(i){
@@ -1875,7 +1880,7 @@ function trainingArts(o,t,i,r,feet,M,aura,instance,rune,beam,glow,bolt){
 }
 
 // Thanh Khê. Market coordinates are in metres relative to the centre of the street.
-const quay=[0,-274,-51.926],ledgerKey='LacVanTong.ThuongHoi.2',realms=['Kim','Thủy','Mộc','Hỏa','Thổ'];
+const quay=[0,-274,-51.926],ledgerKey=Fate.key('LacVanTong.ThuongHoi.2'),realms=['Kim','Thủy','Mộc','Hỏa','Thổ'];
 const wares=['Huyền thiết','Linh thảo','Tụ Khí Đan','Phi kiếm'],priceAsk=[5,4,12,35],priceBid=[3,2,8,25];
 const weaves=[[.51,.18,.12],[.064,.46,.38],[.21,.32,.49],[.65,.19,.26],[.39,.31,.62],[.16,.47,.58],[.93,.51,.18],[.49,.14,.36],[.13,.32,.49],[.45,.52,.32],[.47,.28,.17]];
 const residents=[
@@ -3320,6 +3325,7 @@ function placeHero(i){
  focus:0,meditating:false,wings:i===23,span:+(i===23),flash:0,rush:0,blink:-1,cool:0,noticeTime:0,step:0,run:0,attack:-1,cast:-1,floor,viewZ:z,place:i,origin:[x,y,z],castYaw:heading};
 }
 function takeFlight(fromWing=false){
+ if(!hero.flying&&Fate.deny(15))return;
  const h=hero;
  if(h.cast>=0)return;
  if(!fromWing)Seals.flash(8);
@@ -3327,6 +3333,7 @@ function takeFlight(fromWing=false){
  else {h.flying=true;h.launch=.425;h.drop=false}
 }
 function castArray(){
+ if(Fate.deny(23))return;
  const h=hero;
  if(h.cast>=0||Heaven.trial)return;
  Seals.flash(10);h.meditating=false;h.castTime=0;h.size=1.62+dao.stage*.078+market.player.tier*.0972;h.attack=-1;h.cast=0;h.castYaw=h.yaw;h.from=h.p.slice();h.origin=h.from.slice();
@@ -3337,7 +3344,7 @@ function castArray(){
 }
 function slash(){
  if(hero.cast>=0||hero.attack>=0&&hero.attack<.48)return;
- Seals.flash(9);KiemTu.attack(hero);hero.meditating=false;hero.attack=0;hero.cutPos=hero.p.slice();hero.cutYaw=hero.yaw;
+ Fate.cut();Seals.flash(9);KiemTu.attack(hero);hero.meditating=false;hero.attack=0;hero.cutPos=hero.p.slice();hero.cutYaw=hero.yaw;
 }
 function turnBody(to,dt){
  const a=to-hero.heading;
@@ -3372,7 +3379,7 @@ function moveHero(dt,keys,worldTime=0){
  walkOrFly(dt,keys,worldTime);
  if(!Spirit.active){Frontier.tick(hero,dt);Orders.tick(hero)}
  Arts.update(hero);VFX.retire(hero);
- Heaven.step(hero,dt);Saga.step(hero,dt);Spirit.tick(hero);
+ Heaven.step(hero,dt);Saga.step(hero,dt);Spirit.tick(hero);Fate.step(hero,dt);
  if(typeof Gameplay!=='undefined')Gameplay.tick(hero,dt);
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
@@ -3404,7 +3411,7 @@ function walkOrFly(dt,keys,worldTime=0){
  const pressed=k=>+keys.has(k);
  h.yaw+=(pressed('ArrowLeft')-pressed('ArrowRight'))*dt*1.82;
  h.tilt=max(-.73,min(1.34,h.tilt+(pressed('ArrowDown')-pressed('ArrowUp'))*dt));
- const x=stickX+pressed('KeyD')-pressed('KeyA'),y=stickY+pressed('KeyW')-pressed('KeyS'),z=pressed('KeyE')-pressed('KeyQ');
+ const x=stickX+pressed('KeyD')-pressed('KeyA'),y=stickY+pressed('KeyW')-pressed('KeyS'),z=(Fate.early()&&Fate.data.tier<15?0:pressed('KeyE'))-pressed('KeyQ');
  const fast=pressed('ShiftLeft')||pressed('ShiftRight')||sticksFast;
  if(z!==0){h.launch=0;h.drop=false;if(z>0)h.flying=true}
  const len=hypot(x,y);
@@ -4073,11 +4080,11 @@ function hud(){
  if(!bookPanel.hidden)renderBook();
  const h=hero,casting=h.cast>=0;
  const txt=(q,v)=>{const el=$(q);if(el.textContent!==v)el.textContent=v};
- const cap=cost[dao.stage],full=dao.xp>=cap;
- txt('#stageName',dao.stage===5&&full?'Hóa Thần viên mãn':stages[dao.stage]);
- txt('#xpCount',cap?(h.meditating?'+'+Saga.trainRate(h)+'/s  ':'Tu vi  ')+Math.floor(dao.xp)+' / '+cap:'Viên mãn');
- txt('#verb',Spirit.needsEntry()?'Phi thăng':Heaven.trial?'Hộ thể':full&&cap?(Heaven.events[dao.stage+1].waves?'Độ kiếp':'Đột phá'):h.meditating?'Thu công':'Nhập định');
- $('#experience').style.transform='scaleX('+(cap?dao.xp/cap:1)+')';
+ const cap=Fate.cap(),full=Fate.full();
+ txt('#stageName',Fate.mode?Fate.title():dao.stage===5&&full?'Hóa Thần viên mãn':stages[dao.stage]);
+ txt('#xpCount',cap?(h.meditating?'+'+Math.round(Saga.trainRate(h)*Races.current().stats.meditateMul*10)/10+'/s  ':'Tu vi  ')+Math.floor(Fate.xp())+' / '+cap:'Viên mãn');
+ txt('#verb',Spirit.needsEntry()?'Phi thăng':Heaven.trial?'Hộ thể':Fate.early()&&full?(Fate.tiers[Fate.data.tier].waves?'Độ kiếp':'Đột phá'):full&&cap?(Heaven.events[dao.stage+1].waves?'Độ kiếp':'Đột phá'):h.meditating?'Thu công':'Nhập định');
+ $('#experience').style.transform='scaleX('+(cap?Fate.xp()/cap:1)+')';
  $('#practice').classList.toggle('radiant',full||h.meditating);
  const flight=h.drop?'Dừng hạ':h.flying?'Hạ cánh':'Cất cánh';
  txt('#flightName',flight);
@@ -4125,7 +4132,7 @@ function updateRegion(){
  land(best)
 }
 function gameReady(){
- if(Spirit.busy||Spirit.open)return false;
+ if(Spirit.busy||Spirit.open||Fate.open)return false;
  if(!ready||$('#atlas').open)return false;
  if(film)resumeRoam();
  if(!playing)toggle();
@@ -4247,6 +4254,7 @@ addEventListener('blur',stopMovement);
 const tagSlots=['#tag0','#tag1','#tag2'].map(s=>$(s));
 const talkBox=$('#talk');
 function talk(){
+ if(Fate.action())return;
  if(Orders.action()||Frontier.action())return;
  if(nearest&&!film&&hero.cast<0){
     selectedMonk=selectedMonk===nearest.i?null:nearest.i;
@@ -4451,8 +4459,8 @@ function transact(key){
  }else if(key.startsWith('look')){
    if(offshore){goto(24);toggleLedger(true)}watchID=Number(key.slice(4));bookContent.scrollTop=0
  }else if(key==='pill'){
-   if(a.bag[2]&&dao.xp<cost[dao.stage]){
-      let gain=min(20,cost[dao.stage]-dao.xp);a.bag[2]--;learn(gain);note='Đã dùng một viên Tụ Khí Đan · +'+Math.ceil(gain)+' tu vi.'
+   if(a.bag[2]&&(!Fate.early()||Fate.data.step>=3)&&Fate.xp()<Fate.cap()){
+      let gain=min(20,Fate.cap()-Fate.xp());a.bag[2]--;learn(gain);note='Đã dùng một viên Tụ Khí Đan · +'+Math.ceil(gain)+' tu vi.'
    }
  }else if(here){
    if(key.startsWith('work')&&!a.workEnd){a.workEnd=m.time+6;a.workKind=i;note=i?'Bắt đầu thu hái linh thảo.':'Bắt đầu lấy huyền thiết.'}
@@ -4574,7 +4582,7 @@ async function init(){
   prepareTerrain(grid);setup(landData);makeShadow();makeMirror();landReady=true;
   ready=true;goto(0);
   Object.assign(hero,{p:[34,-135,42],origin:[34,-135,42],heading:.206,yaw:.206,viewZ:42,zoom:10.8,tilt:.19,notice:navigator.maxTouchPoints?'Đẩy hết cần để hóa độn quang · Chạm tên đích để xoay hướng':'W · Bay    X · Mở cánh    Shift · Hóa độn quang    O · Định hướng',noticeTime:6});
-  Frontier.start();Saga.install();Spirit.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
+  Frontier.start();Saga.install();Spirit.install();Fate.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
  }catch(e){console.warn(e);fallback();
    if(gl&&window.DecompressionStream){
      $('#load').innerHTML='<b>Chưa tải được bản đồ</b><small>Kiểm tra kết nối và thử lại.</small><button id="retryMap">Tải lại</button>';

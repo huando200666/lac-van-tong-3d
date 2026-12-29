@@ -1,7 +1,7 @@
 const Frontier=(()=>{
  const {abs,hypot,sin,cos,min,max,floor,PI}=Math;
  const {edge,sites,height,region:zone}=RangeLand,{actors,marks}=Provinces;
- const id='LacVanTong.east.v1',store={seen:{},visit:{},done:{},take:{},cool:{},opt:{}};
+ const id=Fate.key('LacVanTong.east.v1'),store={seen:{},visit:{},done:{},take:{},cool:{},opt:{}};
  try{Object.assign(store,JSON.parse(localStorage.getItem(id)))}catch{}
  const opt=store.opt;
  let loaded=false,loading=null,target=null,near=null,idx=-1,grid='',nextCheck=0,portalAt=-99,missed=false;

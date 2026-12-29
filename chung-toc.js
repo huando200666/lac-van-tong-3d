@@ -102,11 +102,11 @@ const Races=(()=>{
   }
  ];
 
- const storeKey='LacVanTong.Races.v1';
+ const storeKey=Fate.key('LacVanTong.Races.v1');
  const state={
   id:'nhan',
   levels:{nhan:1,yeu:1,ma:1,linh:1,than:1},
-  essence:3
+  essence:Fate.mode?0:3
  };
 
  function load(){
@@ -231,6 +231,7 @@ const Races=(()=>{
  }
 
  function cast(){
+  if(Fate.deny(2))return false;
   if(typeof hero==='undefined'||!hero||hero.cast>=0||typeof clock==='undefined')return false;
   const r=current();
   const rem=coolUntil-clock;

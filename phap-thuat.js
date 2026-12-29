@@ -39,6 +39,7 @@ const Arts=(()=>{
    }
  }
  function cast(i){
+   if(Fate.deny(Fate.skills[i]))return;
    const h=hero,[name,,cd,life]=skills[i];
    if(h.cast>=0)return;
    if(next[i]>clock){

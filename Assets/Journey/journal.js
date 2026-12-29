@@ -10,6 +10,7 @@ const Journal=(()=>{
  const currentName=()=>Saga.current()?.name||'Chuông ngân se duyên';
  function sync(){
    if(!pin)return;
+   if(Fate.early())return Fate.pin();
    if(Spirit.active)return Spirit.pin();
    const a=Saga.task();
    pin.querySelector('b').textContent='Thiên thư'+(a?' · '+roman[Saga.data.chapter]:'');
@@ -78,6 +79,7 @@ const Journal=(()=>{
    $('#daoNote').textContent=dao.saveOK?'Đã lưu trên thiết bị này':'Không thể lưu ngoài phiên này'
  }
  function show(tab=0){
+   if(Fate.early())return Fate.show();
    if(Spirit.active||Spirit.busy)return Spirit.book();
    if(!ready||!hero||document.querySelector('dialog[open]')||film)return;
    if(Heaven.trial){return}
@@ -95,6 +97,7 @@ const Journal=(()=>{
    const id=el.dataset.job;
    if(id.startsWith('read')){reading=Number(id.slice(4));repaint();return}
    switch(id){
+     case 'origin':close();Fate.show();return;
      case 'live':reading=Saga.data.chapter;repaint();return;
      case 'wood':case 'thunder':Saga.choose(id);reading=Saga.data.chapter;repaint();return;
      case 'explore':page=1;repaint();return;
@@ -112,7 +115,7 @@ const Journal=(()=>{
     breatheBtn=document.createElement('button');breatheBtn.id='daoBreath';breatheBtn.hidden=true;
     breatheBtn.innerHTML='<span></span><div><i></i></div>';breatheBtn.onclick=Saga.breathe;$('#hud').append(breatheBtn);
     dialog=document.createElement('dialog');dialog.id='daoBook';dialog.setAttribute('aria-label','Thiên thư');
-    dialog.innerHTML='<div class="daoTop"><strong>Thiên thư</strong><button aria-label="Đóng Thiên thư" data-job="back">×</button></div><div class="daoTabs"><button>Cốt truyện</button><button>Tầm bảo</button><button>Tu luyện</button><button>Linh Giới</button></div><div class="daoPages" tabindex="0"></div><div id="daoNote"></div>';
+    dialog.innerHTML='<div class="daoTop"><strong>Thiên thư</strong><button data-job="origin" class="fGate">Đạo lộ · F6</button><button aria-label="Đóng Thiên thư" data-job="back">×</button></div><div class="daoTabs"><button>Cốt truyện</button><button>Tầm bảo</button><button>Tu luyện</button><button>Linh Giới</button></div><div class="daoPages" tabindex="0"></div><div id="daoNote"></div>';
     document.body.append(dialog);content=dialog.querySelector('.daoPages');
     tabs=[...dialog.querySelectorAll('.daoTabs button')];
     tabs.forEach((el,i)=>el.onclick=()=>{if(i===3){close();Spirit.book();return}page=i;reading=Saga.data.chapter;repaint()});

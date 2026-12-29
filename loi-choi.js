@@ -41,7 +41,7 @@ const Gameplay=(()=>{
   {id:'b5',name:'Chinh Phục Tứ Phương',desc:'Khai thông tổng cộng 5 Linh Mạch Cổ khắp thế giới.',type:'veins',goal:5,essence:6,money:220,xp:520}
  ];
 
- const storeKey='LacVanTong.Gameplay.v1';
+ const storeKey=Fate.key('LacVanTong.Gameplay.v1');
  const data={
   kills:0,
   bossKills:0,
@@ -262,6 +262,7 @@ const Gameplay=(()=>{
 
  function startWaveChallenge(){
   if(typeof hero==='undefined'||!hero)return;
+  if(Fate.deny(2))return;
   if(waveState){hero.notice='Đang trong thử thách đợt quái!';hero.noticeTime=2;return}
   const hx=hero.p[0],hy=typeof latitude==='function'?latitude():hero.p[1];
   const sea=typeof offshore!=='undefined'&&offshore;
@@ -313,7 +314,8 @@ const Gameplay=(()=>{
     }
     return
   }
-  if(!Spirit.active)for(const v of veins){
+  if(Fate.early()&&Fate.data.tier<2)return;
+  for(const v of veins){
    if(data.veins[v.id]||v.sea!==sea)continue;
    if(hypot(v.x-hx,v.y-hy)<155&&!enemies.some(e=>e.veinId===v.id)){
     if((cooldowns.get('v_'+v.id)||0)<=clock)spawnForVein(v);
@@ -458,8 +460,8 @@ const Gameplay=(()=>{
   const r=Races.current(),stage=typeof dao!=='undefined'?dao.stage:0,tier=typeof market!=='undefined'?market.player.tier:0;
   const sea=typeof offshore!=='undefined'&&offshore;
   const hx=h.p[0],hy=sea?h.p[1]+oceanSpan:h.p[1],hz=h.p[2];
-  const baseMelee=(22+stage*6+tier*7)*r.stats.meleeMul*Races.scaleMult();
-  const baseSpell=(32+stage*8+tier*6)*r.stats.spellMul*Races.scaleMult();
+  const baseMelee=(22+stage*6+tier*7)*r.stats.meleeMul*Races.scaleMult()*Fate.power();
+  const baseSpell=(32+stage*8+tier*6)*r.stats.spellMul*Races.scaleMult()*Fate.power();
 
   // 1. Cận chiến (J)
   if(h.attack>=.14&&h.attack<.55&&h.cutPos&&h.cutPos!==lastSlashPos){
@@ -1038,7 +1040,7 @@ const Gameplay=(()=>{
   damageOfficialBoss,
   onRaceChange,
   startWaveChallenge,
-  changeRealm,
+  changeRealm,save,
   get inWave(){return !!waveState},
   get enemies(){return enemies},
   get hp(){return hp},

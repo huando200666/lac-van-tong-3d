@@ -14,7 +14,7 @@ const Saga=(()=>{
  }
  const dist=p=>hypot(p.x-hero.p[0],p.y-latitude(),p.z-hero.p[2]);
  const current=()=>chapters[data.chapter],task=()=>current()?.tasks[data.step],hunt=()=>routes[data.hunt];
- const trainRate=h=>daoRate(h)*(data.path==='wood'?1.25:1);
+ const trainRate=h=>daoRate(h)*Fate.factor()*(data.path==='wood'?1.25:1);
  function install(){
    const g=Orders.groups;
    const talk=i=>({type:'talk',site:g[i].summit,label:'Gặp '+g[i].chief+' · L',tip:'Đến gần tông chủ tại '+g[i].name+' rồi nhấn L hoặc chạm tên nhân vật.'});
@@ -112,6 +112,7 @@ const Saga=(()=>{
    data.path=path;advance()
  }
  function talk(m){
+   if(Fate.early())return;
    if(task()?.type==='talk'&&task().site.group.leader===m)advance()
  }
  function seal(){if(task()?.type==='seal')advance()}
@@ -145,7 +146,7 @@ const Saga=(()=>{
     if(!hero.meditating||!cost[dao.stage]||Heaven.trial||!playing||used)return;
     used=true;
     if(beat>=2.35&&beat<=3.35){
-      const n=min(cost[dao.stage]-dao.xp,Math.ceil(trainRate(hero)*2));
+      Fate.breath();const n=min(Fate.cap()-Fate.xp(),Math.ceil(trainRate(hero)*2));
       learn(n);savePath();audioCue('swirl',.25);
       if(hero.meditating)notify('Khí tụ đan điền · +'+Math.ceil(n)+' tu vi',1.2)
     }else notify('Lệch nhịp · Đợi dòng sáng vào vùng vàng',1.4)
@@ -157,7 +158,7 @@ const Saga=(()=>{
      beat+=dt;if(beat>=4){beat-=4;used=false}
    }else{beat=0;used=false}
    Journal.breath(beat,used);
-   if(Spirit.active)return;
+   if(Spirit.active||Fate.early())return;
    if(Heaven.trial||h.watch)return;
    if(hunt()&&dist(hunt())<4.3)collect();
    const a=task();if(!a)return;

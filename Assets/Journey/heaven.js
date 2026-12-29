@@ -3,6 +3,9 @@
 const Heaven=(()=>{
  const stages=['Nguyên Anh','Hóa Thần','Luyện Hư','Hợp Thể'].flatMap(n=>[' sơ kỳ',' trung kỳ',' hậu kỳ'].map(s=>n+s)).concat('Đại Thừa','Chân Tiên');
  const cost=[120,240,400,640,920,1200,1450,1770,2120,2540,3000,3600,4200,0];
+ if(Fate.mode){
+   for(const [rank,required] of Fate.immortal){stages.push(rank);cost[cost.length-1]=required;cost.push(0)}
+ }
  const events=[
    ['Nhập đạo','8fedcd','lotus',0],
    ['Ngọc Diệp Khai Tâm','4be6ad','lotus',5],
@@ -17,7 +20,8 @@ const Heaven=(()=>{
    ['Cửu Nhật Lăng Không','ffab42','sigil',9],
    ['Thiên Kiếm Khai Môn','a1cdff','fret',14],
    ['Vạn Pháp Triều Tông','e69fff','gua',16,7],
-   ['Kim Quang Phi Thăng','ffe393','lotus',18,9]
+   ['Kim Quang Phi Thăng','ffe393','lotus',18,9],
+   ...(Fate.mode?Fate.immortal.map(([,,name,color,sigil,n],i)=>[name,color,sigil,20+i*2,n]):[])
  ].map(([name,tint,seal,count,waves=0],i)=>({
     name,tint:'#'+tint,color:tint.match(/../g).map(c=>parseInt(c,16)/255),
     seal,count,waves,duration:3+i*.62,radius:3.6+i*.81
@@ -32,10 +36,13 @@ const Heaven=(()=>{
     dao.stage=i;
     dao.xp=min(cost[i],Saga.data.bank);Saga.data.bank-=dao.xp;
     if(!cost[i])Saga.data.bank=0;
-    savePath();
+    Fate.after();savePath();announce(i,stages[i])
+ }
+ function announce(i,title){
+    hero.meditating=false;hero.attack=-1;
     bloom={i,h:hero,sea:offshore,t:0};
     hero.noticeTime=0;
-    banner.querySelector('b').textContent=stages[i];
+    banner.querySelector('b').textContent=title;
     banner.querySelector('span').textContent=events[i].name;
     banner.style.setProperty('--tint',events[i].tint);
     banner.hidden=false;
@@ -47,15 +54,20 @@ const Heaven=(()=>{
     if(trial||h.cast>=0||h.watch||Orders.trial||bloom){
       tell('Hãy chờ trận hiện tại kết thúc');return
     }
+    if(!rehearse&&Fate.full()&&Fate.openTrial())return;
     if(!rehearse&&(!cost[dao.stage]||dao.xp<cost[dao.stage]))return;
     const i=rehearse?events.findIndex((e,k)=>k>dao.stage&&e.waves):dao.stage+1;
     const stage=i<0?13:i;
     const {waves}=events[stage];
     if(!waves){ascend(stage);return}
+    test(waves,stage,rehearse,false)
+ }
+ function test(waves,stage,rehearse=false,custom=true){
+    const h=hero;
     h.attack=-1;h.meditating=false;h.drop=h.wings=false;h.noticeTime=0;
     document.body.classList.remove('clean');
-    const shields=(Saga.data.path==='thunder'?4:3)+(typeof Races!=='undefined'?Races.current().stats.extraShield:0);
-    trial={h,i:stage,rehearse,waves,shields,left:shields,anchor:h.p.slice(),sea:offshore,
+    const shields=(rehearse?0:Fate.shields())+(Saga.data.path==='thunder'?4:3)+(typeof Races!=='undefined'?Races.current().stats.extraShield:0);
+    trial={h,i:stage,rehearse,custom,waves,shields,left:shields,anchor:h.p.slice(),sea:offshore,
       wave:1,t:0,period:3.35-.085*waves,window:1.3-.042*waves,aim:null,guarded:false,
       hit:null,age:0,hitAge:10,phase:'charge',early:0};
     audioCue('wind',.45);savePath();updatePanel()
@@ -68,9 +80,9 @@ const Heaven=(()=>{
  }
  function finish(pass,why){
    const f=trial;trial=null;updatePanel();
-   if(!pass){tell(why+(f.rehearse?' · Thử lại trong Thiên thư':' · Giữ nguyên tu vi, nhấn K thử lại'),5);return}
+   if(!pass){if(!f.rehearse)Fate.fail();tell(why+(f.rehearse?' · Thử lại trong Thiên thư':' · Giữ nguyên tu vi, nhấn K thử lại'),5);return}
    if(f.rehearse){tell('Vượt qua diễn luyện · Tu vi và cảnh giới giữ nguyên',4);return}
-   ascend(f.i)
+   if(f.custom)Fate.advance();else ascend(f.i)
  }
  function step(h,dt){
    if(bloom){
@@ -293,5 +305,5 @@ const Heaven=(()=>{
    rune('ring',p,X,Y,e.radius*1.55*smooth(.1,.87,u),s,Gold,.87*k);
    glow(core,2.24,c,.43*k);beam(p,add(p,Z,r*1.2),.46,c,light*.38)
  }
- return {events,cost,stages,install,step,begin,guard,draw,trance,zoom,get trial(){return trial},get bloom(){return bloom}}
+ return {events,cost,stages,test,announce,install,step,begin,guard,draw,trance,zoom,get trial(){return trial},get bloom(){return bloom}}
 })();
