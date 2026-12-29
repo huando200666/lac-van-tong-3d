@@ -164,8 +164,51 @@ const Frontier=(()=>{
       queue(a.model,u,v,z+.035*sin(b*19),s,a.walk?b:Math.atan2(a.x-hero.p[0],hero.p[1]-a.y),s,s*(1+.017*sin(b*7)))
    }
  }
+ // Local detail around pre-existing landmarks. Reuse the pooled petal, leaf,
+ // ripple, glyph and glint meshes rather than loading an extra province.
+ function detail(t,h,eye,instance,glow,rune,beam,level){
+   const q=chosenQuality;
+   if(!q||level<.05||h.p[0]>=edge)return;
+   const [x,y,z]=h.p;
+   if(offshore){
+     if(y>307&&y<783&&z>242){
+       const sun=[1,.793,.365];
+       for(let j=0;j<8*q;j++){
+         const a=j*2.4,r=18+5*(j%4);
+         const p=[cos(a)*r,Math.floor(y/60)*60+66+sin(a)*46,306+3*cos(a*2)];
+         if(!visible([...p,4,4,104],0,false))continue;
+         const f=.5+.5*cos(t*.89+j);
+         beam(p,add(p,Z,102),.07+f*.059,sun,(.21+.18*f)*level);
+         glow(add(p,Z,93-((t*4+j*16)%90)),.274,sun,level*.88,true)
+       }
+     }
+     return
+   }
+   if(hypot(x+96,y+39,z-13)<69){
+     for(let j=0;j<20;j++){
+       const a=j*2.399,r=7+sin(j*41)*3;
+       const p=[-96+cos(a)*r,-39+sin(a)*r,13.078+.035*sin(1.71*t+j)];
+       if(!visible([...p,1,1,2],0,false))continue;
+       const size=.24+.158*(1+sin(j*7));
+       const root=compose(at(p),RZ(.19*cos(.5*t+j)),sc(size));
+       for(let i=0;i<6;i++)instance('bud',compose(root,RZ(i*1.047),RX(-1.26),sc(1.819,1,1)),[.176,.521,.312],.93,3);
+       const tip=place(root,0,0,.289);
+       for(let i=0;i<9;i++)instance('bud',compose(root,at([0,0,.29]),RZ(i*2.4),RX(-.896+i*.1),sc(.74)),i>5?[1,.97,.79]:[1,.471,.625],.91,3);
+       glow(tip,.219,[1,.79,.256],.41+.16*sin(t+j));
+       if(j%3===1)rune('ring',p,X,Y,.5+(t*.46+j*.72)%1,t*.17,Mint,.167*level);
+     }
+   }
+   if(hypot(x,y+60,z-7)<51||hypot(x,y+278,z+49)<67){
+     for(let j=0;j<9*q*level;j++){
+        let a=j*2.39+t*.113,k=(t*.115+.618*j)%1;
+        const p=[cos(a)*18+6*sin(k*4),y< -157?-278+13*sin(a*2):-60+18*sin(a*1.84),(y< -157?-51:4.3)+10*(1-k)];
+        instance('bud',compose(at(p),RZ(a+t*1.94),RX(t+j),sc(.135)),j%2?[1,.596,.654]:[1,.784,.386],.84*sin(k*3.14),3)
+     }
+   }
+ }
  function people(t,h,eye,instance,glow,rune,beam){
    const [x,y,z]=h.p,level=opt.fx??[.34,.67,1,1.2][chosenQuality];
+   detail(t,h,eye,instance,glow,rune,beam,level);
    const w=weather(),rain=w===2||w===4,gust=climate()[2];
    if(rain||w===6||idx===2||idx===7||idx===8||w===5||(!offshore&&idx<0&&night>.65)){
       for(let j=0;j<(rain?118:46)*level;j++){

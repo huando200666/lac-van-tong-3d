@@ -808,13 +808,13 @@
   "path": "Vegetation/forest.glb.gz",
   "type": "Vegetation",
   "region": "Toàn tuyến",
-  "bytes": 68424,
+  "bytes": 384192,
   "metres": [
-   8.96,
-   9.37,
-   7.19
+   12.29,
+   11.31,
+   10.4
   ],
-  "triangles": 1532,
+  "triangles": 5088,
   "materials": [
    "wood",
    "leaves"
@@ -824,13 +824,13 @@
   "path": "Vegetation/forest.glb.gz",
   "type": "Vegetation",
   "region": "Toàn tuyến",
-  "bytes": 9384,
+  "bytes": 16056,
   "metres": [
-   8.04,
-   8.08,
-   6.85
+   8.59,
+   10.06,
+   6.45
   ],
-  "triangles": 132,
+  "triangles": 276,
   "materials": [
    "wood",
    "leaves"
@@ -840,13 +840,13 @@
   "path": "Vegetation/forest.glb.gz",
   "type": "Vegetation",
   "region": "Toàn tuyến",
-  "bytes": 68424,
+  "bytes": 488088,
   "metres": [
-   9.25,
-   9.66,
-   7.39
+   12.26,
+   8.95,
+   10.19
   ],
-  "triangles": 1532,
+  "triangles": 7428,
   "materials": [
    "wood",
    "leaves"
@@ -856,13 +856,13 @@
   "path": "Vegetation/forest.glb.gz",
   "type": "Vegetation",
   "region": "Toàn tuyến",
-  "bytes": 9384,
+  "bytes": 16056,
   "metres": [
-   8.13,
-   8.55,
-   7.24
+   8.59,
+   8.24,
+   6.45
   ],
-  "triangles": 132,
+  "triangles": 276,
   "materials": [
    "wood",
    "leaves"
@@ -872,13 +872,13 @@
   "path": "Vegetation/forest.glb.gz",
   "type": "Vegetation",
   "region": "Toàn tuyến",
-  "bytes": 57456,
+  "bytes": 248064,
   "metres": [
-   4.74,
-   10.16,
-   3.83
+   5.79,
+   11.84,
+   6.31
   ],
-  "triangles": 1080,
+  "triangles": 2432,
   "materials": [
    "wood",
    "leaves"
@@ -888,13 +888,45 @@
   "path": "Vegetation/forest.glb.gz",
   "type": "Vegetation",
   "region": "Toàn tuyến",
-  "bytes": 36720,
+  "bytes": 21264,
   "metres": [
-   4.56,
-   10.16,
-   4.01
+   3.83,
+   11.01,
+   5.1
   ],
-  "triangles": 504,
+  "triangles": 344,
+  "materials": [
+   "wood",
+   "leaves"
+  ]
+ },
+ "willow": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 479664,
+  "metres": [
+   11.95,
+   9.43,
+   10.49
+  ],
+  "triangles": 6024,
+  "materials": [
+   "wood",
+   "leaves"
+  ]
+ },
+ "willowFar": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 16056,
+  "metres": [
+   8.27,
+   8.55,
+   7.05
+  ],
+  "triangles": 276,
   "materials": [
    "wood",
    "leaves"
@@ -904,13 +936,13 @@
   "path": "Vegetation/forest.glb.gz",
   "type": "Vegetation",
   "region": "Toàn tuyến",
-  "bytes": 4896,
+  "bytes": 6120,
   "metres": [
-   2.2,
-   0.96,
-   1.76
+   1.79,
+   0.59,
+   1.61
   ],
-  "triangles": 48,
+  "triangles": 60,
   "materials": [
    "grass"
   ]
@@ -919,16 +951,61 @@
   "path": "Vegetation/forest.glb.gz",
   "type": "Vegetation",
   "region": "Toàn tuyến",
-  "bytes": 16704,
+  "bytes": 14112,
+  "metres": [
+   1.86,
+   0.63,
+   1.96
+  ],
+  "triangles": 240,
+  "materials": [
+   "grass"
+  ]
+ },
+ "wild": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 14112,
   "metres": [
    2.05,
-   1.1,
-   1.43
+   0.63,
+   1.78
   ],
-  "triangles": 336,
+  "triangles": 240,
   "materials": [
-   "grass",
-   "light"
+   "grass"
+  ]
+ },
+ "waterlily": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 44028,
+  "metres": [
+   1.85,
+   0.98,
+   1.62
+  ],
+  "triangles": 1018,
+  "materials": [
+   "leaves",
+   "gold"
+  ]
+ },
+ "creeper": {
+  "path": "Vegetation/forest.glb.gz",
+  "type": "Vegetation",
+  "region": "Toàn tuyến",
+  "bytes": 57120,
+  "metres": [
+   2.26,
+   2.91,
+   0.56
+  ],
+  "triangles": 560,
+  "materials": [
+   "leaves"
   ]
  },
  "lingHo": {

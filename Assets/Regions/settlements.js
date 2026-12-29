@@ -145,6 +145,12 @@ const Provinces=(()=>{
      fort(x+s*251,y+72,z,half,18,1.12);
      const u=x+s*88;
      put('pond',u,y-16,z-1.18,31,0,282,1);
+     for(let j=0;j<13;j++){
+       let v=y-148+21*j,t=j%2?1:-1;
+       if(abs(v-y)<12||abs(v-y+112)<12||abs(v-y-72)<12)continue;
+       for(let k=0;k<4;k++)put('waterlily',u+t*(10.55+2.6*cos(k*2.4+j)),v+2*k,z-1.107,1.056+.241*sin(k),k*1.157);
+       if(j%3===0)put('willow',u+t*17,v,z,1.25,j)
+     }
      for(let offset of [-112,0,72])put('span',u,y+offset,z+.18,1,0,1.54,.84);
      for(let a of [-1,1])for(let j=0;j<34;j++){
        const v=y-148+j*8;if(abs(v-y)<9||abs(v-y+112)<9||abs(v-y-72)<9)continue;
@@ -200,6 +206,15 @@ const Provinces=(()=>{
    tile(x-15,y+29,a,46,24,46);hall('jade',x-15,y+34,a,1.31,3);
    mark('shop','Luyện Đan Đường',x-15,y+23,a,{item:2});
    put('pond',x+18,y+4,z+.26,41,0,35,1);
+   for(let j=0;j<25;j++){
+     const a=j*2.399;
+     put('waterlily',x+18+16*cos(a),y+2+11*sin(a),z+.31,.76+.53*cos(j*9)**2,j)
+   }
+   for(let j=0;j<5;j++){
+      put('creeper',x+9+6*j,y+10,z+38,1.7+j%2,j*.4);
+      put('creeper',x-35+j*6,y+16.72,a,1.26+j*.24)
+   }
+   put('willow',x+41,y+4,z,1.14);
    peak(x+23,y+26,z+38,16,46,'pavilion');
    put('cascade',x+23,y+10,z+.15,18,0,1,38);
    for(let j=0;j<5;j++)put('crystal',x+18+4*cos(j),y+3*sin(j),z+.27,1.93);
@@ -278,6 +293,10 @@ const Provinces=(()=>{
      village(x,y,z,11);herd(x+99,y-38,'stag',8);
      for(let j=0;j<8;j++){tile(x-88,y-100+26*j,z+.11,56,22,.52,j%2?[.76,.65,.24]:green)}
      hall('jade',x+92,y+52,z,1.82,2);put('pond',x+84,y-21,z+.17,71,0,49,1);
+     for(let j=0;j<18;j++){
+       put('waterlily',x+88+23*sin(j*2.399),y-21+18*cos(j*2.399),z+.219,.93+.46*sin(j),j);
+       if(j%5===0)put('willow',x+122,y-42+j*2.96,z,1.51,j)
+     }
      put('skiff',x+83,y-23,z+.23,1.1,half);put('timber',x+57,y-21,z,21,0,5,.77,wood)
    }else if(i===6)city(x,y,z);
    else if(i===7)palace(x,y,z);

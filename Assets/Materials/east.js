@@ -31,7 +31,7 @@ const EastView=(()=>{
     if(k==5||k==6||k==7){
       float wind=sin(p.x*1.27+p.y*.59+t*3.)*.7+sin(p.x*2.7+t*6.)*.28;
       if(k==7)p.y+=gust*wind*.13*U.x;
-      else p.xy+=vec2(.95,.34)*gust*wind*(k==6?.27*U.y:.078);
+      else p.xy+=vec2(.95,.34)*gust*wind*(k==6?.113*U.y:.068);
     }
     if(k==14)p.x+=sin(t*.048+A.x)*27.;
    }
@@ -46,7 +46,7 @@ const EastView=(()=>{
  in vec2 uv;
  in vec3 p,n,col;
  flat in int k;
- uniform float night,t,farZ,wet,cloud,grade,flow,storm;
+ uniform float night,t,farZ,wet,cloud,grade,flow,storm,gust;
  uniform vec3 eye,sun;
  uniform sampler2D grain;
  uniform highp sampler2DShadow shadowDepth;
@@ -97,7 +97,22 @@ const EastView=(()=>{
         c=mix(c,vec3(.26,.368,.202),smoothstep(.48,.8,granite.b+N.z*.4)*.86);
         N=normalize(N+.72*(granite.grb-.5));
      }else N=normalize(N+.105*(g.grb-.5));
-   }else if(k==5||k==6){c*=.87+.38*g.b;ao=.89+.11*N.z;}
+   }else if(k==5||k==6){
+      float speck=textureLod(grain,(p.xz+p.y*.641)*.17,lod).b;
+      c*=.8+.37*g.b+(speck-.5)*.35;
+      ao=k==6?.43+.57*uv.y:.84+.15*N.z;
+      c+=.069*col*pow(max(.0,dot(view,-sun)),4.);
+   }else if(k==7){
+      vec2 cloth=uv-.5;
+      float r=length(cloth),theta=atan(cloth.y,cloth.x);
+      float braid=abs(r-.237-.043*cos(6.*theta+8.*r));
+      float border=min(.5-abs(cloth.x),.5-abs(cloth.y));
+      float thread=min(min(abs(border-.043),abs(border-.067)),min(braid,min(abs(r-.327),abs(r-.109))));
+      float gild=1.-smoothstep(.005,.016,thread);
+      c=mix(c*vec3(.81,.834,.94),vec3(.942,.718,.275),gild);
+      c*=.883+.163*cos(uv.x*14.8+gust*t*1.81+uv.y*2.8);
+      shine=.65*gild;metal=.411*gild;
+   }
    else if(k==3){metal=.72;shine=.72;}
    else if(k==8||k==9){
       vec2 U=k==8?p.xy:vec2(p.x,p.z*1.7);
@@ -223,10 +238,11 @@ const EastView=(()=>{
    if(o.loot!=null&&Frontier.gone(o.loot))return;
    const {id,x,y,z,l,w,h,a,color}=o,dx=x-eyePos[0],dy=y-eyePos[1],d=hypot(dx,dy),r=max(w,l);
    if(d>range+r*4||!seen(x,y,z+h*3,r*9,h*9))return;
+   if(['wild','creeper','waterlily'].includes(id)&&d>59+settings.q*43)return;
    if(d>range*.78&&['lamp','rail','urn','herb','crystal','coffer','pennant'].includes(id))return;
    let far=d>min(340,(52+settings.q*43)*max(1,l*.69))&&shapes.has(id+'Far');
-   const sway=o.sail?.22*sin(clock*.73+x):0;
-   queue(id+(far?'Far':''),x,y+sway*9,z+sway*.3,l,a,w,h,color);
+   const sway=o.sail?.22*sin(clock*.73+x):id==='waterlily'?.023*sin(clock*2.3+x):0;
+   queue(id+(far?'Far':''),x,y+sway*(o.sail?9:1),z+sway*(o.sail?.3:1),l,a,w,h,color);
    if(settings.shadow&&d<225&&['inn','court','villa','pavilion','watch','jade','bloom','pine','yurt','idol','lamp'].includes(id)){
      let b=['bloom','pine','idol','lamp'].includes(id)?5:16;
      queue('shade',x+l*1.2,y-l,z+.17,b*l*1.26,a,b*w,1)
@@ -240,9 +256,20 @@ const EastView=(()=>{
      if(q[1]>.24||q[3]||a<edge+35||!seen(a,b,q[0]+6,11,19))continue;
      const c=RangeLand.sites[RangeLand.region(a,b)];
      if(hypot(a-c[1],b-c[2])<((c===RangeLand.sites[6]||c===RangeLand.sites[7])?346:c===RangeLand.sites[8]?158:117))continue;
-     const id=v<.19?'rock':v<.25?'bloom':v<.42?'bamboo':'pine';
+     const dx=height(a+6,b)-height(a-6,b),dy=height(a,b+6)-height(a,b-6);
+     const steep=hypot(dx,dy)>7.8;
+     const id=v<.19||steep?'rock':v<.26?'bloom':v<.42?'bamboo':'pine';
      if(meadow&&i>5)continue;
-     queue(id+(id!=='rock'&&d>124?'Far':''),a,b,height(a,b)-.51,l,i,l,l*(id==='rock'?2:1))
+     const depth=hypot(a-eyePos[0],b-eyePos[1]);
+     const lod=depth>(35+settings.q*29);
+     const tint=.879+.116*sin(i*27.02);
+     queue(id+(id!=='rock'&&lod?'Far':''),a,b,height(a,b)-.51,l,i,l,l*(id==='rock'?2:1),[tint,.96+.09*cos(i),tint]);
+     if(!meadow&&!steep&&!lod&&settings.grass>.1&&id!=='rock'&&i%3===0){
+       for(let k=0;k<2;k++){
+         const x=a+6*cos(k*2.49+i),y=b+8*sin(k*2.49+i),s=l*(.44+.27*k);
+         queue(id+'Far',x,y,height(x,y)-.34,s,4.1*i+k,s,s)
+       }
+     }
    }
    if(settings.grass>0&&d<203){
      const count=ceil(340*settings.grass);
@@ -251,7 +278,8 @@ const EastView=(()=>{
        if(hypot(eyePos[0]-a,eyePos[1]-b)>82||!seen(a,b,eyePos[2],2,83))continue;
        const q=cell(8*Math.round(a/8),8*Math.round(b/8));
        if(q[1]>.12||q[3]||abs(a-7744)<298&&abs(b-1432)<288)continue;
-       queue('tuft',a,b,height(a,b),1.22+j%4*.19,j)
+       const size=.76+j%4*.108;
+       queue(j%8===0&&settings.q>0?'wild':'tuft',a,b,height(a,b),size,j,size,size*(.68+.32*Math.min(1,hypot(a-eyePos[0],b-eyePos[1])/7)))
      }
    }
    if(x<2770&&x+160>2200)for(let j=y+8;j<y+160;j+=16)if(j>2128&&j<5280){
@@ -262,7 +290,7 @@ const EastView=(()=>{
    if(settings.clouds&&region===8)queue('cloud',x+84,y+65,146+22*sin(x+y),344,0,238,1)
  }
  function shadowPass(eye,options,uniform){
-    const size=options.q>1?2048:1280;
+    const size=!options.shadow?1:options.q===0?768:options.q>1?2048:1280;
     if(!depthTexture||size!==shadowSize){
        if(depthTexture){gl.deleteTexture(depthTexture);gl.deleteFramebuffer(lightFbo)}
        depthTexture=gl.createTexture();gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,depthTexture);
@@ -284,7 +312,7 @@ const EastView=(()=>{
       gl.clear(gl.DEPTH_BUFFER_BIT);uniform('pass',1);
       gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.45,2);
       for(const [name,m] of shapes){
-        if(!m.n||['shade','cloud','pond','cascade','tuft'].includes(name))continue;
+        if(!m.n||['shade','cloud','pond','cascade','tuft','wild','waterlily','creeper'].includes(name))continue;
         gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.instances);
         gl.bufferData(gl.ARRAY_BUFFER,m.data.subarray(0,m.n*11),gl.DYNAMIC_DRAW);
         gl.drawElementsInstanced(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0,m.n);m.upload=stamp

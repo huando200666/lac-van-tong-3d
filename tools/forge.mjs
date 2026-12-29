@@ -319,29 +319,107 @@ for(const name of ['pond','cascade','cloud','shade'])asset(name,()=>{
  else quad([-.5,-.5,0],[.5,-.5,0],[.5,.5,0],[-.5,.5,0],name==='pond'?'389aaf':'ffffff',name==='pond'?water:name==='shade'?shade:14)
 });
 save('Terrain','mount','Đông Lĩnh • Thiên Vân');
-for(const name of ['pine','bloom','bamboo'])asset(name,()=>{
- const bamboo=name==='bamboo';
- for(let j=0;j<(bamboo?6:1);j++){
-   let x=j?.91*cos(j*3):0,y=j?1.21*sin(j*3):0;
-   tube([x,y,-1],[x+.64,y,5.6+j*.71],bamboo?.088:.53,bamboo?'65823a':oak,wood,6,bamboo?.05:.21);
-   for(let i=0;i<(bamboo?3:lite?5:10);i++){
-     let r=bamboo?.86:2.78-.195*i,a=T*i*.38+j*1.43,z=3+i*(lite?.84:.45)+j*.71;
-     let p=x+.51+r*cos(a),q=y+r*sin(a);
-     tube([x+.41,y,z*.79],[p,q,z],bamboo?.052:lite?.14:.21,bamboo?'729649':oak,wood,4,.04);
-     for(let s=0;s<(lite||bamboo?1:3);s++){
-       let w=(bamboo?.7:s?1.36:1.88)*(.8+rnd()*.49);
-       oval(p+s*.39*cos(a+2*s),q+s*.26*sin(a),z+s*.28,w,w*.79,w*(name==='bloom'?.69:.43),name==='bloom'?['c77988','ec9fae','f8c1bd'][s]:bamboo?'638645':['244f40','386339','65853f'][s],leaf,lite?4:6,lite?2:4)
+// Bent blade geometry and small secondary branches. Fully modeled near crowns,
+// simple irregular silhouettes at range. Coordinates follow a seeded growth spiral.
+function spray(x,y,z,r,a,base,tip,num=9,wide=.12){
+ for(let j=0;j<num;j++){
+   const b=a+2.399*j,dx=cos(b),dy=sin(b),v=.44+.66*rnd();
+   const X=x+r*v*dx,Y=y+r*v*dy,H=z+r*(rnd()-.45)*.63,w=wide*r;
+   quad([x,y,z],[X-w*dy,Y+w*dx,H],[X+.38*r*dx,Y+.38*r*dy,H-r*.15],[X+w*dy,Y-w*dx,H+.067*r],j%3?base:tip,leaf)
+ }
+}
+for(const name of ['pine','bloom','bamboo','willow'])asset(name,()=>{
+ const bamboo=name==='bamboo',pink=name==='bloom',willow=name==='willow';
+ const cols=pink?['a94d68','e58a9c','ffcabb']:bamboo?['356535','62974b','93b649']:willow?['4b712e','77933d','adc756']:['173c30','305e39','70904c'];
+ const stems=bamboo?(lite?4:8):1,h0=willow?6.9:pink?6.25:8.66;
+ for(let j=0;j<stems;j++){
+   const a0=j*2.39,dx=cos(a0),dy=sin(a0),x=j?.897*dx:0,y=j?1.29*dy:0,H=h0+(bamboo?1.94*sin(j*4.33):0);
+   const knot=t=>[x+.62*dx*t+.37*sin(t*4)*(!bamboo),y+.39*t*dy-.27*t*(1-t),H*t];
+   const radius=bamboo?.083:.425;
+   if(lite)tube([x,y,-1],knot(1),radius,bamboo?'668841':oak,wood,5,.074);
+   else for(let i=0;i<6;i++){
+      let r=radius*(1-.124*i);
+      tube(knot(i?i/6:-.17),knot((i+1)/6),r,bamboo?'6b9344':oak,wood,bamboo?5:8,r-.122*radius);
+      if(bamboo)tube(knot(i/6),knot(i/6+.007),r*1.26,'b3bc61',wood,5)
+   }
+   const count=bamboo?(lite?2:4):lite?7:13;
+   for(let i=0;i<count;i++){
+     const t=i/count,a=2.399*i+a0+.28*sin(i),r=bamboo?.925:willow?2.98-t*.72:3.27-2.52*t;
+     const o=knot(.34+.61*t),u=cos(a),v=sin(a),end=[o[0]+r*u,o[1]+r*v,o[2]+(bamboo?.62:1.27+.42*sin(i))];
+     const mid=[o[0]+.55*r*u-v*.24,o[1]+.55*r*v+u*.24,o[2]+.36];
+     if(lite)tube(o,end,bamboo?.034:.11,oak,wood,4,.031);
+     else{
+       tube(o,mid,bamboo?.04:.153,bamboo?'617938':oak,wood,5,bamboo?.035:.095);
+       tube(mid,end,bamboo?.036:.098,bamboo?'617938':oak,wood,5,.025)
+     }
+     let [p,q,z]=end,w=bamboo?.674:1.843-.61*t;
+     if(lite){
+        oval(p,q,z,w,w*.84,w*(pink?.51:.32),cols[i%2],leaf,5,3);
+        continue
+     }
+     if(bamboo){spray(p,q,z,w,a,cols[1],cols[2],13,.083);continue}
+     for(let k=0;k<3;k++){
+        const b=a+2.39*k,R=w*(k?.74:1);
+        let X=p+.54*R*cos(b),Y=q+.54*R*sin(b),Z=z+.31*k;
+        if(k)tube(mid,[X,Y,Z],.053,oak,wood,4,.023);
+        grid(7,4,(u,v)=>{
+          let s=T*u,d=sin(.03+3.09*v)*R*(1+.122*cos(s*4+k)+.11*sin(s*6));
+          return [X+d*cos(s),Y+.84*d*sin(s),Z-(pink?.47:.259)*R*cos(.03+3.09*v)+.109*cos(s*3)*d]
+        },cols[k],leaf);
+        for(let m=0;m<6;m++){
+          let b2=b+T*m/6,px=X+cos(b2)*R*.85,py=Y+sin(b2)*R*.69,pz=Z+.18*sin(3*m);
+          spray(px,py,pz,R*.4,b2,cols[k],cols[2],5,.188);
+          if(pink&&k===2)oval(px,py,pz,.25,.25,.256,'ffdfd9',leaf,5,3);
+          if(willow&&k===0){
+            const d=1.2+2*rnd();
+            for(let a=0;a<6;a++){
+              let h=pz-a*d/6;
+              quad([px-.105,py,h],[px+.102,py+.095,h],[px+.08,py+.12,h-d/6],[px-.063,py,h-d/6],cols[1+((m+a)%2)],leaf)
+            }
+          }
+        }
      }
    }
  }
 },true);
-for(let n of ['tuft','herb'])asset(n,()=>{
- for(let i=0;i<24;i++){
-   let a=i*2.4,x=cos(a)*rnd(),y=sin(a)*rnd(),z=rnd()*.56+.26;
-   quad([x-.086,y,-.15],[x+.087,y,-.15],[x+.23,y+.11,z],[x+.21,y+.11,z],n==='herb'?'5ab446':i%3?'b2b550':'7a933b',grass);
-   if(n==='herb'&&i%4===0)oval(x+.22,y+.11,z,.11,.11,.13,'f98182',window)
+for(let name of ['tuft','herb','wild'])asset(name,()=>{
+ for(let i=0;i<30;i++){
+   const a=i*2.399,x=cos(a)*rnd(),y=sin(a)*rnd(),h=.145+rnd()*.367,d=.069+.268*rnd(),w=.011+.026*rnd(),X=cos(2*a),Y=sin(2*a);
+   const glume=name==='wild',c=name==='herb'?'5d9331':glume?'698943':['8e9d43','728939','b7ac57','b8a447'][i%4];
+   const tip=[x+X*d,y+Y*d,h];
+   quad([x-w*Y,y+w*X,-.09],[x+w*Y,y-w*X,-.09],[tip[0]+.006*Y,tip[1]-.006*X,h],tip,c,grass);
+   if(name!=='tuft'&&i%5===0){
+      const color=glume?(i%2?'d7a7dc':'f9db66'):'ec715f';
+      oval(...tip,.046,.047,.047,color,grass,5,3)
+   }
  }
 });
+asset('waterlily',()=>{
+  for(let j=0;j<5;j++){
+    const a=j*2.399,r=.29+.27*rnd(),x=.563*cos(a),y=.569*sin(a);
+    grid(10,2,(u,v)=>[x+r*cos(5.99*u)*v,y+.91*r*sin(5.99*u)*v,.041+j*.009+.038*v*v],['316839','619341','507c36'][j%3],leaf)
+  }
+  tube([0,0,-.32],[0,0,.263],.023,'5f7c32',leaf);
+  for(let j=0;j<19;j++){
+    const a=T*j/9+(j>=9?.44:0),h=j>=9?.412:.25,r=j>=9?.177:.321;
+    grid(4,5,(u,v)=>{
+       const w=.124*(2*u-1)*sin(v*3.106),d=r*v;
+       return [d*cos(a)-w*sin(a),d*sin(a)+w*cos(a),.243+h*v*v+.06*(2*u-1)**2*sin(3.106*v)]
+    },j>=9?'fff2ec':j%2?'ef8aa8':'f5afbf',leaf)
+  }
+  oval(0,0,.356,.086,.086,.1,'ffbc34',gold)
+});
+asset('creeper',()=>{
+  for(let j=0;j<5;j++){
+    const x=j*.41,d=1.73+1.28*rnd();
+    for(let i=0;i<8;i++){
+       const q=x+.135*cos(i+j),z=-d*i/8;
+       tube([q,0,z],[x+.135*cos(i+j+1),0,z-d/8],.022,'566d31',leaf,3);
+       spray(q,-.034,z,.19,i, i%2?'62883a':'458040','a0b742',4,.27)
+    }
+  }
+});
+
 save('Vegetation','forest','Toàn tuyến');
 import {sculpt} from "./spirits.mjs";
 import {pack} from "./pack.mjs";
