@@ -98,6 +98,11 @@ const Workshop=(()=>{
        a.bag[0]-=2;d.ingot++;spawn('daostamp',Gold);return 'Đã tinh luyện 1 thỏi'
     }
     if(!o)return 'Rèn và đeo một pháp bảo trong F8 trước';
+    if(cmd==='sand'){
+       const n=Expedition.state.sand,msg=Expedition.forge(o);
+       if(Expedition.state.sand<n)spawn(o.model,Gold);
+       return msg
+    }
     if(cmd==='repair')return Relics.forge(o,'mend');
     if(cmd==='raise')return Relics.forge(o,'feed');
     if(/^engrave[123]$/.test(cmd)){
@@ -109,7 +114,7 @@ const Workshop=(()=>{
  const within=(i,h=hero)=>field?.i===i&&field.world===scene()&&dist(h.p,field.p)<field.radius;
  const guarded=()=>Dwelling.data.defense>0&&Dwelling.home();
  const defend=h=>!Fate.mode?1:within(1,h)?.62:guarded()?.69:1;
- const bonus=()=>!Fate.mode?1:(d.poison>0?.8:1)*(within(0)?1.36:1)*(1+Dwelling.influence());
+ const bonus=()=>!Fate.mode?1:(d.poison>0?.8:1)*(within(0)?1.36:1)*(1+Dwelling.influence())*(Dwelling.home()?1+.08*Council.data.vein:1);
  function form(cmd){
     if(hero.cast>=0||Heaven.trial||Orders.trial||hero.watch||Gameplay.inWave)return 'Hãy kết thúc thử thách trước';
     if(cmd==='return'){
@@ -185,6 +190,7 @@ const Workshop=(()=>{
     const o=Relics.current();
     return '<h3>'+(o?.name||'Chưa đeo pháp bảo')+'</h3><p>Rèn pháp bảo trong Tàng Bảo Các. Mỗi món giữ một dấu. Khắc dấu mới thay dấu cũ.</p>'+
        nav([btn('refine','Tinh luyện','2 thiết · 10 linh lực'),btn('repair','Sửa pháp bảo','6 linh thạch'),btn('raise','Bồi dưỡng','Pháp bảo bản mệnh')])+
+       (Expedition.state.sand?btn('sand','Luyện tinh sa · Còn '+Expedition.state.sand,'Dùng 1 tinh sa · Bản mệnh +2 bồi dưỡng và đầy độ bền'):'')+
        (o?nav(['Uy lực +18%','Giáp +6,5%','Hồi linh lực +20%'].map((t,i)=>btn('engrave'+(i+1),(d.etch[o.id]===i+1?'◆ ':'')+skills[i+1],t)))+'<small>Chi phí khắc · 1 tinh thiết và 15 linh lực</small>':'')
  }
  function matrix(){
@@ -192,20 +198,20 @@ const Workshop=(()=>{
       '<div class="fGrid">'+seals.map(([n,m,g],i)=>btn('seal'+i,n,Treasury.gateNames[g]+' · '+m)).join('')+'</div>'+
       (warp?btn('return','Truyền tống về trận'):'')+'<p>Hồi trận '+ceil(d.cool)+' s · Hộ sơn '+ceil(Dwelling.data.defense)+' s</p>'
  }
- const tabs=['Phường thị','Đan phòng','Xưởng rèn','Trận pháp','Động phủ'];
+ const tabs=['Phường thị','Đan phòng','Xưởng rèn','Trận pháp','Động phủ','Khách thương'];
  function select(){tab=0;note='';fine=false}
  function panel(){
     const a=market.player;
-    return nav(tabs.map((n,i)=>btn('tab'+i,(i===tab?'◆ ':'')+n)).concat(btn('back','Đạo lộ')))+
+    return nav((Dwelling.data.sect?[...tabs,'Hội đường']:tabs).map((n,i)=>btn('tab'+i,(i===tab?'◆ ':'')+n)).concat(btn('back','Đạo lộ')))+
       '<small>'+a.money+' linh thạch · '+a.bag[0]+' huyền thiết · '+d.ingot+' tinh thiết · '+a.bag[1]+' linh thảo · '+a.bag[2]+' đan · '+floor(Gameplay.mp)+' linh lực</small>'+
-      (note?'<p class="fMail" role="status">'+note+'</p>':'')+[()=>Exchange.panel(btn,nav),kitchen,smith,matrix,()=>Dwelling.panel(btn,nav)][tab]()
+      (note?'<p class="fMail" role="status">'+note+'</p>':'')+[()=>Exchange.panel(btn,nav),kitchen,smith,matrix,()=>Dwelling.panel(btn,nav),()=>Caravans.panel(btn,nav),()=>Council.panel(btn,nav)][tab]()
  }
  function handle(cmd){
     if(cmd==='open'){select();return}
     if(cmd==='back')return cmd;
     if(cmd.startsWith('tab')){tab=+cmd[3];note='';return}
     if(Fate.data.step<3){note='Giao thuốc ở Thanh Khê trước';return}
-    const result=[Exchange.handle,brew,craft,form,Dwelling.handle][tab](cmd);
+    const result=[Exchange.handle,brew,craft,form,Dwelling.handle,Caravans.handle,Council.handle][tab](cmd);
     if(['close','guide','retreat'].includes(result)){savePath();return result}
     note=result||'';savePath()
  }

@@ -10,6 +10,13 @@ Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhâ
 
 Nhân vật mới bắt đầu năm 16 tuổi. Chọn gia đình và linh căn, dùng **L** hái thuốc, theo dấu tới sân tập rồi dùng **J** ba lần. **F6** mở Đạo lộ để khảo hạch, bế quan, chuẩn bị hộ phù và phá tâm ma. Ô lưu Tự do vẫn ở đường dẫn cũ.
 
+### Dấu chân sói và Hội đường
+
+- **F10 → Dấu chân sói** mở chuyến thám hiểm ba ngày tại Mộ Lan từ Trúc Cơ. Chọn cứu linh lang hoặc giữ mạch quặng rồi dự ba vòng đấu pháp ở Đại Tấn từ Kết Đan.
+- Ở Thanh Khê, thắng đồng môn trong **F7** để lấy một điểm khảo hạch dự phòng. Sau khi đạt Trúc Cơ, **F6** cho phép làm tán tu hoặc chọn minh hữu.
+- **[ → Khách thương** cho phép mua bán với hai đại diện thay phiên. 2.000 hồ sơ thương nhân được mô phỏng theo lịch. Cứ bốn phiên có một lần đấu giá pháp bảo.
+- **[ → Hội đường** mở sau khi lập Thanh Khê Môn. Xây vọng lâu, dẫn linh mạch, giao việc cho đệ tử và ký minh ước. [Hướng dẫn và kết quả đo](docs/chung-dao.md).
+
 ### Trấn giới
 
 Sau khi đạt **Chí Tôn** và hoàn thành chuỗi nhiệm vụ Linh Giới, chọn **F6 → Trấn giới**. Ba đối thủ trấn giữ Đài quan chiến, Nam Ly Yêu Địa và Lạc Nhật Chi Mộ. Đoạt giới môn để hợp hai pháp tắc và luyện giới ấn cho pháp bảo bản mệnh.

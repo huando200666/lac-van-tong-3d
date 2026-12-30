@@ -30,7 +30,7 @@ const Fate=(()=>{
    {name:'Nhà chèo đò',desc:'Thẩm gia trả thêm tiền công và chỉ cách rèn thể.',clan:2}
  ];
  const d={v:1,origin:-1,root:0,tier:0,qi:0,step:0,cuts:0,choice:'',age:16,time:0,body:0,calm:0,base:60,injury:0,
-   merit:0,exam:'',manual:'',breaths:0,insight:0,laws:0,guard:0,heart:0,tribulation:false,years:0,history:[]};
+   merit:0,exam:'',peer:false,allegiance:-2,manual:'',breaths:0,insight:0,laws:0,guard:0,heart:0,tribulation:false,years:0,history:[]};
  const early=()=>mode&&d.tier<tiers.length;
  const current=()=>tiers[d.tier];
  const cap=()=>early()?current().cap:cost[dao.stage];
@@ -57,6 +57,8 @@ const Fate=(()=>{
        if(!Number.isFinite(rec[k]))continue;
        const v=max(0,min(rec[k],m));d[k]=['qi','time','body','calm','base'].includes(k)?v:floor(v)
     }
+    d.peer=rec.peer===true;
+    if(d.tier>=15&&Number.isInteger(rec.allegiance)&&rec.allegiance>=-1&&rec.allegiance<20)d.allegiance=rec.allegiance;
     if(early())d.qi=min(current().cap,d.qi);
     d.tribulation=rec.tribulation===true;
     for(const [k,values] of Object.entries({choice:['give','sell'],exam:['Tạp dịch','Ngoại môn','Nội môn'],manual:['Trường Xuân','Thiết Cốt','Tĩnh Thủy']}))if(values.includes(rec[k]))d[k]=rec[k];
@@ -90,7 +92,8 @@ const Fate=(()=>{
     if(!mode)return 1;
     const root=d.root===0&&market.player.bag[1]?1.21:d.root===2?1.09:1;
     const method=d.manual==='Trường Xuân'?1.22:d.manual==='Tĩnh Thủy'?1.06:1;
-    return root*method*Workshop.bonus()*(Chronicle.benefit('oath',1)?1.08:1)*(1+Relics.mod("train"))*(.68+.31*sense()+d.insight*.002+d.calm*.0017)*(1-.1*d.injury)*(d.age>=limit()?.5:1)
+    const field=d.allegiance===-1&&!Exchange.atStall()&&!Dwelling.home()&&!Orders.retreat(hero);
+    return root*method*(field?1.12:1)*Workshop.bonus()*(Chronicle.benefit('oath',1)?1.08:1)*(1+Relics.mod("train"))*(.68+.31*sense()+d.insight*.002+d.calm*.0017)*(1-.1*d.injury)*(d.age>=limit()?.5:1)
  }
  function power(){
    if(!mode)return 1;
@@ -148,7 +151,14 @@ const Fate=(()=>{
     pin()
  }
  function grade(){
-    return +(d.body>=28)+ +(d.calm>=20)+ +(d.breaths>=1)
+    return min(3,+(d.body>=28)+ +(d.calm>=20)+ +(d.breaths>=1)+Number(d.peer))
+ }
+ function ties(){
+    const partner=d.allegiance,known=Orders.groups.filter(g=>g.i===18||g.leader.life?.r.known&&g.leader.life.r.trust>=10);
+    const current=partner===-2?'Chưa chọn':partner===-1?'Tán tu':'Minh hữu '+Orders.groups[partner].name;
+    return '<h3>Thân phận · '+current+'</h3><p>Tán tu tụ khí nhanh hơn 12% ngoài phường thị và động phủ. Giúp môn phái đã kết giao trong Lịch thế sự nhận thêm 2 cống hiến. Từ 10 tín nhiệm với một tông chủ đã gặp, có thể chọn môn phái của họ.</p>'+
+       '<small>'+(partner===-2?'Lần chọn đầu miễn phí':'Đổi thân phận tốn 3 cống hiến')+' · Giữ công pháp đã học.</small><div class="baoNav">'+
+       (partner===-1?'':btn('tie-1','Làm tán tu'))+known.filter(g=>g.i!==partner).map(g=>btn('tie'+g.i,'Kết giao '+g.name)).join('')+'</div>'
  }
  function study(i){
    if(!early()||d.tier<4||d.exam)return;
@@ -226,6 +236,14 @@ const Fate=(()=>{
     if(!mode||d.step<3)return;
     if(Heaven.trial||Heaven.bloom||hero.cast>=0||heart){say('Hãy chờ kết thúc thử thách');return}
     let note='';
+    if(/^tie(-1|[0-9]|1[0-9])$/.test(action)){
+       const id=Number(action.slice(3)),g=Orders.groups[id],fee=d.allegiance===-2?0:3;
+       if(d.tier<15||!d.exam||id===d.allegiance)return;
+       if(id>=0&&id!==18&&(!g.leader.life?.r.known||g.leader.life.r.trust<10))return;
+       if(d.merit<fee){say('Cần 3 cống hiến để đổi thân phận');return}
+       d.merit-=fee;d.allegiance=id;note=id===-1?'Rời môn làm tán tu':'Kết giao với '+g.name;
+       log(note);savePath();pin();say(note);return
+    }
     switch(action){
       case 'quiet':
         if(!Gameplay.spendMp(20)){say('Cần 20 linh lực · Chờ hồi phục');return}
@@ -353,7 +371,8 @@ const Fate=(()=>{
        '<div class="fStats">'+meter('Tu vi',floor(xp())+' / '+(cap()||'Viên mãn'))+meter('Thọ nguyên',d.age+' / '+(Number.isFinite(maxAge)?maxAge:'∞'))+meter('Thể chất',floor(d.body))+meter('Tâm cảnh',floor(d.calm))+meter('Căn cơ',round(d.base))+meter('Ngộ tính',d.insight)+meter('Thương thế',d.injury+' / 5')+meter('Tâm ma đã vượt',d.heart)+meter('Pháp tắc',d.laws)+meter('Hộ phù',d.guard+' / 2')+meter('Cống hiến',d.merit)+meter('Linh thạch',a.money)+'</div>'+
        '<div class="fRow"><strong>'+subtitle+'</strong>'+btn('guide',point()?'Về bến và dẫn đường':'Trở lại','fGold')+'</div>';
      body+=Society.summary()+TreasuryBook.summary()+Hangar.summary()+Chronicle.summary()+Workshop.summary()+Almanac.summary()+Dominion.summary();
-     if(exam)body+='<h3>Khảo hạch · '+grade()+' / 3</h3><p>Đạt 28 thể chất bằng chạy bộ, 20 tâm cảnh bằng nhập định, tụ khí đúng nhịp một lần bằng Enter. Điểm hiện tại xếp bạn vào '+(grade()===3?'nội môn':grade()===2?'ngoại môn':'hàng tạp dịch')+'. Có thể luyện thêm trước khi chọn công pháp.</p><div class="fGrid">'+btn('study0','Trường Xuân · Tụ khí +22%')+btn('study1','Thiết Cốt · Hộ thể +1')+btn('study2','Tĩnh Thủy · Tịnh tâm nhanh')+'</div>';
+     if(exam)body+='<h3>Khảo hạch · '+grade()+' / 3</h3><p>Đạt 28 thể chất bằng chạy bộ, 20 tâm cảnh bằng nhập định, tụ khí đúng nhịp một lần bằng Enter. Điểm hiện tại xếp bạn vào '+(grade()===3?'nội môn':grade()===2?'ngoại môn':'hàng tạp dịch')+'. '+(d.peer?'Đã thắng đồng môn, cộng một điểm dự phòng.':'Tùy chọn ở Thanh Khê · Dùng F7 tỉ thí với một đệ tử ở bến, thắng được bù một điểm còn thiếu.')+'</p><div class="fGrid">'+btn('study0','Trường Xuân · Tụ khí +22%')+btn('study1','Thiết Cốt · Hộ thể +1')+btn('study2','Tĩnh Thủy · Tịnh tâm nhanh')+'</div>';
+     if(d.exam&&d.tier>=15)body+=ties();
      if(d.step===3)body+='<h3>'+(d.manual||'Nhập môn')+'</h3><small>Linh thảo × '+a.bag[1]+'　 Tụ Khí Đan × '+a.bag[2]+'　 Huyền thiết × '+a.bag[0]+'</small><div class="fGrid">'+btn('quiet','Điều tức<small>20 linh lực · Tâm cảnh +12, ngộ tính +1</small>')+btn('heal','Điều dưỡng<small>1 linh thảo hoặc 40 linh lực · Hồi căn cơ, trị thương</small>')+btn('guard','Khắc hộ phù<small>1 đan hoặc 2 huyền thiết · Đỡ thêm một đợt</small>')+btn('retreat','Bế quan một năm<small>1 đan · Tại Thanh Khê, động phủ hoặc linh địa</small>')+(!early()?btn('heart','Phá tâm ma<small>20 tâm cảnh · Ghi nhớ ba ấn</small>')+btn('law','Ngộ pháp tắc<small>13 tâm cảnh và 42 linh lực · Tại các thánh địa</small>'):'')+'</div>';
      body+='<p class="fHint">'+(early()?'Mở Tộc Kỹ ở Luyện Khí, ngự kiếm ở Trúc Cơ, Phong Lôi Sí ở Kết Đan và Đại Canh khi kết Nguyên Anh. ':'')+'Một năm trôi qua sau 20 phút chơi. Cạn thọ nguyên làm chậm tụ khí. Tĩnh tâm để đột phá và kéo dài tuổi thọ.</p><div id="fHistory"></div><div class="fRow"><small>Ô lưu Phàm Nhân · '+(dao.saveOK?'Trên thiết bị':'Chỉ trong phiên này')+'</small><a href="./">Ô Tự do　↗</a></div>'
    }
@@ -414,6 +433,9 @@ const Fate=(()=>{
      const ink=e.target.closest('[data-ink]');
      if(ink&&mode&&d.origin>=0){
        const result=Chronicle.handle(ink.dataset.ink);
+       if(result==='route'||result==='fight'){
+          close();if(result==='route')Expedition.guide();return
+       }
        if(result==='guide'||result==='boss'){close();Chronicle[result]();return}
        tab=result==='back'?0:5;render();dialog.scrollTop=0;return
      }

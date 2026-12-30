@@ -418,6 +418,7 @@ const Orders=(()=>{
        if(j<fx*spokes)glow(path(w*2,r*.87,v*r*1.4),.086*r,Gold,A*sin(v*PI),true)
      }
    }
+   if(Fate.mode)Caravans.draw(t,h,monk);
    if(Fate.mode&&Dominion.battle)Dominion.draw(t,h,monk,rune,glow,beam,bolt);
    for(const m of neighbors()){
      if(m.life?.boarded)continue;

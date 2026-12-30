@@ -10,26 +10,39 @@ const Landscape=(()=>{
    const bytes=new Uint8Array(buffer,offset,nv*16);
    const src=new Uint32Array(buffer,offset+nv*16,ne);
    const count=levels[levels.length-1],extra=new Uint32Array(count);
-   const grid=new Map(),mapping=new Int32Array(nv);
+   const grid=new Map(),mapping=new Uint32Array(nv);
+   const original=new Uint32Array(Math.min(count,nv)+1);
    // Reuse indices, including those of faces that collapse to a line.
    function vertex(i){
-     if(mapping[i])return mapping[i]-1;
+     if(mapping[i])return mapping[i];
      const k=bytes[i*16+15];
      const s=feature?(id===-32||id===-33 ? .39 : .64):
          k===3?5.42:k===4||k===14?1.94:k===1||k===2||k===26?1.12:2.47;
      const x=Math.round(pos[4*i]/s),y=Math.round(pos[4*i+1]/s),z=Math.round(pos[4*i+2]/s);
      const cell=((x*8192+y)*8192+z)*64+k;
      let target=grid.get(cell);
-     if(target===undefined){grid.set(cell,i);target=i}
-     mapping[i]=target+1;
+     if(target===undefined){target=grid.size+1;grid.set(cell,target);original[target]=i}
+     mapping[i]=target;
      return target;
    }
+   // Several cliff faces collapse onto exactly the same three source
+   // vertices. Only merge within a tile so independent LODs stay watertight.
+   // Give each grid cell a compact index. The 3 x 17-bit key fits in 53 bits.
+   const faces=new Set();
    let cursor=ne-count,w=0;
    for(const tile of tiles){
      const start=w,end=cursor+tile[5+levels.length];
+     faces.clear();
      for(;cursor<end;cursor+=3){
         const a=vertex(src[cursor]),b=vertex(src[cursor+1]),c=vertex(src[cursor+2]);
-        if(a!==b&&b!==c&&c!==a){extra[w++]=a;extra[w++]=b;extra[w++]=c}
+        if(a===b||b===c||c===a)continue;
+        if(grid.size<131072){
+           const lo=Math.min(a,b,c),hi=Math.max(a,b,c),mid=a+b+c-lo-hi;
+           const key=(lo*131072+mid)*131072+hi;
+           if(faces.has(key))continue;
+           faces.add(key)
+        }
+        extra[w++]=original[a];extra[w++]=original[b];extra[w++]=original[c]
      }
      tile.farStart=ne+start;tile.farCount=w-start;tile.distant=false;
    }

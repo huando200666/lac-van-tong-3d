@@ -118,6 +118,7 @@ const Almanac=(()=>{
      if(k===5)market.player.money+=12;
      if(k===7)f.insight=min(100,f.insight+3);
      if(k!==0)f.merit++;
+     if(f.allegiance===e.g){f.merit+=2;record('Minh hữu '+school(e.g)+' ghi thêm 2 cống hiến')}
      r.known=1;Society.recordLetter(m,types[k][1],k===2?8:3);
      flare={p:pt(e),k,at:clock,world:Spirit.active,sea:offshore};
      audioCue('clang',.27)
@@ -130,6 +131,7 @@ const Almanac=(()=>{
      if(k===5)stock(e,1,-2);
      if(m)Society.recordLetter(m,types[k][3],0)
    }
+   Council.event(e.g,k,success);
    shift(e,success?2:[1,1,-1,-2,1,-1,0,1][k]);
    record((m?.name||school(e.g))+' · '+(k===7?'Phi thăng, lưu phân thân · ':'')+types[k][success?2:3])
  }
@@ -272,5 +274,5 @@ const Almanac=(()=>{
    if(id[1]==='go')return e;
    note=assist(e);savePath()
  }
- return {data:d,restore,draw,animals,pending,defer,ascended,fame,tick,summary,panel,handle,guide,select(){note=''}}
+ return {data:d,region,diplomacy(g,n,text){shift({g},n);record(text)},restore,draw,animals,pending,defer,ascended,fame,tick,summary,panel,handle,guide,select(){note=''}}
 })();

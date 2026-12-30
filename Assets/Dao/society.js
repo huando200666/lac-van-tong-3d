@@ -56,6 +56,7 @@ const Society=(()=>{
      const limits={age:[16,22010],at:[0,day],rank:[rank,7],xp:[0,4000],cash:[0,99999],rep:[0,999],hp:[0,100],herb:[0,24],dan:[0,6],
        bond:[-100,100],trust:[-100,100],gen:[0,9999],school:[0,2],known:[0,1],invited:[0,day+4],request:[0,day+5],deal:[-1,day],spar:[-1,day],partner:[0,1],edge:[-100,100]};
      for(const [k,[a,b]] of Object.entries(limits))if(Number.isFinite(o[k]))r[k]=clamp(o[k],a,b);
+     r.treasure=o.treasure&&Treasury.catalog.some(x=>x.id===o.treasure)?o.treasure:'';
      if(Array.isArray(o.notes))r.notes=o.notes.filter(t=>typeof t==='string').slice(-5).map(s=>s.slice(0,90));
      const type=seed%5;
      m.life={r,seed,rank,goal:die(seed,9)%5,type,nature:die(seed,10)%5,job:0,original:m.name,role:m.role,
@@ -104,7 +105,7 @@ const Society=(()=>{
      r.age+=yrs;r.xp+=min(240,yrs*(8+a.type));r.cash=min(99999,r.cash+yrs*2);
      if(r.age>=span[m.rank]){
        if(!m.chief&&!m.leader){
-         Object.assign(r,{age:18,hp:100,gen:r.gen+1,rank:a.rank,xp:0,rep:0,known:0,school:0,bond:0,trust:0,partner:0,request:0,invited:0,edge:0,notes:[]});
+         Object.assign(r,{age:18,hp:100,treasure:'',gen:r.gen+1,rank:a.rank,xp:0,rep:0,known:0,school:0,bond:0,trust:0,partner:0,request:0,invited:0,edge:0,notes:[]});
          mem(r,'Thừa kế y bát của tiền nhân')
        }else{
          r.age=span[m.rank]-45;r.cash=floor(r.cash*.4);mem(r,'Dùng thọ đan giữ lời hẹn trấn môn')
@@ -120,7 +121,7 @@ const Society=(()=>{
      case 0:r.xp+=6;break;
      case 1:r.herb=min(24,r.herb+1+rolls%2);break;
      case 2:if(r.herb){r.cash+=4+rolls%3;r.herb--}else if(r.cash>=(r.request||r.invited?13:5)){r.cash-=5;r.herb++}break;
-     case 3:r.xp+=9+(a.nature===1?3:0)+Math.trunc(Almanac.fame(m)/2);r.hp=min(100,r.hp+10);break;
+     case 3:r.xp+=9+(r.treasure?2:0)+(a.nature===1?3:0)+Math.trunc(Almanac.fame(m)/2);r.hp=min(100,r.hp+10);break;
      case 5:case 6:if(rolls>=22){r.xp+=4;r.cash+=3;r.rep++}else r.hp-=25;break;
      case 7:if(!r.invited&&!r.request&&r.cash>=12&&rolls>=43&&r.dan<5){r.dan++;r.cash-=12}break;
      case 11:{
@@ -275,6 +276,13 @@ const Society=(()=>{
      }
      return
    }
+   const duty=Council.duty(m);
+   if(duty){
+     a.task=duty;
+     const w=a.seed%11+t*.63,q=[b[0]+3.8*cos(w),b[1]+2.2*sin(w),b[2]];
+     if(!busy(m))move(m,q,2.4,elapsed,false);
+     return
+   }
    if(busy(m))return;
    const w=a.seed%26+t*.32,reach=[3,5,3.8,0,7,9,6,4,0,8,0,2][a.job]||0;
    const follow=r.partner&&r.trust>=15&&sq(p,h.p)<18&&sq(b,h.p)<23&&r.hp>=45;
@@ -309,6 +317,13 @@ const Society=(()=>{
  }
  // A friendly duel has its own guard counters. Strikes are sampled on
  // the sword's active frame and the other duellist commits to a marked point.
+ function challenge(m,round){
+   if(!enabled||!near(m)||battle||m.life.r.hp<=20||m.life.boarded||Almanac.pending(m)||hero.attack>=0||hero.cast>=0||Gameplay.inWave||Orders.trial||Heaven.trial)return false;
+   meet(m);m.life.cast=null;
+   battle={m,h:hero,round,guard:4+round*2,health:3,end:clock+35,at:clock+1.3,last:-1,mark:null,old:hero.p.slice(),delay:1.33-.12*round};
+   announce('Long Khuyết · Dùng J trong 3,8 m · '+m.name);
+   return true
+ }
  function duelStep(h){
    const b=battle,m=b.m,p=point(m),r=m.life.r;
    if(!p||sq(p,h.p)>20||h!==b.h||Heaven.trial||Orders.trial||Gameplay.inWave||clock>b.end){
@@ -321,9 +336,16 @@ const Society=(()=>{
    }
    b.last=a;
    if(clock>=b.at){
-     if(!b.mark){b.mark=h.p.slice();b.at=clock+1.33;m.last=clock;announce('Rời vùng đỏ · '+m.art,1.24)}
+     if(!b.mark){
+       b.mark=b.round===2?p.slice():h.p.slice();
+       if(b.round===1)b.extra=b.old;
+       b.at=clock+(b.delay||1.33);m.last=clock;
+       announce((b.round===2?'Vào vòng ngọc · ':'Rời vùng đỏ · ')+m.art,1.24)
+     }
      else{
-       if(sq(h.p,b.mark)<2.36&&h.blink<0){b.health--;announce('Trúng chiêu · Còn '+b.health+' tầng hộ thể',1)}
+       const hit=b.round===2?sq(h.p,b.mark)>2.36:sq(h.p,b.mark)<2.36||b.extra&&sq(h.p,b.extra)<2.36;
+       if(hit&&h.blink<0){b.health--;announce('Trúng chiêu · Còn '+b.health+' tầng hộ thể',1)}
+       if(b.round===1)b.old=h.p.slice();
        b.mark=null;b.at=clock+1.4
      }
    }
@@ -331,8 +353,13 @@ const Society=(()=>{
      const won=!b.guard;
      battle=null;r.spar=now();r.xp+=won?5:9;
      bond(r,won?7:3,4);mem(r,won?'Thua bạn trong trận tỉ thí':'Thắng bạn trong trận tỉ thí');
-     Fate.data.merit+=won?3:1;Fate.data.body=min(100,Fate.data.body+3);
-     learn(won?8:2);savePath();persist();
+     if(won&&m.village&&Fate.data.tier>=4&&!Fate.data.exam)Fate.data.peer=true;
+     if(b.round!==undefined)Expedition.finish(m,b.round,won);
+     if(won||b.round===undefined){
+       Fate.data.merit+=won?3:1;Fate.data.body=min(100,Fate.data.body+3);learn(won?8:2)
+     }
+     savePath();persist();
+     if(!won&&b.round!==undefined){announce('Mất hộ thể · Mở ngoại truyện F10 để đấu lại');return}
      announce((won?'Thắng '+m.name+' · Cống hiến +3':'Thua '+m.name+' · Cống hiến +1')+' · Thể chất +3')
    }
  }
@@ -363,9 +390,13 @@ const Society=(()=>{
      else{rune('ring',base,X,Y,1+3*(k-2.5),t,s,power);beam(base,add(base,Z,5.8),.49,s,power)}
    }
    if(battle?.m===m&&battle.mark){
-     const q=add(battle.mark,Z,.13),r=[1,.21,.11];
-     rune('sigil',q,X,Y,2.36,-t,r,1);
-     rune('ring',q,X,Y,max(.06,2.36*(battle.at-t)/1.33),t,Gold,1)
+     const r=battle.round===2?[.21,1,.71]:[1,.21,.11];
+     for(const center of [battle.mark,battle.extra]){
+        if(!center)continue;
+        const q=add(center,Z,.13);
+        rune('sigil',q,X,Y,2.36,-t,r,1);
+        rune('ring',q,X,Y,max(.06,2.36*(battle.at-t)/(battle.delay||1.33)),t,Gold,1)
+     }
    }
  }
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -408,6 +439,7 @@ const Society=(()=>{
    let view='<div class="fRow"><div class="fHeading"><b>'+esc(m.name)+'</b><small>'+m.role+' · '+m.group.name+' · '+names[m.rank]+'</small></div>'+button('list','Danh sách')+'</div>'+
      '<div class="fStats">'+info('Tuổi / thọ',r.age+' / '+span[m.rank])+info('Giới tính',a.seed%2?'Nữ':'Nam')+info('Linh căn',seal[die(a.seed,5)%5])+info('Tính cách',temper[a.nature])+info('Tu vi',m.rank===7?'Viên mãn':Math.min(cap(m),r.xp)+' / '+cap(m))+info('Linh thạch',r.cash)+info('Thảo dược / đan',r.herb+' / '+r.dan)+info('Danh vọng',r.rep)+info('Thiện cảm',r.bond)+info('Tín nhiệm',r.trust)+info('Quan hệ',relation)+info('Sinh lực',r.hp+'%')+'</div>'+
      '<p><strong>'+label(m)+'</strong> · '+goals[a.goal]+'<br>'+s[2]+' · '+s[0]+' · '+s[1]+' · '+m.art+'<br>'+(r.edge<=-18?'Kình địch':r.edge>=18?'Thân hữu':'Đồng môn')+' · '+esc(peer.name)+'</p>'+
+     (r.treasure?'<p>Bảo vật đấu giá · '+Treasury.catalog.find(x=>x.id===r.treasure).name+' · Tĩnh tu +2</p>':'')+
      (Travel.npc(m)?'<p>Đồng hành · '+Travel.npc(m).name+'</p>':'')+
      (mail?'<p class="fMail">'+mail+'</p>':'')+(note?'<p role="status" class="fMail">'+esc(note)+'</p>':'');
    let cmds='';
@@ -486,6 +518,6 @@ const Society=(()=>{
    if(!enabled||!m?.life)return;
    const r=m.life.r;bond(r,n,n);mem(r,s);persist()
  }
- return {embark(m){reset(m);m.life.boarded=true},finishTrial,install,enroll,point,meet,find:id=>actors.get(id),recordLetter,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
+ return {challenge,embark(m){reset(m);m.life.boarded=true},finishTrial,install,enroll,point,meet,find:id=>actors.get(id),recordLetter,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
    get active(){return active},get battle(){return battle},get count(){return all.length},get work(){return remaining}}
 })();

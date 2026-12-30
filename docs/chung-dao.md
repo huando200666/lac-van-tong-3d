@@ -12,6 +12,12 @@
 6. Trước đại kiếp, khắc hộ phù bằng đan hoặc huyền thiết. Khi thiên lôi nhắm tới, rời tâm sét hoặc nhấn **K** trong cửa sổ hộ thể. Thất bại gây thương thế và giảm căn cơ. Dùng linh thảo hoặc linh lực để điều dưỡng.
 7. Từ Nguyên Anh có thể tiếp tục mạch Thiên thư ở **F3**. Với tâm ma, ghi nhớ 3–5 ấn rồi chạm theo đúng thứ tự. Khi Hóa Thần hậu kỳ đủ 1.200 tu vi, cổng lên Linh Giới tự mở. Dùng **F4** tiếp tục việc ở Thiên Uyên Thành. Sau khi nhận Diệt Trần Đan, đến Trưởng Lão Hội, Thánh Đảo hoặc Linh địa để ngộ pháp tắc bằng **F6**.
 
+### Khảo hạch và thân phận
+
+Từ Luyện Khí tầng 3 đến khi chọn công pháp nhập môn, thắng một đệ tử ở bến Thanh Khê qua **F7 → Tỉ thí** giúp bù một điểm còn thiếu, tối đa 3 điểm. Đây là lựa chọn bổ sung cho đường chạy bộ, tĩnh tâm và tụ khí.
+
+Từ Trúc Cơ, sau khi nhập môn, mở **F6 → Thân phận**. Chọn tán tu để tăng 12% tốc độ tụ khí ngoài động phủ và quầy chợ, hoặc kết giao với Lạc Vân Tông để nhận thêm 2 cống hiến khi giúp họ tại Lịch thế sự. Có thể chọn môn phái khác sau khi gặp tông chủ và đạt 10 tín nhiệm với họ. Lần đầu miễn phí, đổi thân phận tốn 3 cống hiến. Minh ước của tông môn ở Hội đường được quản lý riêng.
+
 ## Đạo hữu
 
 Trong ô Phàm Nhân, gặp một đệ tử ở bến Thanh Khê, bấm **L**, rồi **F7**. Trên điện thoại, mở **Đạo lộ → Đạo hữu** và chọn tên người ở gần. Hoàn thành đơn thuốc để giao dịch, tặng linh thảo, cứu chữa hoặc so kiếm.
@@ -43,6 +49,39 @@ Sau khi giao đơn thuốc ở Thanh Khê, nhấn **[** hoặc chọn **Đạo l
 - **Trận pháp** có bảy loại. Trận thông thường tác dụng trong bán kính 8 m suốt 24 giây. Truyền tống đặt trên nền cứng, trở về một lần trong 120 giây trong cùng khu vực. Hộ sơn bảo vệ động phủ trong 180 giây. Trận tạm không tồn tại sau khi tải lại.
 - **Động phủ** dùng ngay địa điểm có sẵn trong thế giới. Từ Trúc Cơ, chọn Tìm động gần nhất, tới gần bồ đoàn và trả 25 linh thạch để nhận khế ước. Có thể trồng thuốc, dùng linh tuyền, chăm thú, mời trà, cất đồ và bế quan. Các phòng sản xuất dùng chung giao diện Bách Nghệ.
 - **Thanh Khê Môn** mở tại động phủ cấp 2 khi đạt Nguyên Anh, tốn 65 linh thạch và 10 cống hiến. Đến gặp người có tín nhiệm từ 15 để chiêu mộ, về động truyền môn đầu tiên đang học. Trưởng lão cần đạt Trúc Cơ và 20 tín nhiệm. Đệ tử tiếp tục sinh hoạt tại nơi cư trú cũ. Mỗi 90 giây, người đủ sức khỏe có thể học công pháp, đóng góp vật tư và danh vọng.
+
+## Khách thương và đấu giá
+
+Đến phường thị, mở **[ → Khách thương**. Nhánh này mở sau khi giao thuốc ở Thanh Khê.
+
+- Cứ 30 giây mô phỏng, hai người đổi ca. Mua bán trực tiếp tác động tới cả túi tiền lẫn số hàng thực của từng người. Cứ hai lần giao dịch với cùng khách thì giá mua giảm một linh thạch, tối đa giảm hai. Đóng sổ để thời gian tiếp tục.
+- Có 2.000 hồ sơ giao thương ngoài 438 tu sĩ trong Đạo hữu. 1.600 người thay phiên qua Thiên Nam, Mộ Lan, Đại Tấn và Loạn Tinh Hải. 400 người thuộc Linh Giới. Mỗi người có mã riêng, nghề, mục tiêu, ngân quỹ, hành trang, tiến độ nghề và mức tín nhiệm. Khi ở xa, họ làm việc, tiêu dùng và giao dịch theo phiên. Chỉ kết xuất hai đại diện ở quầy đang ghé. Các chặng liên vùng của nhóm này được tính theo lịch, không dựng 2.000 chuyến bay riêng.
+- Phiên thứ 4, 8, 12… có một pháp bảo. Người chơi phải đủ cảnh giới và chưa sở hữu món đó. Mở **F8** để chọn bảo vật trúng đấu giá. Nếu đã rèn món này khi chờ kết quả, tiền sẽ được hoàn lại và độ bền được giữ nguyên. Tu sĩ thắng đấu giá có thể dùng món đó khi tĩnh tu. Tiền đặt từ bản trước giữ nguyên loại hàng ban đầu.
+- Khi tải lại, thời gian phiên, giá đã đặt, tín nhiệm và hành trang của khách được phục hồi từ ô Phàm Nhân. Tua nhanh đồng hồ máy hoặc đóng trang không làm người chơi nhận thưởng.
+
+## Hội đường Thanh Khê Môn
+
+Sau khi lập tông, mở **[ → Hội đường**. Về động phủ để xây, ký minh ước và giao việc. Cất vật liệu trong kho ở thẻ **Động phủ** trước. Danh vọng và giao hảo là hai chỉ số khác nhau.
+
+| Việc | Điều kiện | Kết quả nếu thành công |
+| --- | --- | --- |
+| Gửi dược cứu viện | Sức 1, 1 thảo, 32 giây | Giao hảo +2, thêm dược cho chợ |
+| Hộ tống đoàn buôn | Sức 4, 1 thiết, 46 giây | Giao hảo +1, đan trong kho +2 |
+| Khai thác độc quyền | Sức 6, 1 đan, 54 giây | Giao hảo −2, chuyển 3 thiết từ chợ vào kho |
+
+Mỗi lần chỉ nhận một việc. Trưởng lão, tín nhiệm, hộ sơn, minh ước và vọng lâu giúp tăng sức điều phái. Nếu người nhận việc gặp nạn, mỏ cạn hoặc thiếu chỗ cất đồ khi kết toán, lộ phí đã chi sẽ mất. Bản lưu giữ cả thời gian còn lại lẫn thế hệ của người nhận lệnh. Người thừa kế không tự nhận thưởng thay tiền bối.
+
+- Đạt 10 danh vọng và 3 giao hảo để kết minh với một trong 20 môn phái. Giúp minh hữu trong Lịch thế sự nhận thêm 3 danh vọng và 2 cống hiến. Bỏ lỡ một vụ tranh chấp của minh hữu làm giảm 1 giao hảo. Dưới 3 giao hảo thì minh ước tan.
+- Dựng vọng lâu để cộng 1 sức điều phái. Dẫn linh mạch tối đa bằng cấp động phủ. Mỗi tầng tăng 8% tốc độ tu luyện tại động và thêm 1 thảo khi thu hoạch. Vọng lâu và trụ linh mạch xuất hiện cạnh bồ đoàn.
+
+## Ngoại truyện Dấu chân sói
+
+Từ Trúc Cơ, mở **F10 → Ngoại truyện · Dấu chân sói → Dẫn đường**. Trên điện thoại có thể chọn **Đạo lộ → Mật thư**. Mạch truyện này giữ tiến độ riêng, không xóa quyết định trong Mật thư.
+
+1. Tại Trường Phong Bộ, đổi 2 linh thảo hoặc trả 10 linh thạch lấy lương khô.
+2. Tới hang đá ở Kim Ô. Khi sang ngày mới, chọn cứu sói hoặc gia cố hầm. Một ngày đường gồm 4 ca, tương ứng 80 giây mô phỏng. Nếu tới sớm có thể dựng trại để sang ngày mới. Lựa chọn này cũng làm trôi thời hạn chợ, thư và thế sự.
+3. Đến tế đàn ngày thứ ba, chọn chia đường mạch cho hai bộ lạc hoặc bán bản đồ. Quyết định đổi môn lực và phần thưởng. Dùng **[ → Xưởng rèn → Luyện tinh sa** để tăng tối đa 2 bậc bồi dưỡng và sửa đầy độ bền của bảo vật bản mệnh đang đeo.
+4. Từ Kết Đan, tới Long Khuyết Cung ở Đại Tấn. Mỗi vòng có một đối thủ tại vị trí đang sinh hoạt. Dùng **J** trong 3,8 m. Vòng đầu né vòng đỏ, bán kết tránh hai dấu, chung kết bước vào vùng ngọc. Đấu lại nếu thua. Rời sân sẽ hủy trận. Vòng đã thắng được giữ sau khi tải lại. Trận dở phải thi lại.
 
 ## Mật thư
 
@@ -119,13 +158,18 @@ Chọn một đạo phụ đã lĩnh ngộ, khác chính đạo ở F8. Mỗi c�
 | Chiến đấu | loi-choi.js giữ máu, linh lực, đan và chiến đấu. chung-toc.js giữ tộc kỹ. Các giới hạn mở khóa mới chỉ áp dụng trong ô Phàm Nhân. |
 | Lưu game | Ô Tự do giữ nguyên các khóa cũ. Ô Phàm Nhân thêm đuôi .PhamNhan.1 cho tiến trình, đồng môn, chợ, môn phái, chủng tộc và chiến đấu. Cả hai dùng chung thiết lập hình ảnh. Dữ liệu lưu cục bộ theo trình duyệt và tên miền. |
 
-Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối hậu kỳ. Độ Kiếp là một lần khảo nghiệm riêng sau Đại Thừa. Ở phiên bản này, các bậc Chân Tiên tới Chí Tôn tiếp tục trên bản đồ Linh Giới. Chưa có bản đồ Tiên Giới riêng hay hệ thống lập tông sau Chí Tôn.
+Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối hậu kỳ. Độ Kiếp là một lần khảo nghiệm riêng sau Đại Thừa. Các bậc Chân Tiên tới Chí Tôn tiếp tục trên bản đồ Linh Giới. Hiện chưa có bản đồ Tiên Giới riêng. Có thể trở về Nhân Giới để lập tông từ Nguyên Anh, kể cả sau khi đạt Chí Tôn.
 
 ## Các mốc kiểm thử
 
 Dùng máy chủ HTTP tĩnh ở thư mục gốc, cài playwright-core ở thư mục cha hoặc trong dự án. Chạy trong hồ sơ trình duyệt riêng, ví dụ với Chromium đã cài sẵn.
 
 ```sh
+node tests/distant.mjs
+node tests/allegiance.mjs http://localhost:8000/ /usr/bin/chromium
+node tests/caravans.mjs http://localhost:8000/ /usr/bin/chromium
+node tests/council.mjs http://localhost:8000/ /usr/bin/chromium
+node tests/expedition.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/dominion.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/simulation.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/presentation.mjs http://localhost:8000/ /usr/bin/chromium
@@ -144,6 +188,21 @@ node tests/orders.mjs http://localhost:8000/ /usr/bin/chromium
 Bộ thử dùng phím và nút trong trình duyệt, tăng tốc đồng hồ mô phỏng và cấp sẵn tu vi, tiến độ truyện hay điều kiện cuối game ở những ca cần thiết. Các lần vượt kiếp, thất bại, chữa trị, nạp lại hai ô, mở giới môn và đi về được kiểm riêng. Bộ thử Tàng Bảo Các cấp sẵn cảnh giới, vật tư và mục tiêu, đặt lại thời gian hồi giữa các ca để kiểm tra số nhịp, mô hình và kết thúc hiệu ứng của từng món. Thời gian chơi tự nhiên và hiệu năng trên điện thoại thật cần được đo thêm.
 
 ## Kiểm tra bản chơi
+
+**Bản Dấu chân sói**. Kiểm tra toàn bộ 426 ô có mức chi tiết xa bằng `tests/distant.mjs`. Sau khi loại 36.831 mặt trùng, cả 194.505 mặt riêng biệt đều còn nguyên trong đúng ô. Bộ dựng vẫn hiển thị cả hai phía của vách núi.
+
+Thử bằng `tests/pair.mjs` trên Chromium 138 với SwiftShader, mức Thấp, vùng vẽ 480 × 270. Mỗi con số là trung vị của 12 khung hình đo xen kẽ giữa hai bản, bao gồm thời gian đọc điểm ảnh. Ô Phàm Nhân được cấp Trúc Cơ để có quyền chọn Vân Đài. Bài thử kiểm tra vị trí thực sau khi chọn.
+
+| Cảnh | Trấn giới 62413b3a3a (ms) | Bản mới (ms) |
+| --- | ---: | ---: |
+| Mộ Lan | 52,20 | 48,85 |
+| Đại Tấn | 54,10 | 58,20 |
+| Thiên Vân | 65,10 | 60,75 |
+| Vân Đài | 876,65 | 774,85 |
+
+Ở Vân Đài, số tam giác toàn khung cuối giảm từ 549.582 xuống 521.098. Thời gian trung vị giảm 11,6%. Đại Tấn tăng 7,6% trong lượt này. Ba vùng phía đông có số tam giác không đổi. Trong bài đo riêng cho ô Tự do, Vân Đài giảm từ 786,45 xuống 706,30 ms. Cần đo trực tiếp trên GPU máy tính và điện thoại để đánh giá tốc độ khi chơi thật. Không suy ra 60 FPS từ các kết quả này.
+
+### Các lần kiểm tra trước
 
 - Bản lưu tu vi Phàm Nhân ghi phiên bản 2, giữ một bản sao của dữ liệu tu vi chưa đánh số tại khóa có đuôi `.legacy` nếu trình duyệt còn dung lượng. Dữ liệu tu vi hỏng hoặc đến từ phiên bản mới hơn sẽ không bị hàm lưu tu vi ghi đè. Bản lưu vẫn nằm trong trình duyệt của từng người.
 - Tâm ma dùng ba ấn ở Nguyên Anh, bốn từ Hóa Thần viên mãn và năm từ Đại Thừa. Một lần vượt đủ cho mốc hiện tại. Vượt sai có thể điều tức và thử lại.

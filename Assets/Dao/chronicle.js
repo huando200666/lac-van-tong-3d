@@ -3,7 +3,7 @@
 // Branch decisions are stored by stable name, never by an NPC's array index.
 const Chronicle=(()=>{
  const {abs,cos,sin,hypot,max,min,floor}=Math;
- const state={v:1,choices:{},marks:[],tracking:false,progress:0};
+ const state={v:1,expedition:Expedition.state,choices:{},marks:[],tracking:false,progress:0};
  const choices=state.choices,site=(name,x,y,z)=>({name,x,y,z});
  const way=(k,key='summit')=>()=>Orders.groups[k][key];
  const sky=i=>()=>({...SpiritLand.sites[i],spirit:i});
@@ -81,6 +81,7 @@ const Chronicle=(()=>{
  let note='',ask=-1,blink=-10,rest=0,courier=null,trialStart=null;
  function restore(raw){
    if(!Fate.mode||raw?.v!==1)return;
+   Expedition.restore(raw.expedition);
    for(const o of [...road,hidden]){
       if(o===hidden&&!extra())break;
       const v=raw.choices?.[o.id];if(v!==0&&v!==1)break;choices[o.id]=v
@@ -191,6 +192,7 @@ const Chronicle=(()=>{
  }
  function draw(h,t,instance,rune,glow,beam){
    if(!Fate.mode)return;
+   Expedition.draw(h,t,instance,rune,glow,beam);
    const a=clock-blink;if(a<2.1)rune('lotus',add(h.p,Z,.08),X,Y,1+a*2,t*.47,Gold,.8*(1-a/2.1));
    const o=stage();if(!state.tracking||!available(o))return;
    const q=destination(o);if(gap(q)>138)return;
@@ -207,10 +209,11 @@ const Chronicle=(()=>{
  }
  const btn=(cmd,title,desc='')=>'<button data-ink="'+cmd+'"><b>'+title+'</b>'+(desc?'<small>'+desc+'</small>':'')+'</button>';
  const summary=()=>'<div class="fRow"><small>'+(stage()?.title||ending())+'</small>'+btn('open','Mật thư　F10')+'</div>';
- function select(){note='';ask=-1}
+ function select(){note='';ask=-1;Expedition.reset()}
  function panel(){
+   if(Expedition.opened)return Expedition.panel(btn);
    const o=stage(),n=Object.keys(choices).length;
-   let html='<div class="fRow"><small>'+n+' dấu chuông đã giải · '+Fate.data.merit+' cống hiến</small>'+btn('back','Đạo lộ')+'</div>';
+   let html='<div class="fRow"><small>'+n+' dấu chuông đã giải · '+Fate.data.merit+' cống hiến</small>'+btn('back','Đạo lộ')+'</div>'+btn('wolf','Ngoại truyện · Dấu chân sói','Mộ Lan và Đại Tấn');
    if(note)html+='<p class="fMail" role="status">'+note+'</p>';
    if(ever('seal'))html+='<h3>'+ending()+'</h3><p>'+(left('seal')?'Chuông chìm xuống nước. Kết giới của mỗi linh chu mạnh thêm 6 điểm phần trăm.':'Tiếng chuông dẫn hạc về đàn. Sức thú cưỡi tiêu hao chậm hơn 25%.')+'</p>';
    if(o){
@@ -232,6 +235,11 @@ const Chronicle=(()=>{
  }
  function handle(cmd){
    if(cmd==='back'||cmd==='open'){select();return cmd}
+   if(cmd==='wolf'||Expedition.opened){
+      const code=Expedition.handle(cmd);
+      if(code==='route'){state.tracking=false;savePath()}
+      return code
+   }
    const o=stage();if(!available(o))return;
    if(cmd==='guide'||cmd==='boss'&&o.test==='offer'){select();return cmd}
    note='';

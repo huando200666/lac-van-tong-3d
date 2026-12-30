@@ -3,7 +3,7 @@
 // compass and return portals resolve the same seat even after world streaming.
 const Dwelling=(()=>{
  const {min,max,hypot,floor,sin,cos}=Math;
- const d={v:1,deed:'',level:0,seed:0,crop:0,spring:0,storage:[0,0,0],sect:0,members:[],honor:0,lesson:'',next:0,defense:0};
+ const d={v:1,council:Council.data,deed:'',level:0,seed:0,crop:0,spring:0,storage:[0,0,0],sect:0,members:[],honor:0,lesson:'',next:0,defense:0};
  const caves=()=>Orders.places.filter(p=>p.cat==='caves');
  let seat;
  const spot=()=>{
@@ -19,8 +19,9 @@ const Dwelling=(()=>{
  function restore(r){
     if(!Fate.mode||r?.v!==1||typeof r.deed!=='string'||!r.deed)return;
     if(!/^[\p{L}\p{M}\d ·’-]{1,80}$/u.test(r.deed))return;
+    Council.load(r.council);
     d.deed=r.deed;d.level=max(1,safe(r.level,3));
-    d.seed=safe(r.seed,120);d.crop=safe(r.crop,6);d.spring=safe(r.spring,90);
+    d.seed=safe(r.seed,120);d.crop=safe(r.crop,8);d.spring=safe(r.spring,90);
     d.storage=d.storage.map((_,i)=>safe(r.storage?.[i],48));
     d.sect=safe(r.sect,3);d.honor=safe(r.honor,9999);d.next=safe(r.next,120);d.defense=safe(r.defense,180);
     d.lesson=Treasury.manuals.some(m=>m.id===r.lesson)?r.lesson:'';
@@ -37,12 +38,13 @@ const Dwelling=(()=>{
  function tick(dt){
     if(!d.deed)return;
     d.spring=max(0,d.spring-dt);d.defense=max(0,d.defense-dt);
-    if(d.seed>0){d.seed=max(0,d.seed-dt);if(d.seed===0)d.crop=d.level+2}
+    if(d.seed>0){d.seed=max(0,d.seed-dt);if(d.seed===0)d.crop=d.level+2+d.council.vein}
     if(!d.sect)return;
+    Council.tick(dt);
     d.next-=dt;if(d.next>0)return;d.next=90;
     let earned=0;
     for(const m of d.members){
-      const o=actor(m);if(!o||o.life.r.hp<=20)continue;
+      const o=actor(m);if(!o||o.life.r.hp<=20||Council.active(m))continue;
       const r=o.life.r;
       if(d.lesson){r.xp=min(4000,r.xp+18);r.rep=min(999,r.rep+1)}
       if(m.elder||r.trust>15)earned+=m.elder?3:1;
@@ -119,6 +121,7 @@ const Dwelling=(()=>{
     if(cmd.startsWith('member')){
        const i=Number(cmd.slice(6)),m=d.members[i];if(!m)return '';
        const o=actor(m);
+       if(Council.active(m))return 'Đợi chuyến đi kết thúc trước khi đổi chức vụ';
        if(!o){d.members.splice(i,1);return 'Đã thu hồi lệnh bài cũ'}
        if(m.elder){m.elder=false;return 'Đã thu lại ấn trưởng lão'}
        if(o.rank<1||o.life.r.trust<20)return 'Cần Trúc Cơ và 20 tín nhiệm';
@@ -138,6 +141,7 @@ const Dwelling=(()=>{
        instance('shard',compose(at(s),RZ(i+t*.6),sc(.31,.28,.74)),c,71.8,3);glow(s,.71,c,.61)
     }
     if(d.seed||d.crop)for(let i=0;i<4;i++)rune('lotus',add(p,[-3,-3+1.1*i,.45],1),X,Y,d.crop?.59:.29,t*.32,c,.82);
+    if(d.sect)Council.draw(p,t,instance,rune,glow);
     if(d.sect)for(const s of [-1,1]){
        const x=add(p,[s*3.6,-5,0],1);beam(x,add(x,Z,4+d.sect),.13,Gold,.8);
        rune('ring',add(x,Z,4.2),X,Z,.93,t*.3,Gold,.66)
