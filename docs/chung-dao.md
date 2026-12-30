@@ -2,6 +2,12 @@
 
 [Chơi ở Thanh Khê](https://huando200666.github.io/lac-van-tong-3d/?phamnhan=1) · [Trở lại ô Tự do](https://huando200666.github.io/lac-van-tong-3d/)
 
+## Nhảy tại Thanh Khê
+
+Từ Phàm Nhân đến hết Luyện Khí tầng 13, nhấn **Space** hoặc chạm **Nhảy**. Giữ hướng di chuyển để nhảy tới, giữ thêm **Shift** để lấy đà. Mỗi lần bật nhảy cần chạm đất trước khi nhảy tiếp. Cú nhảy trên đường bằng cao khoảng 1,47 m, kéo dài 0,7 giây.
+
+Từ Trúc Cơ, **Space** và nút này chuyển sang cất hoặc hạ cánh. Ô Tự do vẫn dùng **Space** để bay ngay từ đầu.
+
 ## Vào tiên môn
 
 1. Chọn một trong ba gia đình và một linh căn. Mộc giúp hái thuốc và tụ khí, Lôi tăng sức kiếm và hộ thể, Thủy giúp tu luyện tĩnh tâm.
@@ -165,6 +171,7 @@ Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối h�
 Dùng máy chủ HTTP tĩnh ở thư mục gốc, cài playwright-core ở thư mục cha hoặc trong dự án. Chạy trong hồ sơ trình duyệt riêng, ví dụ với Chromium đã cài sẵn.
 
 ```sh
+node tests/jump.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/distant.mjs
 node tests/allegiance.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/caravans.mjs http://localhost:8000/ /usr/bin/chromium

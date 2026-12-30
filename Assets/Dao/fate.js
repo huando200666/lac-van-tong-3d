@@ -39,6 +39,7 @@ const Fate=(()=>{
  const title=()=>early()?current().name:dao.stage===12&&d.tribulation?'Độ Kiếp':
    [2,5,8,11].includes(dao.stage)&&full()?stages[dao.stage].replace('hậu kỳ','viên mãn'):stages[dao.stage];
  const limit=()=>(early()?current().limit:[1000,1100,1200,2000,2100,2200,4500,5000,5500,9000,10000,11000,20000][dao.stage]??Infinity)+Workshop.data.years;
+ const canFly=()=>!early()||d.tier>=15;
  const stage=()=>early()?d.tier:tiers.length+dao.stage;
  const family=()=>houses[d.origin];
  const skills=[3,5,8,11,14,4];
@@ -74,7 +75,7 @@ const Fate=(()=>{
  let dialog,quick,choice=0,gift=0,tab=0,resume=false,stamp=0;
  function unlock(){
    if(!mode)return;
-   const locks=[['#ultimate',23],['#wings',19],['#blink',19],['#fly',15],['#raceSkillBtn',2]];
+   const locks=[['#ultimate',23],['#wings',19],['#blink',19],['#raceSkillBtn',2]];
    for(const [k,i] of locks)$(k)?.classList.toggle('fLocked',stage()<i);
    [...$('#artPanel').children].forEach((b,i)=>b.classList.toggle('fLocked',stage()<skills[i]));
    document.body.classList.toggle('apprentice',early());
@@ -374,7 +375,7 @@ const Fate=(()=>{
      if(exam)body+='<h3>Khảo hạch · '+grade()+' / 3</h3><p>Đạt 28 thể chất bằng chạy bộ, 20 tâm cảnh bằng nhập định, tụ khí đúng nhịp một lần bằng Enter. Điểm hiện tại xếp bạn vào '+(grade()===3?'nội môn':grade()===2?'ngoại môn':'hàng tạp dịch')+'. '+(d.peer?'Đã thắng đồng môn, cộng một điểm dự phòng.':'Tùy chọn ở Thanh Khê · Dùng F7 tỉ thí với một đệ tử ở bến, thắng được bù một điểm còn thiếu.')+'</p><div class="fGrid">'+btn('study0','Trường Xuân · Tụ khí +22%')+btn('study1','Thiết Cốt · Hộ thể +1')+btn('study2','Tĩnh Thủy · Tịnh tâm nhanh')+'</div>';
      if(d.exam&&d.tier>=15)body+=ties();
      if(d.step===3)body+='<h3>'+(d.manual||'Nhập môn')+'</h3><small>Linh thảo × '+a.bag[1]+'　 Tụ Khí Đan × '+a.bag[2]+'　 Huyền thiết × '+a.bag[0]+'</small><div class="fGrid">'+btn('quiet','Điều tức<small>20 linh lực · Tâm cảnh +12, ngộ tính +1</small>')+btn('heal','Điều dưỡng<small>1 linh thảo hoặc 40 linh lực · Hồi căn cơ, trị thương</small>')+btn('guard','Khắc hộ phù<small>1 đan hoặc 2 huyền thiết · Đỡ thêm một đợt</small>')+btn('retreat','Bế quan một năm<small>1 đan · Tại Thanh Khê, động phủ hoặc linh địa</small>')+(!early()?btn('heart','Phá tâm ma<small>20 tâm cảnh · Ghi nhớ ba ấn</small>')+btn('law','Ngộ pháp tắc<small>13 tâm cảnh và 42 linh lực · Tại các thánh địa</small>'):'')+'</div>';
-     body+='<p class="fHint">'+(early()?'Mở Tộc Kỹ ở Luyện Khí, ngự kiếm ở Trúc Cơ, Phong Lôi Sí ở Kết Đan và Đại Canh khi kết Nguyên Anh. ':'')+'Một năm trôi qua sau 20 phút chơi. Cạn thọ nguyên làm chậm tụ khí. Tĩnh tâm để đột phá và kéo dài tuổi thọ.</p><div id="fHistory"></div><div class="fRow"><small>Ô lưu Phàm Nhân · '+(dao.saveOK?'Trên thiết bị':'Chỉ trong phiên này')+'</small><a href="./">Ô Tự do　↗</a></div>'
+     body+='<p class="fHint">'+(early()?'Space để nhảy trước Trúc Cơ. Mở Tộc Kỹ ở Luyện Khí, ngự kiếm ở Trúc Cơ, Phong Lôi Sí ở Kết Đan và Đại Canh khi kết Nguyên Anh. ':'')+'Một năm trôi qua sau 20 phút chơi. Cạn thọ nguyên làm chậm tụ khí. Tĩnh tâm để đột phá và kéo dài tuổi thọ.</p><div id="fHistory"></div><div class="fRow"><small>Ô lưu Phàm Nhân · '+(dao.saveOK?'Trên thiết bị':'Chỉ trong phiên này')+'</small><a href="./">Ô Tự do　↗</a></div>'
    }
    dialog.innerHTML='<div class="fHero"><div><small>PHÀM NHÂN CHỨNG ĐẠO</small><h2>'+caption+'</h2></div>'+(newLife?'':btn('close','×','fClose'))+'</div><div class="fBody">'+body+'</div>';
    if($('#fHistory'))$('#fHistory').textContent=d.history.slice(-3).reverse().join('　•　')
@@ -502,6 +503,6 @@ const Fate=(()=>{
      else say(target())
    }
  }
- return {mode,key,tiers,immortal,early,restore,data:d,skills,install,show,step,draw,gain,factor,power,title,limit,cap,xp,full,pin,deny,need,openTrial,advance,after,fail,shields,action,cut,breath,
+ return {mode,key,tiers,immortal,early,canFly,restore,data:d,skills,install,show,step,draw,gain,factor,power,title,limit,cap,xp,full,pin,deny,need,openTrial,advance,after,fail,shields,action,cut,breath,
    get open(){return !!dialog?.open},get testing(){return !!heart}}
 })();

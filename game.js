@@ -987,9 +987,9 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  }
  const age=hero.cast,attack=hero.attack,run=hero.run,air=hero.air;
  const power=curve(0,.72,5.28,6.4,age),charge=curve(.1,.84,3.25,4.19,age),hit=curve(0,.18,.26,.68,attack);
- const rig=KiemTu.rig(hero),spring=rig.dip,guarded=rig.guard*(1-hero.focus),flinch=curve(0,.072,.112,.462,clock-rig.impact),jump=hero.launch>0?sin((1-hero.launch/.425)*Math.PI):0;
+ const rig=KiemTu.rig(hero),spring=rig.dip,guarded=rig.guard*(1-hero.focus),flinch=curve(0,.072,.112,.462,clock-rig.impact),jump=hero.jump?min(1,max(0,(hero.p[2]-hero.floor-.021)*.85)):hero.launch>0?sin((1-hero.launch/.425)*Math.PI):0;
  const blinkPose=curve(0,.056,.149,.57,hero.blink);
- const swing=sin(hero.step),pace=run*(1-air)*(.714+.286*rig.fast);
+ const swing=sin(hero.step),pace=run*(1-air)*(.714+.286*rig.fast)*(hero.jump?1-.9*jump:1);
  const reverse=rig.combo===1?-1:1;
  const slashEase=1-smooth(.331,.479,attack);
  const feet=hero.p,yawBody=hero.heading,breath=sin(t*2.36)*.009;
@@ -1324,7 +1324,7 @@ function learn(n){
 function practice(){
  const h=hero;
  if(Heaven.trial){Heaven.guard();return}
- if(h.cast>=0||h.watch)return;
+ if(h.cast>=0||h.watch||h.jump)return;
  if(Fate.early()&&Fate.data.step<3){Fate.show();return}
  if(Fate.full()){Heaven.begin();return}
  h.meditating=!h.meditating;h.attack=-1;h.drop=false;h.launch=0;h.wings=false;
@@ -3348,6 +3348,29 @@ function placeHero(i){
  hero={p:[x,y,z],yaw:heading,heading,tilt,zoom:i===0?7.1:i===33?13.38:i>=37?9:i===25?10.2:i===23?6.14:i>=25?5.54:4.85,air:+flying,flying,drop:false,launch:0,
  focus:0,meditating:false,wings:i===23,span:+(i===23),flash:0,rush:0,blink:-1,cool:0,noticeTime:0,step:0,run:0,attack:-1,cast:-1,floor,viewZ:z,place:i,origin:[x,y,z],castYaw:heading};
 }
+// Space is a ground jump until sword flight unlocks. Keep the flight state
+// separate so a jump cannot summon a mount or enable mid-air abilities.
+function jumpOrFly(){
+ const h=hero;
+ if(h.jump)return;
+ if(h.flying||Fate.canFly())return takeFlight();
+ if(h.watch||h.cast>=0||h.floor==null||abs(h.p[2]-h.floor-.021)>.06)return;
+ h.meditating=false;
+ h.jump={base:h.floor,v:8.4};
+ Seals.flash(8)
+}
+function jumpStep(h,dt){
+ const p=h.p,j=h.jump;
+ // Ballistic motion. At equal elevations the arc lasts 0.70 s, apex 1.47 m.
+ const z=p[2]+(j.v-12*dt)*dt;
+ j.v-=24*dt;
+ if(z>p[2]&&barrier(p[0],p[1],p[2]+1.84,z+1.87)){
+   j.v=0;return
+ }
+ if(j.v<=0&&z<=h.floor+.021+1e-7){
+   p[2]=h.floor+.021;h.jump=null;KiemTu.landing(h)
+ }else p[2]=z
+}
 function takeFlight(fromWing=false){
  if(!hero.flying&&Fate.deny(15))return;
  const h=hero;
@@ -3377,13 +3400,16 @@ function turnBody(to,dt){
 function slide(dx,dy){
  const h=hero,p=h.p,x=p[0]+dx,y=p[1]+dy;
  if(axisBlocked(x,y,p[2],h.flying))return false;
- const step=h.flying?.14:.63;
+ const step=h.jump?0:h.flying?.14:.63;
  let floor=surface(x,y,p[2]+step);
  let z=p[2];
- if(floor!==null&&(floor>z||!h.flying&&floor>z-1.15))z=floor+.021;
+ if(h.jump){
+   // Measure the existing cliff limit from takeoff, not the top of the arc.
+   if(floor===null||floor<h.jump.base-1.15)return false;
+ }else if(floor!==null&&(floor>z||!h.flying&&floor>z-1.15))z=floor+.021;
  if(barrier(x,y,z+.054,z+1.84)||barrier(x+.16*Math.sign(dx),y+.16*Math.sign(dy),z+step+.026,z+1.76)){if(h.rush>.54)KiemTu.impact(h);return false;}
- if(floor===null||floor<z-1.15){
-   if(Fate.early()&&Fate.data.tier<15&&!h.flying)return false;
+ if(!h.jump&&(floor===null||floor<z-1.15)){
+   if(!Fate.canFly()&&!h.flying)return false;
    h.flying=true
  }
  p[0]=x;p[1]=y;p[2]=z;h.floor=floor;
@@ -3439,7 +3465,7 @@ function walkOrFly(dt,keys,worldTime=0){
  const pressed=k=>+keys.has(k);
  h.yaw+=(pressed('ArrowLeft')-pressed('ArrowRight'))*dt*1.82;
  h.tilt=max(-.73,min(1.34,h.tilt+(pressed('ArrowDown')-pressed('ArrowUp'))*dt));
- const x=stickX+pressed('KeyD')-pressed('KeyA'),y=stickY+pressed('KeyW')-pressed('KeyS'),z=(Fate.early()&&Fate.data.tier<15?0:pressed('KeyE'))-pressed('KeyQ');
+ const x=stickX+pressed('KeyD')-pressed('KeyA'),y=stickY+pressed('KeyW')-pressed('KeyS'),z=h.jump?0:(Fate.canFly()?pressed('KeyE'):0)-pressed('KeyQ');
  const fast=pressed('ShiftLeft')||pressed('ShiftRight')||sticksFast;
  if(z!==0){h.launch=0;h.drop=false;if(z>0)h.flying=true}
  const len=hypot(x,y);
@@ -3449,8 +3475,9 @@ function walkOrFly(dt,keys,worldTime=0){
  const dz=Travel.dz(h,h.flying?(h.launch>0?min(dt,h.launch)*6.41:h.drop?-19*dt:z*dt*(h.wings?(fast?34:16):(fast?22:9.5))):0);
  h.launch=max(0,h.launch-dt);
  let moved=false;
- const n=Math.ceil(hypot(dx,dy,dz)/.155);
+ const n=max(Math.ceil(hypot(dx,dy,dz)/.155),h.jump?Math.ceil(dt/.0125):0);
  for(let i=0;i<n;i++){
+   if(h.jump)jumpStep(h,dt/n);
    if(dz&&h.flying)flyUp(dz/n);
    if(len>.002){
      const u=dx/n,v=dy/n;
@@ -3871,7 +3898,7 @@ $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():docume
 if(!document.fullscreenEnabled)$('#fs').style.display='none';
 
 if(navigator.maxTouchPoints)
- $('#hint').innerHTML='<b>Nguyên Anh · Thanh Trúc Phong Kiếm</b><br>Kéo cần trái để di chuyển. Đẩy hết cần khi bay để hóa độn quang. Trên bản đồ nhỏ, thuyền xanh là phi thuyền, mặt đỏ là hải thú. Vuốt trên cảnh để xoay góc nhìn. Chụm hoặc tách hai ngón để thu phóng.<br>Chạm <b>Cất cánh</b> hoặc <b>Hạ cánh</b>. Giữ mũi tên để đổi độ cao. Chọn <b>Phong Lôi Sí</b> để tăng tốc, chạm <b>Dịch chuyển</b> để lướt xa. Chọn <b>Tu sĩ</b> để về Vân Đài, chạm <b>Trò chuyện</b> khi đến gần.<br>Chạm Pháp thuật để mở hoặc thu sáu chiêu mới. Chạm thanh tu vi để nhập định hoặc đột phá. Vân Đài và chính điện giúp tụ linh nhanh gấp đôi.<br>Chạm <b>Đại Canh Kiếm Trận</b> để triệu hồi 72 phi kiếm. Chọn <b>Thanh Long</b> để gặp linh thú. Bay gần rồng để mở kết giới. Chạm vào <b>Nguyên Anh</b> để ngắm nhân vật.';
+ $('#hint').innerHTML='<b>Nguyên Anh · Thanh Trúc Phong Kiếm</b><br>Kéo cần trái để di chuyển. Đẩy hết cần khi bay để hóa độn quang. Trên bản đồ nhỏ, thuyền xanh là phi thuyền, mặt đỏ là hải thú. Vuốt trên cảnh để xoay góc nhìn. Chụm hoặc tách hai ngón để thu phóng.<br>Trước Trúc Cơ, chạm <b>Nhảy</b>. Khi biết bay, chạm <b>Cất cánh</b> hoặc <b>Hạ cánh</b>. Giữ mũi tên để đổi độ cao. Chọn <b>Phong Lôi Sí</b> để tăng tốc, chạm <b>Dịch chuyển</b> để lướt xa. Chọn <b>Tu sĩ</b> để về Vân Đài, chạm <b>Trò chuyện</b> khi đến gần.<br>Chạm Pháp thuật để mở hoặc thu sáu chiêu mới. Chạm thanh tu vi để nhập định hoặc đột phá. Vân Đài và chính điện giúp tụ linh nhanh gấp đôi.<br>Chạm <b>Đại Canh Kiếm Trận</b> để triệu hồi 72 phi kiếm. Chọn <b>Thanh Long</b> để gặp linh thú. Bay gần rồng để mở kết giới. Chạm vào <b>Nguyên Anh</b> để ngắm nhân vật.';
 const chartButton=$('#chartButton'),seaMap=$('#seaMap'),galleryPanel=$('#gallery');
 let chartView=false;
 const chartLabels=['Cửa biển','Bến cảng','Thủy phố','Thiên Lam','Tinh Cung','Vạn Pháp','Ma nhai','Tinh đảo','Hư Thiên Điện','Tam Quan','Vân Kiều','Hư Thiên Đỉnh','Thành ngược','Nguyệt Nha','Đào Hoa','Hải Môn','Lưu Ly','Huyền Kình'];
@@ -4117,12 +4144,18 @@ function hud(){
  txt('#verb',Spirit.needsEntry()?'Phi thăng':Heaven.trial?'Hộ thể':Fate.early()&&full?(Fate.tiers[Fate.data.tier].waves?'Độ kiếp':'Đột phá'):full&&cap?(Heaven.events[dao.stage+1].waves?'Độ kiếp':'Đột phá'):h.meditating?'Thu công':'Nhập định');
  $('#experience').style.transform='scaleX('+(cap?Fate.xp()/cap:1)+')';
  $('#practice').classList.toggle('radiant',full||h.meditating);
- const flight=h.drop?'Dừng hạ':h.flying?'Hạ cánh':'Cất cánh';
+ const jumping=!h.flying&&!Fate.canFly();
+ const flight=jumping?'Nhảy':h.drop?'Dừng hạ':h.flying?'Hạ cánh':'Cất cánh';
+ const fly=$('#fly');
+ if(fly.title!==flight+' (Space)'){
+    fly.title=flight+' (Space)';fly.setAttribute('aria-label',fly.title);
+    fly.classList.toggle('jumpKey',jumping);
+    $('#lift').hidden=jumping
+ }
  txt('#flightName',flight);
  let phase=h.cast<1.24?'Triệu kiếm':h.cast<2.9?'Lập trận':h.cast<4?'Hợp kiếm':h.cast<5.34?'Kiếm vũ':'Thu trận';
  txt('#skillTitle',casting?phase:'Đại Canh Kiếm Trận');
  document.body.classList.toggle('casting',casting);
- $('#fly').setAttribute('aria-label',flight+' (Space)');
  txt('#wingName',Voyage.strength(h)>.68?'Độn quang':h.wings?'Thu cánh':'Phong Lôi Sí');
  txt('#blinkName','Dịch chuyển');
  $('#wings').classList.toggle('enabled',!!h.wings);
@@ -4172,7 +4205,7 @@ function gameReady(){
 function attempt(fn){if(gameReady()){exitPortrait();fn();redraw()}}
 $('#ultimate').onclick=()=>attempt(castArray);
 $('#cut').onclick=()=>attempt(slash);
-$('#fly').onclick=()=>attempt(takeFlight);
+$('#fly').onclick=()=>attempt(jumpOrFly);
 $('#returnHome').onclick=resumeRoam;
 $('#resume').onclick=()=>{if(!playing)toggle()};
 function hold(btn,key){
@@ -4256,7 +4289,7 @@ addEventListener('keydown',e=>{
  if(e.repeat)return;
  if(/^Digit[2-7]$/.test(k)){e.preventDefault();attempt(()=>Arts.cast(Number(k.slice(-1))-2));return}
  switch(k){
-  case 'Space':attempt(takeFlight);break;
+  case 'Space':attempt(jumpOrFly);break;
   case 'Digit1':case 'KeyR':attempt(castArray);break;
   case 'KeyJ':attempt(slash);break;
   case 'KeyP':toggle();break;

@@ -8,6 +8,8 @@ Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhâ
 
 [Khởi hành từ Thanh Khê](https://huando200666.github.io/lac-van-tong-3d/?phamnhan=1) · [Hướng dẫn và phạm vi bản chơi](docs/chung-dao.md)
 
+Trước Trúc Cơ, nhấn **Space** hoặc chạm **Nhảy** để vượt chướng ngại thấp. Giữ hướng di chuyển và **Shift** để nhảy xa hơn. Từ Trúc Cơ, **Space** dùng để cất hoặc hạ cánh.
+
 Nhân vật mới bắt đầu năm 16 tuổi. Chọn gia đình và linh căn, dùng **L** hái thuốc, theo dấu tới sân tập rồi dùng **J** ba lần. **F6** mở Đạo lộ để khảo hạch, bế quan, chuẩn bị hộ phù và phá tâm ma. Ô lưu Tự do vẫn ở đường dẫn cũ.
 
 ### Dấu chân sói và Hội đường
@@ -153,7 +155,8 @@ Bản web sử dụng WebGL 2. Trình duyệt có WEBGL_multi_draw có thể g�
 |---|---|
 | W A S D · Shift | Di chuyển và tăng tốc |
 | Kéo chuột · Cuộn | Xoay góc nhìn và thu phóng |
-| Space · E · Q | Cất cánh hoặc hạ cánh, bay lên và hạ thấp |
+| Space | Nhảy khi chưa mở ngự kiếm. Khi biết bay, dùng để cất hoặc hạ cánh. |
+| E · Q | Bay lên và hạ thấp |
 | X · Z | Phong Lôi Sí và dịch chuyển khi bay |
 | R · J | Đại Canh Kiếm Trận và chém kiếm |
 | 2, 3, 4, 5 | Vạn Kiếm Quy Tông, Tử Tiêu Thần Lôi, Xích Diệm Lưu Tinh, Huyền Băng Quyết |
