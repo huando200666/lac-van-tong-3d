@@ -261,7 +261,9 @@ const Fate=(()=>{
         if(early()||d.heart>=dao.stage-1)return;
         if(d.calm<20){say('Tâm cảnh chưa đủ 20 · Điều tức hoặc nhập định');return}
         d.calm-=20;heart={time:0,order:[(dao.stage+d.heart)%3,(dao.stage*2+d.heart+1)%3,(dao.stage+2)%3],index:0};
-        note='Tâm ma · Nhớ ba ấn rồi chạm theo đúng thứ tự';break;
+        if(dao.stage>=5)heart.order.push((d.root+dao.stage+1)%3);
+        if(dao.stage>=12)heart.order.push((d.years+d.laws+2)%3);
+        note='Tâm ma · Nhớ '+heart.order.length+' ấn rồi chạm theo đúng thứ tự';break;
       default:return
     }
     if(!heart)log(note);
@@ -273,8 +275,8 @@ const Fate=(()=>{
     if(!heart||heart.time<3.2)return;
     if(i!==heart.order[heart.index]){
       heart=null;d.injury=min(5,d.injury+1);say('Tâm ma nhiễu loạn · Điều tức để thử lại')
-    }else if(++heart.index===3){
-      heart=null;d.heart++;log('Đã vượt tầng tâm ma '+d.heart);say('Đạo tâm vững vàng · Vượt tâm ma');audioCue('clang',.42)
+    }else if(++heart.index===heart.order.length){
+      heart=null;d.heart=max(d.heart+1,dao.stage-1);log('Đã vượt tầng tâm ma '+d.heart);say('Đạo tâm vững vàng · Vượt tâm ma');audioCue('clang',.42)
     }
     savePath()
  }
@@ -288,15 +290,15 @@ const Fate=(()=>{
    }
    const e=$('#fHeart');
    if(heart){
-     const t=heart.time,caption=t<3.2?heart.order.map(i=>seals[i]).join('　·　'):'Kết ấn  '+heart.index+' / 3　·　'+ceil(24-t)+' s';
+     const t=heart.time,caption=t<3.2?heart.order.map(i=>seals[i]).join('　·　'):'Kết ấn  '+heart.index+' / '+heart.order.length+'　·　'+ceil(24-t)+' s';
      e.firstChild.textContent=caption;e.hidden=false;
      e.classList.toggle('recall',t>=3.2)
-   }else e.hidden=true;
+   }else if(!e.hidden)e.hidden=true;
    if(!h.flying&&h.run>.08)d.body=min(100,d.body+dt*2.7*h.run);
    if(h.meditating)d.calm=min(100,d.calm+dt*(d.manual==='Tĩnh Thủy'?1.5:.8));
-   if(!early()){quick.hidden=true;return}
+   if(!early()){if(!quick.hidden)quick.hidden=true;return}
    const ready=inRange(point())&&h.cast<0&&!h.inspect&&!Heaven.trial;
-   quick.hidden=!ready;
+   if(quick.hidden===ready)quick.hidden=!ready;
    if(ready){
      const line=target();if(quick.textContent!==line)quick.textContent=line
    }
@@ -320,13 +322,15 @@ const Fate=(()=>{
  const btn=(id,text,cls='')=>'<button data-f="'+id+'" class="'+cls+'">'+text+'</button>';
  function render(){
    const newLife=mode&&d.origin<0;
-   const caption=!mode?'Hai con đường':newLife?'Xuất thân':tab===1?'Đơn thuốc còn thiếu':tab===2?'Đạo hữu':tab===3?'Tàng Bảo Các':tab===4?'Du hành':tab===5?'Mật thư':tab===7?'Lịch thế sự':tab===6?'Bách Nghệ':'Đạo lộ';
+   const caption=!mode?'Hai con đường':newLife?'Xuất thân':tab===1?'Đơn thuốc còn thiếu':tab===2?'Đạo hữu':tab===3?'Tàng Bảo Các':tab===4?'Du hành':tab===5?'Mật thư':tab===8?'Trấn giới':tab===7?'Lịch thế sự':tab===6?'Bách Nghệ':'Đạo lộ';
    let body='';
    if(!mode){
      body='<p>Chơi từ một phàm nhân ở bến Thanh Khê với hành trang riêng. Nhân vật hiện tại vẫn ở ô lưu Tự do.</p><a href="?phamnhan=1" class="fGold">Mở ô Phàm Nhân　→</a>'
    }else if(newLife){
      const choose=(list,prefix,k)=>'<div class="fGrid">'+list.map((o,i)=>'<button data-f="'+prefix+i+'" aria-pressed="'+(i===k)+'"><b>'+o.name+'</b><small>'+o.desc+'</small></button>').join('')+'</div>';
      body='<p>Bạn mười sáu tuổi. Một toa thuốc gấp đưa bạn tới bến Thanh Khê, nơi người phàm và tu sĩ cùng tìm đường qua sông.</p>'+choose(houses,'o',choice)+'<h3>Thiên phú</h3>'+choose(roots,'r',gift)+'<div class="fRow"><small>Lựa chọn này theo bạn suốt hành trình.</small>'+btn('start','Đến Thanh Khê　→','fGold')+'</div>'
+   }else if(tab===8){
+     body=Dominion.panel()
    }else if(tab===7){
      body=Almanac.panel()
    }else if(tab===6){
@@ -348,7 +352,7 @@ const Fate=(()=>{
      body='<div class="fHeading"><b>'+title()+'</b><small>'+family().name+'　·　'+roots[d.root].name+'　·　'+(d.exam||'Chưa nhập môn')+'</small></div>'+
        '<div class="fStats">'+meter('Tu vi',floor(xp())+' / '+(cap()||'Viên mãn'))+meter('Thọ nguyên',d.age+' / '+(Number.isFinite(maxAge)?maxAge:'∞'))+meter('Thể chất',floor(d.body))+meter('Tâm cảnh',floor(d.calm))+meter('Căn cơ',round(d.base))+meter('Ngộ tính',d.insight)+meter('Thương thế',d.injury+' / 5')+meter('Tâm ma đã vượt',d.heart)+meter('Pháp tắc',d.laws)+meter('Hộ phù',d.guard+' / 2')+meter('Cống hiến',d.merit)+meter('Linh thạch',a.money)+'</div>'+
        '<div class="fRow"><strong>'+subtitle+'</strong>'+btn('guide',point()?'Về bến và dẫn đường':'Trở lại','fGold')+'</div>';
-     body+=Society.summary()+TreasuryBook.summary()+Hangar.summary()+Chronicle.summary()+Workshop.summary()+Almanac.summary();
+     body+=Society.summary()+TreasuryBook.summary()+Hangar.summary()+Chronicle.summary()+Workshop.summary()+Almanac.summary()+Dominion.summary();
      if(exam)body+='<h3>Khảo hạch · '+grade()+' / 3</h3><p>Đạt 28 thể chất bằng chạy bộ, 20 tâm cảnh bằng nhập định, tụ khí đúng nhịp một lần bằng Enter. Điểm hiện tại xếp bạn vào '+(grade()===3?'nội môn':grade()===2?'ngoại môn':'hàng tạp dịch')+'. Có thể luyện thêm trước khi chọn công pháp.</p><div class="fGrid">'+btn('study0','Trường Xuân · Tụ khí +22%')+btn('study1','Thiết Cốt · Hộ thể +1')+btn('study2','Tĩnh Thủy · Tịnh tâm nhanh')+'</div>';
      if(d.step===3)body+='<h3>'+(d.manual||'Nhập môn')+'</h3><small>Linh thảo × '+a.bag[1]+'　 Tụ Khí Đan × '+a.bag[2]+'　 Huyền thiết × '+a.bag[0]+'</small><div class="fGrid">'+btn('quiet','Điều tức<small>20 linh lực · Tâm cảnh +12, ngộ tính +1</small>')+btn('heal','Điều dưỡng<small>1 linh thảo hoặc 40 linh lực · Hồi căn cơ, trị thương</small>')+btn('guard','Khắc hộ phù<small>1 đan hoặc 2 huyền thiết · Đỡ thêm một đợt</small>')+btn('retreat','Bế quan một năm<small>1 đan · Tại Thanh Khê, động phủ hoặc linh địa</small>')+(!early()?btn('heart','Phá tâm ma<small>20 tâm cảnh · Ghi nhớ ba ấn</small>')+btn('law','Ngộ pháp tắc<small>13 tâm cảnh và 42 linh lực · Tại các thánh địa</small>'):'')+'</div>';
      body+='<p class="fHint">'+(early()?'Mở Tộc Kỹ ở Luyện Khí, ngự kiếm ở Trúc Cơ, Phong Lôi Sí ở Kết Đan và Đại Canh khi kết Nguyên Anh. ':'')+'Một năm trôi qua sau 20 phút chơi. Cạn thọ nguyên làm chậm tụ khí. Tĩnh tâm để đột phá và kéo dài tuổi thọ.</p><div id="fHistory"></div><div class="fRow"><small>Ô lưu Phàm Nhân · '+(dao.saveOK?'Trên thiết bị':'Chỉ trong phiên này')+'</small><a href="./">Ô Tự do　↗</a></div>'
@@ -385,6 +389,13 @@ const Fate=(()=>{
    document.body.append(dialog);
    dialog.oncancel=e=>{e.preventDefault();close()};
    dialog.onclick=e=>{
+     const domain=e.target.closest('[data-domain]');
+     if(domain&&mode&&d.origin>=0){
+       const result=Dominion.handle(domain.dataset.domain);
+       if(result==='start'){close();return}
+       if(result?.site!=null){close();Spirit.followSite(result.site);return}
+       tab=result==='back'?0:8;render();dialog.scrollTop=0;return
+     }
      const season=e.target.closest('[data-event]');
      if(season&&mode&&d.origin>=0){
        const result=Almanac.handle(season.dataset.event);

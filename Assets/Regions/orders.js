@@ -310,6 +310,7 @@ const Orders=(()=>{
    for(const b of dens){
      const p=local(b),g=b.group;
      if(abs(p[0]-eye[0])>170||abs(p[1]-eye[1])>170||distance(eye,p)>153||cd(b))continue;
+     if(trial?.b!==b&&!visible([p[0],p[1],p[2]+4,13,13,16],0,false))continue;
      const f=trial?.b===b?trial:null;
      const lift=height(b),leap=f?curve(-.26,0,.14,.47,t-(f.aim?f.strike:f.impact)):0;
      p[2]+=lift+(lift ? .3*sin(t*1.9) : 0)+.69*leap;
@@ -417,6 +418,7 @@ const Orders=(()=>{
        if(j<fx*spokes)glow(path(w*2,r*.87,v*r*1.4),.086*r,Gold,A*sin(v*PI),true)
      }
    }
+   if(Fate.mode&&Dominion.battle)Dominion.draw(t,h,monk,rune,glow,beam,bolt);
    for(const m of neighbors()){
      if(m.life?.boarded)continue;
      const p=m.type==='guardian'?local(m):m.life?.view||position(m,t),d=distance(p,eye);

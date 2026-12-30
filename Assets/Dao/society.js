@@ -28,7 +28,7 @@ const Society=(()=>{
  const die=(seed,day)=>{let n=Math.imul(seed+day,0x45d9f3b);n=Math.imul(n^(n>>>16),0x45d9f3b);return ((n^(n>>>16))>>>0)%100};
  const announce=(text,sec=3.7)=>{hero.notice=text;hero.noticeTime=sec};
  const cap=m=>85+45*m.rank+18*m.rank*m.rank;
- let saved={},protectedSave=false,idx=0,focus=null,scan=-1,battle=null,locationId=-1,lastSave=0,dirty=false;
+ let saved={},protectedSave=false,idx=0,dayIndex=-1,remaining=0,focus=null,scan=-1,battle=null,locationId=-1,lastSave=0,dirty=false;
  let note='',listMode=false;
  const mem=(r,t)=>{r.notes.push(t);if(r.notes.length>5)r.notes.shift();dirty=true};
  const bond=(r,n,trust=n)=>{r.bond=clamp(r.bond+n,-100,100);r.trust=clamp(r.trust+trust,-100,100);dirty=true};
@@ -60,7 +60,7 @@ const Society=(()=>{
      const type=seed%5;
      m.life={r,seed,rank,goal:die(seed,9)%5,type,nature:die(seed,10)%5,job:0,original:m.name,role:m.role,
        p:null,angle:0,walking:false,air:false,task:'',next:0,cast:null,impact:null,weather:null,rest:0,slow:0,attack:0};
-     all.push(m);actors.set(m.id,m);state.set(m.id,r);apply(m)
+     remaining++;all.push(m);actors.set(m.id,m);state.set(m.id,r);apply(m)
    }
  }
  function apply(m){
@@ -288,12 +288,16 @@ const Society=(()=>{
  function tick(h,dt){
    if(!enabled||Fate.data.origin<0||!all.length||film||Spirit.busy)return;
    const day=now();
-   for(let i=0;i<14;i++)settle(all[idx++%all.length],day);
+   // Each calendar boundary enqueues a single sweep. New arrivals append
+   // to the tail. A time jump supersedes the old sweep because settle()
+   // integrates every missed year from the actor's own last checkpoint.
+   if(dayIndex!==day){dayIndex=day;idx=0;remaining=all.length}
+   for(let i=0;i<14&&remaining>0;i++,remaining--)settle(all[idx++],day);
    if(clock>=scan||locationId!==(Spirit.active?2:offshore?1:0)){refresh(h);scan=clock+.26}
+   const k=1-Math.exp(-dt*14);
    for(const m of active){
      const a=m.life;
      // Keep the visible walk continuous between the relatively infrequent decisions.
-     const k=1-Math.exp(-dt*14);
      for(let j=0;j<3;j++)a.view[j]+=(a.p[j]-a.view[j])*k;
      if(clock<a.next)continue;
      const d=sq(a.p,h.p),interval=d<31?.09:d<60?.3:.8;
@@ -483,5 +487,5 @@ const Society=(()=>{
    const r=m.life.r;bond(r,n,n);mem(r,s);persist()
  }
  return {embark(m){reset(m);m.life.boarded=true},finishTrial,install,enroll,point,meet,find:id=>actors.get(id),recordLetter,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
-   get active(){return active},get battle(){return battle},get count(){return all.length}}
+   get active(){return active},get battle(){return battle},get count(){return all.length},get work(){return remaining}}
 })();

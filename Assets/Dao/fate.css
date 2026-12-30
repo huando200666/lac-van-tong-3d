@@ -108,3 +108,4 @@ body.apprentice:has(#fQuick:not([hidden])) #orderAction{display:none!important}
 #yunLens button:last-child{background:#ead3a4;color:#152629}
 @media(max-width:535px){#yunLens button{flex:1;padding:10px 4px;font-size:clamp(10px,3vw,13px)}}
 body:has(#hud.yunLooking)>nav,body:has(#hud.yunLooking)>.tools{display:none!important}
+#realmWar:not([hidden]){position:fixed;left:50%;top:13%;transform:translateX(-50%);width:max-content;max-width:75vw;text-align:center;background:#081b25df;color:#f3d595;border-block:1px solid #bfa077cc;border-radius:8px;padding:8px 14px;font:600 14px/1.6 system-ui;pointer-events:none}

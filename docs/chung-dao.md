@@ -10,7 +10,7 @@
 4. Từ Luyện Khí tầng 3, rèn thể bằng chạy bộ, nâng tâm cảnh và tụ khí đúng nhịp. Kết quả khi chọn công pháp quyết định bậc tạp dịch, ngoại môn hay nội môn. Chọn Trường Xuân để tu nhanh, Thiết Cốt để đỡ lôi hoặc Tĩnh Thủy để tăng tâm cảnh.
 5. Muốn bế quan một năm cần một Tụ Khí Đan tại Thanh Khê, động phủ hoặc linh địa. Mỗi 20 phút trong mô phỏng cũng tính một năm. Chạm giới hạn thọ nguyên làm chậm tụ khí và buộc tĩnh tâm trước khi đột phá. Nhân vật vẫn có thể nghịch mệnh.
 6. Trước đại kiếp, khắc hộ phù bằng đan hoặc huyền thiết. Khi thiên lôi nhắm tới, rời tâm sét hoặc nhấn **K** trong cửa sổ hộ thể. Thất bại gây thương thế và giảm căn cơ. Dùng linh thảo hoặc linh lực để điều dưỡng.
-7. Từ Nguyên Anh có thể tiếp tục mạch Thiên thư ở **F3**. Với tâm ma, ghi nhớ ba ấn rồi chạm theo đúng thứ tự. Khi Hóa Thần hậu kỳ đủ 1.200 tu vi, cổng lên Linh Giới tự mở. Dùng **F4** tiếp tục việc ở Thiên Uyên Thành. Sau khi nhận Diệt Trần Đan, đến Trưởng Lão Hội, Thánh Đảo hoặc Linh địa để ngộ pháp tắc bằng **F6**.
+7. Từ Nguyên Anh có thể tiếp tục mạch Thiên thư ở **F3**. Với tâm ma, ghi nhớ 3–5 ấn rồi chạm theo đúng thứ tự. Khi Hóa Thần hậu kỳ đủ 1.200 tu vi, cổng lên Linh Giới tự mở. Dùng **F4** tiếp tục việc ở Thiên Uyên Thành. Sau khi nhận Diệt Trần Đan, đến Trưởng Lão Hội, Thánh Đảo hoặc Linh địa để ngộ pháp tắc bằng **F6**.
 
 ## Đạo hữu
 
@@ -95,6 +95,20 @@ Mỗi món mới rèn có 30 độ bền. Phí sửa là 6 linh thạch. Từ Tr
 
 Bế quan có vòng tụ linh và luồng khí thu về nhân vật. Khi luyện đan, rèn, đón khách, thi triển bảo vật hay gặp tu sĩ cấp cao, các vệt sáng xuất hiện trong cảnh 3D. Bốn âm hiệu ngắn được tổng hợp tại máy bằng nhiễu lọc, giới hạn ba nguồn cùng lúc. Tắt tại mục âm thanh kỹ năng. Hình ảnh dùng lại hệ thống vẽ theo lô và giảm số hạt theo chất lượng. Hiệu ứng ngắn tự hết, không lưu qua lần tải trang.
 
+## Trấn giới sau Chí Tôn
+
+Hoàn thành bảy mục tiêu của Linh Giới và đạt Chí Tôn. Mở **F6 → Trấn giới** để nhận chỉ dẫn. Đến cách tâm sân dưới 11 m rồi khiêu chiến. Có thể đấu lại, giữ giới môn hoặc giành lại vùng vừa thất thủ.
+
+| Đối thủ | Sân đấu | Cách ứng phó |
+| --- | --- | --- |
+| Tạ Vân Trì | Đài quan chiến | Di chuyển ra ngoài dấu sét trước khi vòng thu hết. |
+| Mộc Dao | Nam Ly Yêu Địa | Né cả hai điểm đánh dấu lửa. |
+| Cổ Trường Khanh | Lạc Nhật Chi Mộ | Vào vùng ngọc dưới chân đối thủ để tránh hư không. |
+
+Dùng **J** trong 4 m hoặc pháp thuật **2–5** trong 9 m để phá hộ thể. Đối thủ chuyển vị và ra đòn nhanh hơn khi còn nửa hộ thể. Giao tranh có quỹ khiên riêng. Trận bảo vệ động phủ cho thêm một khiên. Mất hết khiên, rời sân quá 17 m hay quá 45 giây đều bị xử thua. Đấu lại không tốn phí. Lần chiếm đầu mỗi cổng mới có thưởng linh thạch. Danh vọng của môn phái có thể tăng khi phòng thủ thành công.
+
+Chọn một đạo phụ đã lĩnh ngộ, khác chính đạo ở F8. Mỗi cổng giữ được cho thêm nửa tầng đạo phụ, tối đa bằng nửa số tầng đã học. Khi đang giữ cả ba cổng và pháp bảo bản mệnh đã đủ chín lần bồi dưỡng, chọn **Luyện giới ấn**. Ấn tăng hiệu lực bản mệnh đã viên mãn khi còn trấn giữ ít nhất một giới. Sổ lưu cờ, pháp tắc phụ, ấn và thành tích. Trận đấu dở không tự kết toán khi tải lại.
+
 ## Dữ liệu và phạm vi
 
 | Thành phần | Cách tích hợp |
@@ -112,6 +126,8 @@ Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối h�
 Dùng máy chủ HTTP tĩnh ở thư mục gốc, cài playwright-core ở thư mục cha hoặc trong dự án. Chạy trong hồ sơ trình duyệt riêng, ví dụ với Chromium đã cài sẵn.
 
 ```sh
+node tests/dominion.mjs http://localhost:8000/ /usr/bin/chromium
+node tests/simulation.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/presentation.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/events.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/workshop.mjs http://localhost:8000/ /usr/bin/chromium
@@ -127,7 +143,21 @@ node tests/orders.mjs http://localhost:8000/ /usr/bin/chromium
 
 Bộ thử dùng phím và nút trong trình duyệt, tăng tốc đồng hồ mô phỏng và cấp sẵn tu vi, tiến độ truyện hay điều kiện cuối game ở những ca cần thiết. Các lần vượt kiếp, thất bại, chữa trị, nạp lại hai ô, mở giới môn và đi về được kiểm riêng. Bộ thử Tàng Bảo Các cấp sẵn cảnh giới, vật tư và mục tiêu, đặt lại thời gian hồi giữa các ca để kiểm tra số nhịp, mô hình và kết thúc hiệu ứng của từng món. Thời gian chơi tự nhiên và hiệu năng trên điện thoại thật cần được đo thêm.
 
-## Lộ trình tiếp theo
+## Kiểm tra bản chơi
 
-- Bổ sung nội dung hậu kỳ.
-- Cân bằng, kiểm thử tổng thể và đo hiệu năng.
+- Bản lưu tu vi Phàm Nhân ghi phiên bản 2, giữ một bản sao của dữ liệu tu vi chưa đánh số tại khóa có đuôi `.legacy` nếu trình duyệt còn dung lượng. Dữ liệu tu vi hỏng hoặc đến từ phiên bản mới hơn sẽ không bị hàm lưu tu vi ghi đè. Bản lưu vẫn nằm trong trình duyệt của từng người.
+- Tâm ma dùng ba ấn ở Nguyên Anh, bốn từ Hóa Thần viên mãn và năm từ Đại Thừa. Một lần vượt đủ cho mốc hiện tại. Vượt sai có thể điều tức và thử lại.
+- Thử cả 11 phím kỹ năng ở ba mức hiệu ứng bằng `tests/check.mjs`, `tests/elemental.mjs` và `tests/frames.mjs`. Các phép kiểm tra có đọc lại điểm ảnh từ WebGL và theo dõi lúc hiệu ứng kết thúc.
+- `tests/simulation.mjs` đo thời gian xử lý trên CPU theo lô. Mỗi ca 20 giây chỉ xếp một lượt cập nhật nền, tối đa 14 tu sĩ mỗi bước. Cảnh thử Thanh Khê có 3 tu sĩ gần trong 298 hồ sơ. Phi Linh Đài có 8 tu sĩ gần khi đã mở đủ 438 hồ sơ. Cả hai đều xử lý xong hàng đợi sau 34 bước khi nhảy một năm. Chi phí cập nhật cảnh trên CPU tách biệt với tốc độ hiển thị thực trên GPU.
+- `tests/pair.mjs` so sánh hai bản theo cặp, cùng góc nhìn và thời điểm. Thiết bị thử dùng Chromium và SwiftShader. Bài thử cửa sổ hẹp kiểm tra bố cục, chưa đo tốc độ trên điện thoại vật lý.
+
+So sánh với phiên bản trước khi có Trấn giới, mức Thấp, khung hình 480 × 270. Bảng dùng trung vị của 12 lượt xen kẽ ở mỗi cảnh, tính cả chờ đọc điểm ảnh. Đây là số đo của bộ dựng phần mềm trong môi trường kiểm thử.
+
+| Cảnh | Bản trước (ms) | Trấn giới (ms) |
+| --- | ---: | ---: |
+| Mộ Lan | 42,20 | 40,70 |
+| Đại Tấn | 53,30 | 52,25 |
+| Thiên Vân | 63,15 | 62,90 |
+| Vân Đài | 945,25 | 954,45 |
+
+Vân Đài là cảnh nặng nhất. Số tam giác ở khung cuối giảm từ 557.267 xuống 547.254 nhưng thời gian trung vị tăng khoảng 1%. Chưa đủ căn cứ kết luận tốc độ cải thiện trên mọi cảnh.

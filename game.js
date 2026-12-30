@@ -659,7 +659,7 @@ function drawGeo(pass){
     }
     const {indexes,bands,counts}=entry;
     const radius=(reflected?95:[133,183,270][quality])*(.65+.35*landZoom);
-    const scale=(id<66?1.58:1.92)*factor;
+    const scale=(id<66?1.58:1.92)*factor*(quality===0?1.32:1);
     counts.fill(0);
     for(let i=0;i<n;i++){
       const a=i*6;
@@ -708,12 +708,14 @@ function drawGeo(pass){
       if(approx>[49,83,142][quality]**2)b=3;
     }
     if(quality===0&&levels.length===4&&approx>4900)b=3;
-    if(id===-1&&quality===0){if(approx>441)b=Math.max(2,b);if(approx>1225)b=3}
+    // On Low use existing far indices sooner for the main mountain.
+    // Stay on the detailed mesh while close enough to walk on it.
+    if(id===-1&&quality===0){if(approx>256)b=Math.max(2,b);if(approx>729)b=3}
     if(!reflected)box.band=b;
     const feature=levels.length===1;
 
     const cutoff=startFar*(box.distant ? .962 : 1.04);
-    const far=box.farCount!==undefined&&approx>(quality===0&&id===-1?cutoff*cutoff*.46:cutoff*cutoff)&&(b===3||feature);
+    const far=box.farCount!==undefined&&approx>(quality===0&&id===-1?cutoff*cutoff*.185:cutoff*cutoff)&&(b===3||feature);
     if(!reflected)box.distant=far;
     const size=far?box.farCount:box[6+b],offset=far?box.farStart:box.slot[b];
     if(!size)continue;
@@ -943,8 +945,9 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     if(rad<.005||a<.001)return;
     instance(name,compose([bx,by,cross(bx,by),p],RZ(th),sc(rad)),c,a,2)
  }
- if(hero&&!film)VFX.transient(hero,t,rt,camUp,instance,glow,beam,rune,bolt);
  let spine=null;
+ if(!(Fate.mode&&hero?.inspect)){
+ if(hero&&!film)VFX.transient(hero,t,rt,camUp,instance,glow,beam,rune,bolt);
  if(!Spirit.active){
  if(!offshore&&eye[0]<1130)Landscape.banks(eye,t,rt,camUp,instance,sunlight);
  spine=offshore||eye[0]>815||eye[1]>353?null:guardian(t,hero,eye,instance,glow,rune,beam);
@@ -968,6 +971,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  if(hero&&!film)Orders.draw(t,hero,eye,instance,glow,rune,beam,bolt);
  if(hero&&!film&&(!Spirit.active||Fate.mode))Familiars.draw(t,hero,eye,instance,glow,rune,beam);
  if(hero&&!film&&typeof Gameplay!=='undefined')Gameplay.draw(t,hero,eye,instance,glow,rune,beam,bolt);
+ }
  const guard=list;list={};bank=1;
  if(hero&&!(Fate.mode&&Travel.current()?.group>0&&!hero.wings))shrink=smooth(.06,.93,Voyage.strength(hero));
  if(!hero||shrink>.995)return {list,guard,spine,motion:[t,0,wind,sunlight]};
@@ -1286,18 +1290,26 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
 
 // Cultivation is shared across all travel destinations. Effects apply at the next cast.
 const {stages,cost}=Heaven,daoKey=Fate.key('LacVanTong.TuVi.1');
-const dao={stage:0,xp:0,elapsed:0,saveOK:true,learned:[]};
+const dao={stage:0,xp:0,elapsed:0,saveOK:true,learned:[],protected:false};
 try{
- const rec=JSON.parse(localStorage.getItem(daoKey));
+ const rawPath=localStorage.getItem(daoKey),rec=JSON.parse(rawPath);
+ if(Fate.mode&&rawPath!==null){
+   // Keep one pre-migration copy. An unknown schema is read-only here.
+   if(!rec||![undefined,1,2].includes(rec.v)||rec.fate&&rec.fate.v!==1||!Number.isInteger(rec.stage)||rec.stage<0||rec.stage>=stages.length||!Number.isFinite(rec.xp))throw Error('Unsupported cultivation save');
+   if(!rec.v&&!localStorage.getItem(daoKey+'.legacy')){
+     try{localStorage.setItem(daoKey+'.legacy',rawPath)}catch{}
+   }
+ }
  if(rec&&Number.isInteger(rec.stage)&&rec.stage>=0&&rec.stage<stages.length&&Number.isFinite(rec.xp)){
    Saga.restore(rec.journey);Spirit.restore(rec.spirit);Fate.restore(rec.fate);Relics.restore(rec.relics);Discipline.restore(rec.discipline);dao.stage=rec.stage;Travel.restore(rec.travel);Chronicle.restore(rec.chronicle);
-   Exchange.restore(rec.exchange);Dwelling.restore(rec.dwelling);Workshop.restore(rec.workshop);Almanac.restore(rec.almanac);dao.xp=max(0,min(cost[dao.stage],rec.xp));
+   Exchange.restore(rec.exchange);Dwelling.restore(rec.dwelling);Workshop.restore(rec.workshop);Almanac.restore(rec.almanac);Dominion.restore(rec.dominion);dao.xp=max(0,min(cost[dao.stage],rec.xp));
    dao.learned=Array.isArray(rec.learned)?rec.learned.filter(n=>Number.isInteger(n)&&n>=0&&(n<65||n===77)):[]
  }
-}catch(e){dao.saveOK=false}
+}catch(e){dao.saveOK=false;dao.protected=Fate.mode}
 function savePath(){
- try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data,fate:Fate.mode?Fate.data:undefined,relics:Fate.mode?Relics.data:undefined,discipline:Fate.mode?Discipline.data:undefined,travel:Fate.mode?Travel.data:undefined,chronicle:Fate.mode?Chronicle.data:undefined,
-   exchange:Fate.mode?Exchange.data:undefined,dwelling:Fate.mode?Dwelling.data:undefined,workshop:Fate.mode?Workshop.data:undefined,almanac:Fate.mode?Almanac.data:undefined}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
+ if(dao.protected){dao.elapsed=0;return}
+ try{saveBazaar();localStorage.setItem(daoKey,JSON.stringify({v:Fate.mode?2:undefined,stage:dao.stage,xp:dao.xp,learned:dao.learned,journey:Saga.data,spirit:Spirit.data,fate:Fate.mode?Fate.data:undefined,relics:Fate.mode?Relics.data:undefined,discipline:Fate.mode?Discipline.data:undefined,travel:Fate.mode?Travel.data:undefined,chronicle:Fate.mode?Chronicle.data:undefined,
+   exchange:Fate.mode?Exchange.data:undefined,dwelling:Fate.mode?Dwelling.data:undefined,workshop:Fate.mode?Workshop.data:undefined,almanac:Fate.mode?Almanac.data:undefined,dominion:Fate.mode?Dominion.data:undefined}));localStorage.setItem(sectKey,JSON.stringify(sectProgress));dao.saveOK=true}catch(e){dao.saveOK=false}
  dao.elapsed=0
 }
 function learn(n){
@@ -1346,7 +1358,7 @@ function innerLight(h,t,root,instance,rune,glow,beam,bolt){
     rune(['lotus','gua','sigil'][i],o,X,Y,r,t*(i===1?-.43:.47),i===1?Gold:hue,a);
     instance('helix',compose(at(o),RZ(i*2.09+t*1.6),sc(1.1,.97,1.77)),i?Jade:Gold,.78*a,2)
  }
- for(let j=0;j<59;j++){
+ for(let j=0;j<(Fate.mode?[22,36,59,59][chosenQuality]:59);j++){
     const u=(t*.42+j*.631)%1,b=t*.58+j*2.4+u*2.71;
     const q=place(root,cos(b)*3.59*(1-u),sin(b)*3.59*(1-u),.18+u*1.06+sin(3.14*u)*(.3+j%4*.48));
     glow(q,.052+.085*u,j%2?Gold:Mint,a*sin(u*3.14)*1.37,true)
@@ -3396,7 +3408,7 @@ function moveHero(dt,keys,worldTime=0){
  Arts.update(hero);VFX.retire(hero);
  Heaven.step(hero,dt);Saga.step(hero,dt);Spirit.tick(hero);Fate.step(hero,dt);
  if(typeof Gameplay!=='undefined')Gameplay.tick(hero,dt);
- if(Fate.mode){Society.tick(hero,dt);Relics.tick(hero,dt);Discipline.tick(hero,dt);Travel.tick(hero,dt);Chronicle.step(hero,dt);Workshop.tick(hero,dt);Almanac.tick(hero,dt);Ambience.tick(hero)}
+ if(Fate.mode){Society.tick(hero,dt);Relics.tick(hero,dt);Discipline.tick(hero,dt);Travel.tick(hero,dt);Chronicle.step(hero,dt);Workshop.tick(hero,dt);Almanac.tick(hero,dt);Dominion.tick(hero,dt);Ambience.tick(hero)}
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
 }
