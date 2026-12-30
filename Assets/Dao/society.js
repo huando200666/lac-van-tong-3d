@@ -76,17 +76,24 @@ const Society=(()=>{
    const group=m.site===undefined?m.group.roster:Spirit.folk.slice(m.site*10,m.site*10+10);
    return group[(group.indexOf(m)+1)%group.length]
  }
- function trial(m,day){
+ function trial(m,day,prepared=false,help=false){
    const a=m.life,r=a.r;
    if(m.rank===7||r.hp<50||r.xp<cap(m))return;
-   const win=die(a.seed,day)<min(94,68+(r.dan?17:0)+floor(r.rep/18)-m.rank*5);
+   if(!prepared&&Almanac.defer(m))return;
+   const win=die(a.seed,day)<min(help?100:94,68+(help?48:0)+(r.dan?17:0)+floor(r.rep/18)-m.rank*5);
    if(r.dan)r.dan--;
    if(win){
-     r.rank++;r.xp=0;r.rep=min(999,r.rep+12);mem(r,'Đột phá '+names[r.rank])
+     r.rank++;r.xp=0;r.rep=min(999,r.rep+12);mem(r,'Đột phá '+names[r.rank]);Almanac.ascended(m)
    }else{
      r.xp=floor(r.xp*.72);r.hp=max(6,r.hp-36);mem(r,'Thất bại trước thiên lôi')
    }
    if(active.has(m)){a.weather={t:clock,win};a.cast=null}
+   return win
+ }
+ function finishTrial(m,rank,help){
+   if(rank!==m.rank)return;
+   const result=trial(m,now(),true,help);
+   apply(m);dirty=true;persist();return result
  }
  function settle(m,day){
    const a=m.life,r=a.r,delta=day-r.at;
@@ -104,6 +111,7 @@ const Society=(()=>{
        }
      }
    }
+   if(Almanac.pending(m)){r.at=day;dirty=true;return}
    const rolls=die(a.seed,day);
    if(r.request&&day>r.request){r.request=0;bond(r,-3,-6);mem(r,'Lỡ hẹn giao thuốc')}
    if(r.invited&&day>r.invited)r.invited=0;
@@ -112,7 +120,7 @@ const Society=(()=>{
      case 0:r.xp+=6;break;
      case 1:r.herb=min(24,r.herb+1+rolls%2);break;
      case 2:if(r.herb){r.cash+=4+rolls%3;r.herb--}else if(r.cash>=(r.request||r.invited?13:5)){r.cash-=5;r.herb++}break;
-     case 3:r.xp+=9+(a.nature===1?3:0);r.hp=min(100,r.hp+10);break;
+     case 3:r.xp+=9+(a.nature===1?3:0)+Math.trunc(Almanac.fame(m)/2);r.hp=min(100,r.hp+10);break;
      case 5:case 6:if(rolls>=22){r.xp+=4;r.cash+=3;r.rep++}else r.hp-=25;break;
      case 7:if(!r.invited&&!r.request&&r.cash>=12&&rolls>=43&&r.dan<5){r.dan++;r.cash-=12}break;
      case 11:{
@@ -226,6 +234,13 @@ const Society=(()=>{
    if(a.cast&&a.cast.until<=t)strike(m,a);
    if(a.weather&&t-a.weather.t<3.6){a.task=chores[10];return}
    if(battle?.m===m){a.task=chores[12];a.angle=to(p,h.p);return}
+   const ev=Almanac.pending(m);
+   if(ev){
+     a.cast=null;a.task=ev.k===2?'Mắc kẹt':ev.k===6?'Hộ thể độ kiếp':'Phi thăng';
+     if(ev.k===7){a.air=true;p[2]=b[2]+min(12,max(0,8-(ev.end-Almanac.data.time))*1.5)}
+     else if(sq(p,b)>.28)move(m,b,2,elapsed,false);
+     return
+   }
    if(a.rest>t){a.angle=to(p,h.p);return}
    if(r.hp<46&&r.dan){r.dan--;r.hp=min(100,r.hp+46);a.ward=t+1.3;dirty=true}
    const e=foes(m);
@@ -466,6 +481,6 @@ const Society=(()=>{
    if(!enabled||!m?.life)return;
    const r=m.life.r;bond(r,n,n);mem(r,s);persist()
  }
- return {install,enroll,point,meet,find:id=>actors.get(id),recordLetter,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
+ return {finishTrial,install,enroll,point,meet,find:id=>actors.get(id),recordLetter,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
    get active(){return active},get battle(){return battle},get count(){return all.length}}
 })();

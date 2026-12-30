@@ -131,6 +131,7 @@ const Familiars=(()=>{
       }
    }
    Travel.animals(t,h,eye,animal,instance,rune,glow,beam);
+   if(Fate.mode)Almanac.animals(t,animal);
    if(Spirit.active)return;
    if(Fate.mode)Chronicle.escort(t,animal);
    Orders.beasts(t,h,eye,animal);

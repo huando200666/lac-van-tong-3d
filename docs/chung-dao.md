@@ -23,6 +23,16 @@ Trong ô Phàm Nhân, gặp một đệ tử ở bến Thanh Khê, bấm **L**, 
 - Khi ở gần, đệ tử di chuyển theo địa hình, dùng pháp bảo, chọn địch trong tầm, né đòn, viện trợ hoặc rút lui. Quái do NPC tự diệt không trả thưởng cho người đứng xem. Đối với thủ lĩnh, linh mạch và đợt quái, người chơi phải góp sức mới có thể kết liễu.
 - Tu luyện, buôn bán, đấu giá và tìm bảo vật ở xa được tính theo ca. Giao thương liên vùng và chuyến đi liên tục giữa các thành chưa được dựng thành hành trình 3D cho từng người. Khi thọ nguyên cạn, vai phụ truyền lại vị trí cho hậu nhân. Người giữ mốc truyện dùng thọ đan.
 
+## Lịch thế sự
+
+Dùng **]** hoặc **F6 → Lịch thế sự** sau khi giao thuốc. Chọn **Chỉ đường** rồi tìm cột sáng tại điểm hẹn. Ở Linh Giới, la bàn dẫn đến địa danh, cột sáng chỉ vị trí cụ thể. Mở lại sổ trong vòng 10 m để nhận thưởng hoặc giao vật liệu. Mỗi cơ duyên chỉ quyết toán một lần.
+
+- **Đại hội** cần ba lần ra kiếm trong vòng son. **Linh mạch** cần nhập định bằng K trong bốn giây. Nếu đã đầy tu vi thì đứng yên tại chỗ. **Bí cảnh** cần chạm lần lượt ba ấn sáng. Đây là thử thách tại cửa trong bản đồ hiện tại.
+- **Cứu tu sĩ**, **hòa giải tranh mỏ** và **cho linh thú ăn** tiêu hao nguyên vật liệu. Bỏ qua một vụ tranh mỏ làm hao khoáng và suy giảm môn lực. Đệ tử bế quan ở nơi hưng thịnh thu được nhiều tu vi hơn.
+- **Thiên kiếp** phát sinh khi tu sĩ tích đủ tu vi. Hộ pháp bằng đan giúp tăng xác suất vượt kiếp. Khi một cường giả Hóa Thần lên Luyện Hư, có thể ngộ đạo dưới cột tiếp dẫn. Phân thân ở lại để tiếp tục các cuộc hẹn. Sổ ghi số lần phi thăng, không sinh thêm một bản sao của tu sĩ ở Linh Giới.
+- **Đấu giá** theo cùng đồng hồ với phường thị. Thời gian dự kiến tới cảng lấy từ vị trí thực của mười phi thuyền. Hàng nhập kho khi tàu đi từ cảng này tới cảng kia.
+- Sau mỗi 48 giây chơi có thêm tin trong vùng. Hạn chót tính bằng thời gian mô phỏng, dừng khi mở sổ hoặc tắt game. Sổ giữ 12 tin gần nhất, tình hình 20 tông môn và 14 địa danh Linh Giới. Vị trí phi thuyền được tính lại từ đồng hồ cảnh khi tải lại.
+
 ## Bách Nghệ
 
 Sau khi giao đơn thuốc ở Thanh Khê, nhấn **[** hoặc chọn **Đạo lộ → Phường thị và động phủ**. Mỗi khu có giá, kho và ngân quỹ riêng. Đóng sổ để đồng hồ thế giới chạy.
@@ -96,6 +106,7 @@ Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối h�
 Dùng máy chủ HTTP tĩnh ở thư mục gốc, cài playwright-core ở thư mục cha hoặc trong dự án. Chạy trong hồ sơ trình duyệt riêng, ví dụ với Chromium đã cài sẵn.
 
 ```sh
+node tests/events.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/workshop.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/chronicle.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/travel.mjs http://localhost:8000/ /usr/bin/chromium
@@ -112,5 +123,5 @@ Bộ thử dùng phím và nút trong trình duyệt, tăng tốc đồng hồ m
 ## Lộ trình tiếp theo
 
 - Mở rộng lựa chọn ngoại hình và việc chở khách trên thuyền.
-- Bổ sung sự kiện động và nội dung hậu kỳ.
+- Bổ sung nội dung hậu kỳ.
 - Hoàn thiện hình ảnh, âm thanh, cân bằng và đo hiệu năng.
