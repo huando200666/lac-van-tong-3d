@@ -10,6 +10,10 @@ Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhâ
 
 Nhân vật mới bắt đầu năm 16 tuổi. Chọn gia đình và linh căn, dùng **L** hái thuốc, theo dấu tới sân tập rồi dùng **J** ba lần. **F6** mở Đạo lộ để khảo hạch, bế quan, chuẩn bị hộ phù và phá tâm ma. Ô lưu Tự do vẫn ở đường dẫn cũ.
 
+### Bách Nghệ
+
+Dùng **[** hoặc **Đạo lộ → Phường thị và động phủ** sau đơn thuốc ở Thanh Khê. Mua bán, dự đấu giá, luyện đan, khắc dấu và bày trận. Từ Trúc Cơ bạn có thể nhận động phủ. Từ Nguyên Anh có thể mở Thanh Khê Môn và thu đệ tử.
+
 ### Mật thư
 
 Sau đơn thuốc ở Thanh Khê, dùng **F10** hoặc **Đạo lộ → Mật thư** để nhận manh mối. Chọn **Dẫn đường**, đến dấu tím, rồi mở lại thư để quyết định. Lựa chọn theo bạn qua Mộ Lan, Đại Tấn, Loạn Tinh Hải và Linh Giới.

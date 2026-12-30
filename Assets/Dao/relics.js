@@ -53,6 +53,7 @@ const Relics=(()=>{
    }
    if(laws[d.law][1]===id)n+=d.depth[d.law]*laws[d.law][2];
    if(!target||target===hero)n+=buff(id);
+   n+=Workshop.etching(id);
    return n
  }
  function addAura(id,dur,value,anchor,range=7){auras[id]={end:clock+dur,value,anchor,range}}

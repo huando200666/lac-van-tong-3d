@@ -23,6 +23,17 @@ Trong ô Phàm Nhân, gặp một đệ tử ở bến Thanh Khê, bấm **L**, 
 - Khi ở gần, đệ tử di chuyển theo địa hình, dùng pháp bảo, chọn địch trong tầm, né đòn, viện trợ hoặc rút lui. Quái do NPC tự diệt không trả thưởng cho người đứng xem. Đối với thủ lĩnh, linh mạch và đợt quái, người chơi phải góp sức mới có thể kết liễu.
 - Tu luyện, buôn bán, đấu giá và tìm bảo vật ở xa được tính theo ca. Giao thương liên vùng và chuyến đi liên tục giữa các thành chưa được dựng thành hành trình 3D cho từng người. Khi thọ nguyên cạn, vai phụ truyền lại vị trí cho hậu nhân. Người giữ mốc truyện dùng thọ đan.
 
+## Bách Nghệ
+
+Sau khi giao đơn thuốc ở Thanh Khê, nhấn **[** hoặc chọn **Đạo lộ → Phường thị và động phủ**. Mỗi khu có giá, kho và ngân quỹ riêng. Đóng sổ để đồng hồ thế giới chạy.
+
+- **Phường thị** có quầy tại Thanh Khê, các gia tộc, bến Thiên Tinh Thành và hai phường thị ở Thiên Uyên. Mỗi phiên kéo dài 90 giây mô phỏng. Đơn mua được trả trước, lấy tại quầy cùng vùng từ phiên kế. Tiền dự đấu giá được giữ đến khi kết phiên. Nếu NPC thắng, bạn được hoàn tiền. Trên đường, có thể mua bán linh thảo với đạo hữu quen ở gần.
+- **Đan phòng** có bảy đan phương. Chọn đan, khai lò rồi bấm đúng ba nhịp nhiệt. Tay nghề, tuyển dược và cấp lò ảnh hưởng đến phẩm chất. Mẻ đang làm được lưu nếu thoát trang. Sai cả ba lần gây đan độc tạm thời. Thanh Độc Đan có thể hóa giải. Diên Thọ Đan kéo dài tối đa 30 năm cho một nhân vật.
+- **Xưởng rèn** cho phép tinh luyện hai huyền thiết thành một tinh thiết. Khắc một trong ba dấu lên pháp bảo đang đeo, sửa hoặc bồi dưỡng pháp bảo bản mệnh. Khi đổi trang bị, dấu cũ vẫn đi cùng món đồ.
+- **Trận pháp** có bảy loại. Trận thông thường tác dụng trong bán kính 8 m suốt 24 giây. Truyền tống đặt trên nền cứng, trở về một lần trong 120 giây trong cùng khu vực. Hộ sơn bảo vệ động phủ trong 180 giây. Trận tạm không tồn tại sau khi tải lại.
+- **Động phủ** dùng ngay địa điểm có sẵn trong thế giới. Từ Trúc Cơ, chọn Tìm động gần nhất, tới gần bồ đoàn và trả 25 linh thạch để nhận khế ước. Có thể trồng thuốc, dùng linh tuyền, chăm thú, mời trà, cất đồ và bế quan. Các phòng sản xuất dùng chung giao diện Bách Nghệ.
+- **Thanh Khê Môn** mở tại động phủ cấp 2 khi đạt Nguyên Anh, tốn 65 linh thạch và 10 cống hiến. Đến gặp người có tín nhiệm từ 15 để chiêu mộ, về động truyền môn đầu tiên đang học. Trưởng lão cần đạt Trúc Cơ và 20 tín nhiệm. Đệ tử tiếp tục sinh hoạt tại nơi cư trú cũ. Mỗi 90 giây, người đủ sức khỏe có thể học công pháp, đóng góp vật tư và danh vọng.
+
 ## Mật thư
 
 **F10** hoặc **Đạo lộ → Mật thư**. Tuyến truyện tự viết này mở sau khi giao đơn thuốc ở Thanh Khê. Có 11 chặng, bốn kết cục và một lá thư ẩn tùy các quyết định đã ghi. Truyện Chuông không tiếng và bảy mục tiêu tại Thiên Uyên vẫn có sổ riêng.
@@ -85,6 +96,7 @@ Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối h�
 Dùng máy chủ HTTP tĩnh ở thư mục gốc, cài playwright-core ở thư mục cha hoặc trong dự án. Chạy trong hồ sơ trình duyệt riêng, ví dụ với Chromium đã cài sẵn.
 
 ```sh
+node tests/workshop.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/chronicle.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/travel.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/relics.mjs http://localhost:8000/ /usr/bin/chromium
@@ -100,5 +112,5 @@ Bộ thử dùng phím và nút trong trình duyệt, tăng tốc đồng hồ m
 ## Lộ trình tiếp theo
 
 - Mở rộng lựa chọn ngoại hình và việc chở khách trên thuyền.
-- Bổ sung nghề nghiệp, kinh tế, sự kiện động và nội dung hậu kỳ.
+- Bổ sung sự kiện động và nội dung hậu kỳ.
 - Hoàn thiện hình ảnh, âm thanh, cân bằng và đo hiệu năng.

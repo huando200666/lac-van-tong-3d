@@ -591,7 +591,7 @@ const Gameplay=(()=>{
         floatText(h.p,'Né hoàn mỹ! +15 MP','heal');
         save();
        }else{
-        let taken=e.atk*(1-(r.stats.armor||0))*Travel.protect(h);
+        let taken=e.atk*(1-(r.stats.armor||0))*Travel.protect(h)*Workshop.defend(h);
         if(Races.isSkillActive('nhan'))taken*=.6;
         if(clock<shieldUntil)taken*=(1-shield);
         if(typeof Arts!=='undefined'&&Arts.active(h,4))taken*=.55;

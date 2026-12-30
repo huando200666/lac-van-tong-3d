@@ -38,7 +38,7 @@ const Fate=(()=>{
  const full=()=>cap()>0&&xp()>=cap();
  const title=()=>early()?current().name:dao.stage===12&&d.tribulation?'Độ Kiếp':
    [2,5,8,11].includes(dao.stage)&&full()?stages[dao.stage].replace('hậu kỳ','viên mãn'):stages[dao.stage];
- const limit=()=>early()?current().limit:[1000,1100,1200,2000,2100,2200,4500,5000,5500,9000,10000,11000,20000][dao.stage]??Infinity;
+ const limit=()=>(early()?current().limit:[1000,1100,1200,2000,2100,2200,4500,5000,5500,9000,10000,11000,20000][dao.stage]??Infinity)+Workshop.data.years;
  const stage=()=>early()?d.tier:tiers.length+dao.stage;
  const family=()=>houses[d.origin];
  const skills=[3,5,8,11,14,4];
@@ -90,7 +90,7 @@ const Fate=(()=>{
     if(!mode)return 1;
     const root=d.root===0&&market.player.bag[1]?1.21:d.root===2?1.09:1;
     const method=d.manual==='Trường Xuân'?1.22:d.manual==='Tĩnh Thủy'?1.06:1;
-    return root*method*(Chronicle.benefit('oath',1)?1.08:1)*(1+Relics.mod("train"))*(.68+.31*sense()+d.insight*.002+d.calm*.0017)*(1-.1*d.injury)*(d.age>=limit()?.5:1)
+    return root*method*Workshop.bonus()*(Chronicle.benefit('oath',1)?1.08:1)*(1+Relics.mod("train"))*(.68+.31*sense()+d.insight*.002+d.calm*.0017)*(1-.1*d.injury)*(d.age>=limit()?.5:1)
  }
  function power(){
    if(!mode)return 1;
@@ -242,7 +242,7 @@ const Fate=(()=>{
       case 'retreat':{
         if(d.age+1>=limit()){say('Thọ nguyên không đủ cho một năm bế quan');return}
         if(full()||!cap()){say('Không cần tích lũy thêm tu vi');return}
-        if(!nearMarket()&&!Orders.retreat(hero)&&!(Spirit.active&&hypot(hero.p[0]+782,hero.p[1]-253,hero.p[2]-156)<19)){say('Tới Thanh Khê, động phủ hoặc Linh địa tu luyện');return}
+        if(!nearMarket()&&!Dwelling.home()&&!Orders.retreat(hero)&&!(Spirit.active&&hypot(hero.p[0]+782,hero.p[1]-253,hero.p[2]-156)<19)){say('Tới Thanh Khê, động phủ hoặc Linh địa tu luyện');return}
         if(!consume(2)){say('Cần Tụ Khí Đan · Mua ở Thanh Khê');return}
         d.age++;d.years++;d.calm=min(100,d.calm+7);d.insight=min(100,d.insight+2);
         const n=min(cap()-xp(),round(cap()*.31*factor())+15);learn(n);
@@ -320,13 +320,15 @@ const Fate=(()=>{
  const btn=(id,text,cls='')=>'<button data-f="'+id+'" class="'+cls+'">'+text+'</button>';
  function render(){
    const newLife=mode&&d.origin<0;
-   const caption=!mode?'Hai con đường':newLife?'Xuất thân':tab===1?'Đơn thuốc còn thiếu':tab===2?'Đạo hữu':tab===3?'Tàng Bảo Các':tab===4?'Du hành':tab===5?'Mật thư':'Đạo lộ';
+   const caption=!mode?'Hai con đường':newLife?'Xuất thân':tab===1?'Đơn thuốc còn thiếu':tab===2?'Đạo hữu':tab===3?'Tàng Bảo Các':tab===4?'Du hành':tab===5?'Mật thư':tab===6?'Bách Nghệ':'Đạo lộ';
    let body='';
    if(!mode){
      body='<p>Chơi từ một phàm nhân ở bến Thanh Khê với hành trang riêng. Nhân vật hiện tại vẫn ở ô lưu Tự do.</p><a href="?phamnhan=1" class="fGold">Mở ô Phàm Nhân　→</a>'
    }else if(newLife){
      const choose=(list,prefix,k)=>'<div class="fGrid">'+list.map((o,i)=>'<button data-f="'+prefix+i+'" aria-pressed="'+(i===k)+'"><b>'+o.name+'</b><small>'+o.desc+'</small></button>').join('')+'</div>';
      body='<p>Bạn mười sáu tuổi. Một toa thuốc gấp đưa bạn tới bến Thanh Khê, nơi người phàm và tu sĩ cùng tìm đường qua sông.</p>'+choose(houses,'o',choice)+'<h3>Thiên phú</h3>'+choose(roots,'r',gift)+'<div class="fRow"><small>Lựa chọn này theo bạn suốt hành trình.</small>'+btn('start','Đến Thanh Khê　→','fGold')+'</div>'
+   }else if(tab===6){
+     body=Workshop.panel()
    }else if(tab===5){
      body=Chronicle.panel()
    }else if(tab===4){
@@ -344,7 +346,7 @@ const Fate=(()=>{
      body='<div class="fHeading"><b>'+title()+'</b><small>'+family().name+'　·　'+roots[d.root].name+'　·　'+(d.exam||'Chưa nhập môn')+'</small></div>'+
        '<div class="fStats">'+meter('Tu vi',floor(xp())+' / '+(cap()||'Viên mãn'))+meter('Thọ nguyên',d.age+' / '+(Number.isFinite(maxAge)?maxAge:'∞'))+meter('Thể chất',floor(d.body))+meter('Tâm cảnh',floor(d.calm))+meter('Căn cơ',round(d.base))+meter('Ngộ tính',d.insight)+meter('Thương thế',d.injury+' / 5')+meter('Tâm ma đã vượt',d.heart)+meter('Pháp tắc',d.laws)+meter('Hộ phù',d.guard+' / 2')+meter('Cống hiến',d.merit)+meter('Linh thạch',a.money)+'</div>'+
        '<div class="fRow"><strong>'+subtitle+'</strong>'+btn('guide',point()?'Về bến và dẫn đường':'Trở lại','fGold')+'</div>';
-     body+=Society.summary()+TreasuryBook.summary()+Hangar.summary()+Chronicle.summary();
+     body+=Society.summary()+TreasuryBook.summary()+Hangar.summary()+Chronicle.summary()+Workshop.summary();
      if(exam)body+='<h3>Khảo hạch · '+grade()+' / 3</h3><p>Đạt 28 thể chất bằng chạy bộ, 20 tâm cảnh bằng nhập định, tụ khí đúng nhịp một lần bằng Enter. Điểm hiện tại xếp bạn vào '+(grade()===3?'nội môn':grade()===2?'ngoại môn':'hàng tạp dịch')+'. Có thể luyện thêm trước khi chọn công pháp.</p><div class="fGrid">'+btn('study0','Trường Xuân · Tụ khí +22%')+btn('study1','Thiết Cốt · Hộ thể +1')+btn('study2','Tĩnh Thủy · Tịnh tâm nhanh')+'</div>';
      if(d.step===3)body+='<h3>'+(d.manual||'Nhập môn')+'</h3><small>Linh thảo × '+a.bag[1]+'　 Tụ Khí Đan × '+a.bag[2]+'　 Huyền thiết × '+a.bag[0]+'</small><div class="fGrid">'+btn('quiet','Điều tức<small>20 linh lực · Tâm cảnh +12, ngộ tính +1</small>')+btn('heal','Điều dưỡng<small>1 linh thảo hoặc 40 linh lực · Hồi căn cơ, trị thương</small>')+btn('guard','Khắc hộ phù<small>1 đan hoặc 2 huyền thiết · Đỡ thêm một đợt</small>')+btn('retreat','Bế quan một năm<small>1 đan · Tại Thanh Khê, động phủ hoặc linh địa</small>')+(!early()?btn('heart','Phá tâm ma<small>20 tâm cảnh · Ghi nhớ ba ấn</small>')+btn('law','Ngộ pháp tắc<small>13 tâm cảnh và 42 linh lực · Tại các thánh địa</small>'):'')+'</div>';
      body+='<p class="fHint">'+(early()?'Mở Tộc Kỹ ở Luyện Khí, ngự kiếm ở Trúc Cơ, Phong Lôi Sí ở Kết Đan và Đại Canh khi kết Nguyên Anh. ':'')+'Một năm trôi qua sau 20 phút chơi. Cạn thọ nguyên làm chậm tụ khí. Tĩnh tâm để đột phá và kéo dài tuổi thọ.</p><div id="fHistory"></div><div class="fRow"><small>Ô lưu Phàm Nhân · '+(dao.saveOK?'Trên thiết bị':'Chỉ trong phiên này')+'</small><a href="./">Ô Tự do　↗</a></div>'
@@ -356,6 +358,7 @@ const Fate=(()=>{
    if(dialog?.open||!ready||!hero||film||Heaven.trial||Orders.trial||Spirit.busy||document.querySelector('dialog[open]'))return;
    if(!bookPanel.hidden)toggleLedger(false);
    stopMovement();hidePanel();$('#hint').hidden=true;tab=page;resume=playing;playing=false;last=0;
+   if(tab===6)Workshop.select();
    if(tab===5)Chronicle.select();
    if(tab===4)Hangar.select();
    if(tab===3)TreasuryBook.select();
@@ -379,6 +382,14 @@ const Fate=(()=>{
    document.body.append(dialog);
    dialog.oncancel=e=>{e.preventDefault();close()};
    dialog.onclick=e=>{
+     const shop=e.target.closest('[data-shop]');
+     if(shop&&mode&&d.origin>=0){
+       const code=shop.dataset.shop,scroll=dialog.scrollTop,result=Workshop.handle(code);
+       if(result==='close'||result==='retreat'||result==='guide'){
+          close();if(result==='guide')Dwelling.guide();else if(result==='retreat')use('retreat');return
+       }
+       tab=result==='back'?0:6;render();dialog.scrollTop=/^(tab|open|back)/.test(code)?0:scroll;return
+     }
      const ink=e.target.closest('[data-ink]');
      if(ink&&mode&&d.origin>=0){
        const result=Chronicle.handle(ink.dataset.ink);
@@ -423,8 +434,9 @@ const Fate=(()=>{
    window.addEventListener('keydown',e=>{
      if(e.ctrlKey||e.metaKey||e.altKey)return;
      if(dialog.open){
-       e.stopImmediatePropagation();if(e.code==='Escape'||e.code==='F6'||e.code==='F7'||e.code==='F8'||e.code==='F9'||e.code==='F10'){e.preventDefault();close()}return
+       e.stopImmediatePropagation();if(e.code==='Escape'||e.code==='F6'||e.code==='F7'||e.code==='F8'||e.code==='F9'||e.code==='F10'||e.code==='BracketLeft'){e.preventDefault();close()}return
      }
+     if(mode&&e.code==='BracketLeft'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();show(6);return}
      if(mode&&e.code==='F10'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();show(5);return}
      if(mode&&e.code==='F9'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();show(4);return}
      if(mode&&e.code==='F8'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();show(3);return}

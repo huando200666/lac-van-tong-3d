@@ -466,6 +466,6 @@ const Society=(()=>{
    if(!enabled||!m?.life)return;
    const r=m.life.r;bond(r,n,n);mem(r,s);persist()
  }
- return {install,enroll,point,meet,recordLetter,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
+ return {install,enroll,point,meet,find:id=>actors.get(id),recordLetter,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
    get active(){return active},get battle(){return battle},get count(){return all.length}}
 })();
