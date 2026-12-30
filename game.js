@@ -960,7 +960,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
     Heaven.draw(hero,t,rt,camUp,instance,rune,glow,beam,bolt);
     Fate.draw(hero,t,instance,rune,glow,beam);
     Chronicle.draw(hero,t,instance,rune,glow,beam);
-    if(Fate.mode){Workshop.draw(t,hero,instance,rune,glow,beam);Almanac.draw(t,hero,instance,rune,glow,beam,bolt)}
+    if(Fate.mode){Workshop.draw(t,hero,instance,rune,glow,beam);Almanac.draw(t,hero,instance,rune,glow,beam,bolt);Ambience.draw(t,hero,instance,rune,glow,beam)}
     Relics.draw(hero,t,instance,rune,glow,beam,bolt);
     Discipline.draw(t,instance,rune,glow,beam,bolt);
     if(!Spirit.active&&!Fate.early())Saga.draw(hero,t,instance,rune,glow,beam)
@@ -1001,7 +1001,7 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  const [cTail,aTail]=rtint('tail',Ice,power*.26),[cRobe,aRobe]=rtint('robe',Jade,power*.44);
  instance('body',body,cBody,aBody,40);
  instance('head',skull,cHead,aHead,45);
- instance('tail',body,cTail,aTail,42);
+ if(!Fate.mode||Relics.data.locks!==2)instance('tail',body,cTail,aTail,42);
  instance('robe',root,cRobe,aRobe,41);
  if(typeof Races!=='undefined')Races.drawHeroFX(hero,t,body,skull,root,rt,camUp,instance,glow,beam,rune,bolt);
  const dst=hypot(...add(eye,hero.p,-1));
@@ -1009,8 +1009,10 @@ function pose(hero,t,eye,rt,camUp,sunlight,wind){
  Relics.appearance(hero,body,skull,root,instance);
  for(let s of [-1,1]){
     let M=compose(root,at([s*.089,0,.987]),RZ(-s*.91*hero.focus),RX(hero.focus*1.47+s*.622*pace*swing-.154*air+(s===1?.21:-.12)*air+.43*spring+jump*(s===1?.66:.17)+.21*blinkPose),RY(-s*(.108+charge*.14)));
-    instance('thigh'+s,M,W,0,40);
-    instance('shin'+s,compose(M,at([0,0,-.49]),RY(s*.98*hero.focus),RX(-.082-hero.focus*1.68-.29*air-.72*pace*max(0,-s*cos(hero.step))-.83*spring-.51*jump)),W,0,40);
+    instance('thigh'+s,M,W,0,Fate.mode?48:40);
+    const boot=compose(M,at([0,0,-.49]),RY(s*.98*hero.focus),RX(-.082-hero.focus*1.68-.29*air-.72*pace*max(0,-s*cos(hero.step))-.83*spring-.51*jump));
+    instance('shin'+s,boot,W,0,Fate.mode?49:40);
+    if(Fate.mode&&Relics.data.boots&&(dst<9||hero.inspect))instance('yunWrap',boot,W,0,49);
     instance('sash'+s,compose(root,at([s*.12,0,1.06]),RY(.095*sin(t*2.6+s)),at([-s*.12,0,-1.06])),Jade,power*.42,41);
  }
  let blade,hand;
@@ -3394,7 +3396,7 @@ function moveHero(dt,keys,worldTime=0){
  Arts.update(hero);VFX.retire(hero);
  Heaven.step(hero,dt);Saga.step(hero,dt);Spirit.tick(hero);Fate.step(hero,dt);
  if(typeof Gameplay!=='undefined')Gameplay.tick(hero,dt);
- if(Fate.mode){Society.tick(hero,dt);Relics.tick(hero,dt);Discipline.tick(hero,dt);Travel.tick(hero,dt);Chronicle.step(hero,dt);Workshop.tick(hero,dt);Almanac.tick(hero,dt)}
+ if(Fate.mode){Society.tick(hero,dt);Relics.tick(hero,dt);Discipline.tick(hero,dt);Travel.tick(hero,dt);Chronicle.step(hero,dt);Workshop.tick(hero,dt);Almanac.tick(hero,dt);Ambience.tick(hero)}
  KiemTu.step(hero,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
  Voyage.trailStep(hero,before,dt,keys.has('ShiftLeft')||keys.has('ShiftRight')||sticksFast);
 }
@@ -3463,7 +3465,7 @@ function heroCamera(aspect,light){
  if(typeof watchID!=="undefined"&&watchID>=0)return watchLocal(aspect,light);
  const h=hero;
  const base=at([h.p[0],h.p[1],h.viewZ]),M=compose(base,RZ(h.yaw));
- let target=place(M,0,0,(h.inspect?1.385:1.19)+.13*h.air);
+ let target=place(M,0,0,(h.inspect?Fate.mode?1.59-.48*smooth(1.65,3.51,h.zoom):1.385:1.19)+.13*h.air);
  if((offshore||h.p[1]>northCape)&&h.flying&&!h.inspect&&h.cast<0)target[2]+=(h.place===33?.146:.07)*h.zoom;
  const anchor=target.slice();
  const wide=h.place===23&&!h.inspect?(1-smooth(14,41,hypot(h.p[0]+18,h.p[1]+189,h.p[2]-18)))*(1-smooth(.25,.7,abs(h.yaw+.155))):0;
@@ -3618,7 +3620,7 @@ function drawPlayer(eye,fx,aspect,light,ritual){
  const anchor=film||!hero?O:hero.p;
  gl.uniform4f(loc(pr,'shelter'),anchor[0],anchor[1],anchor[2]+1.06,ritual);
  const hasWorldBatch=Object.keys(guard).length>0;
- if(hasWorldBatch)drawSet(guard);
+ if(hasWorldBatch&&!(Fate.mode&&hero?.inspect))drawSet(guard);
  if(ritual>.02)gl.clear(gl.DEPTH_BUFFER_BIT);
  if(!film)drawSet(list);
  gl.bindVertexArray(null);
@@ -4064,14 +4066,14 @@ function togglePortrait(){
  else{
     hero.inspect=[hero.yaw,hero.tilt,hero.zoom];
     hero.yaw=hero.heading+2.64;hero.tilt=.084;
-    hero.zoom=hero.flying?1.87:2.18;
+    hero.zoom=Fate.mode?3.64:hero.flying?1.87:2.18;Attire.update();
  }
  redraw()
 }
 function exitPortrait(){
  if(!bookPanel.hidden)toggleLedger(false);
  if(hero)hero.watch=false;
- if(hero&&hero.inspect){[hero.yaw,hero.tilt,hero.zoom]=hero.inspect;hero.inspect=null}
+ if(hero&&hero.inspect){[hero.yaw,hero.tilt,hero.zoom]=hero.inspect;hero.inspect=null;Attire.update()}
 }
 function followMode(){
  if(Spirit.active||Spirit.busy)return Spirit.book();
@@ -4091,6 +4093,7 @@ addEventListener('pagehide',savePath);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)savePath()});
 let lastHudAt=-1,hudOwner=null,lastCast=false;
 function hud(){
+ if(Fate.mode)Attire.update();
  if(hero===hudOwner&&playing&&lastMap!==-Infinity&&!hero.noticeTime&&hero.cast<0&&!lastCast&&clock-lastHudAt>=0&&clock-lastHudAt<.06)return;
  lastHudAt=clock;hudOwner=hero;lastCast=hero.cast>=0;Arts.refresh(hero);Seals.refresh(hero);
  if(!bookPanel.hidden)renderBook();
@@ -4519,11 +4522,11 @@ try{noiseEnabled=localStorage.getItem('LVT.SFX')!=='off'}catch(e){}
 function noiseCaption(){$('#sfx').textContent=noiseEnabled?'Đang bật':'Đã tắt'}
 $('#sfx').onclick=()=>{
  noiseEnabled=!noiseEnabled;noiseCaption();
- if(!noiseEnabled)for(const el of Object.values(resonators))el.pause();
+ if(!noiseEnabled){for(const el of Object.values(resonators))el.pause();Ambience.silence()}
  try{localStorage.setItem('LVT.SFX',noiseEnabled?'on':'off')}catch(e){}
 };
 noiseCaption();
-function touchSound(){everTouched=true}
+function touchSound(){everTouched=true;Ambience.unlock()}
 function audioCue(key,volume){
  if(!noiseEnabled||!everTouched||!playing||document.hidden||typeof Audio==='undefined'||volume<.003)return;
  const el=resonators[key]??=new Audio(pavilionSounds[key]);
@@ -4598,7 +4601,7 @@ async function init(){
   prepareTerrain(grid);setup(landData);makeShadow();makeMirror();landReady=true;
   ready=true;goto(0);
   Object.assign(hero,{p:[34,-135,42],origin:[34,-135,42],heading:.206,yaw:.206,viewZ:42,zoom:10.8,tilt:.19,notice:navigator.maxTouchPoints?'Đẩy hết cần để hóa độn quang · Chạm tên đích để xoay hướng':'W · Bay    X · Mở cánh    Shift · Hóa độn quang    O · Định hướng',noticeTime:6});
-  Frontier.start();Saga.install();Spirit.install();Society.install();Relics.install();Fate.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
+  Frontier.start();Saga.install();Spirit.install();Society.install();Relics.install();Fate.install();Attire.install();lastMap=-Infinity;cinema.hidden=true;requestAnimationFrame(()=>{$('#load').hidden=true});
  }catch(e){console.warn(e);fallback();
    if(gl&&window.DecompressionStream){
      $('#load').innerHTML='<b>Chưa tải được bản đồ</b><small>Kiểm tra kết nối và thử lại.</small><button id="retryMap">Tải lại</button>';

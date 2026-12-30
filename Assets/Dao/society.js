@@ -111,7 +111,7 @@ const Society=(()=>{
        }
      }
    }
-   if(Almanac.pending(m)){r.at=day;dirty=true;return}
+   if(a.boarded||Almanac.pending(m)){r.at=day;dirty=true;return}
    const rolls=die(a.seed,day);
    if(r.request&&day>r.request){r.request=0;bond(r,-3,-6);mem(r,'Lỡ hẹn giao thuốc')}
    if(r.invited&&day>r.invited)r.invited=0;
@@ -160,7 +160,7 @@ const Society=(()=>{
    if(locationId!==scene){for(const m of active)reset(m);battle=null;locationId=scene}
    for(const m of active)if(sq(home(m),h.p)>94)reset(m);
    for(const m of Orders.neighbors()){
-     if(!m.life||m.air||active.has(m)||sq(home(m),h.p)>83)continue;
+     if(!m.life||m.life.boarded||m.air||active.has(m)||sq(home(m),h.p)>83)continue;
      const a=m.life;
      a.p=home(m);a.view=a.p.slice();a.rest=0;active.add(m)
    }
@@ -334,6 +334,7 @@ const Society=(()=>{
  }
  function draw(m,p,t,instance,rune,glow,beam,bolt){
    const a=m.life;if(!a||!a.p)return;
+   Ambience.reveal(m,p,t,rune,glow,beam);
    const c=m.group.color,base=add(p,Z,.08),hand=add(p,Z,1.31);
    if(a.cast){
      const k=min(1,max(0,(t-a.cast.t)/(a.cast.until-a.cast.t)));
@@ -481,6 +482,6 @@ const Society=(()=>{
    if(!enabled||!m?.life)return;
    const r=m.life.r;bond(r,n,n);mem(r,s);persist()
  }
- return {finishTrial,install,enroll,point,meet,find:id=>actors.get(id),recordLetter,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
+ return {embark(m){reset(m);m.life.boarded=true},finishTrial,install,enroll,point,meet,find:id=>actors.get(id),recordLetter,draw,tick,enemiesHit,provoke,label,summary,panel,handle,select,persist,
    get active(){return active},get battle(){return battle},get count(){return all.length}}
 })();

@@ -48,10 +48,10 @@ const TreasuryBook=(()=>{
  function clothes(){
    const swatches=(k,i)=>nav(suits.map(([name,...clr],n)=>pad(k+n,'<span class="baoSilk" style="background:#'+clr[i]+'"></span>'+name,'',d[k]===n)));
    return '<p>Chọn riêng tông lụa và viền áo. Các lựa chọn này không cộng chỉ số.</p>'+
-      '<h3>Lụa · '+suits[d.coat][0]+'</h3>'+swatches('coat',0)+'<h3>Viền và đai · '+suits[d.trim][0]+'</h3>'+swatches('trim',1)+
+      '<h3>Lụa · '+suits[d.coat][0]+'</h3>'+swatches('coat',0)+'<h3>Viền áo · '+suits[d.trim][0]+'</h3>'+swatches('trim',1)+
       '<h3>Tóc và trang sức</h3>'+nav(['Mặc','Nâu','Ngân','Sương'].map((name,i)=>pad('hair'+i,name,'',d.hair===i)))+
       nav(['crown','cape','pendant'].map((k,i)=>pad(k,['Kim quan','Áo choàng','Ngọc bội'][i],'',d[k])))+
-      '<h3>Phối đồ</h3>'+rows([0,1,2].map(i=>pad('save'+i,'Lưu bộ '+(i+1),d.saved[i]?'Ghi lại phối màu':'Ô trống')))+
+      Attire.controls(d,pad,nav)+'<h3>Phối đồ</h3>'+rows([0,1,2].map(i=>pad('save'+i,'Lưu bộ '+(i+1),d.saved[i]?'Ghi lại phối màu':'Ô trống')))+
       nav([0,1,2].filter(i=>d.saved[i]).map(i=>pad('load'+i,'Mặc bộ '+(i+1))).concat([pad('portrait','Ngắm nhân vật 3D · B')]))
  }
  function panel(){
@@ -62,7 +62,7 @@ const TreasuryBook=(()=>{
    return body+[inspect,schoolPage,weaponPage,clothes,paths][page]()
  }
  function select(){
-   note='';only=false;item=current()||catalog[0];school=item.f.school;page=0
+   note='';only=false;item=current()||catalog[0];school=item.f.school;page=hero.inspect?3:0
  }
  function paint(){
    const canvas=$('#fBook canvas');
@@ -99,11 +99,10 @@ const TreasuryBook=(()=>{
    if(k.startsWith('weapon')){
      if(can(weapons[i][1]))d.weapon=i;else note='Cần đạt '+gateNames[weapons[i][1]]
    }
-   for(const id of ['coat','trim','hair'])if(k.startsWith(id))d[id]=+k.slice(id.length);
-   if(['cape','crown','pendant'].includes(k))d[k]=!d[k];
+   for(const id of Object.keys(Attire.fields))if(k.startsWith(id))d[id]=+k.slice(id.length);
+   if(Attire.toggles.includes(k))d[k]=!d[k];
    if(k.startsWith('save')){
-     const {coat,trim,hair,crown,cape,pendant}=d;
-     d.saved[i]={coat,trim,hair,crown,cape,pendant};note='Đã lưu bộ '+(i+1)
+     d.saved[i]=Object.fromEntries(Attire.parts.map(k=>[k,d[k]]));note='Đã lưu bộ '+(i+1)
    }
    if(k.startsWith('load')&&d.saved[i])Relics.dress(d.saved[i]);
    Relics.dye();savePath()

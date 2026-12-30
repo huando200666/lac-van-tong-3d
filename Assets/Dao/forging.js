@@ -137,6 +137,7 @@ const Forging=(()=>{
        wire(t=>[.705*cos(a-.17+t*.34),0,.705*sin(a-.17+t*.34)],.012,steel,9)
      }
    });
+   Attire.meshwork({mesh,patch,wire,gem,gold,jade});
    Travel.build({mesh,patch,wire,gem,ring,gold,steel,jade,ink});
    mesh('daoCape',()=>{
      const cape=(u,v)=>[(u-.5)*(.52+.68*v),-.178-.57*v-.04*cos(23*u)*(.38+v),1.47-1.23*v+.085*sin(PI*u)];

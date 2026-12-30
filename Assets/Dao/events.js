@@ -66,7 +66,7 @@ const Almanac=(()=>{
    // Favor the current region and disciples with relevant jobs, not a uniform lottery.
    const people=Spirit.active?Spirit.folk:Orders.folk;
    for(const m of people){
-      if(!m.life||m.air||busy.has(m.id)||Society.battle?.m===m)continue;
+      if(!m.life||m.life.boarded||m.air||busy.has(m.id)||Society.battle?.m===m)continue;
       if(k===2&&(m.chief||m.leader||m.life.r.partner||m.life.r.request||m.village))continue;
       const dist=hypot(hero.p[0]-m.x,latitude()-m.y,hero.p[2]-m.z);
       const fit=[m.chief,m.life.job===1,m.life.job===5||m.life.r.hp<46,m.life.goal===3,m.life.goal===2,m.life.goal===4][k];

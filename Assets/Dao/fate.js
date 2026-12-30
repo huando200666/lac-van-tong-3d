@@ -244,7 +244,7 @@ const Fate=(()=>{
         if(full()||!cap()){say('Không cần tích lũy thêm tu vi');return}
         if(!nearMarket()&&!Dwelling.home()&&!Orders.retreat(hero)&&!(Spirit.active&&hypot(hero.p[0]+782,hero.p[1]-253,hero.p[2]-156)<19)){say('Tới Thanh Khê, động phủ hoặc Linh địa tu luyện');return}
         if(!consume(2)){say('Cần Tụ Khí Đan · Mua ở Thanh Khê');return}
-        d.age++;d.years++;d.calm=min(100,d.calm+7);d.insight=min(100,d.insight+2);
+        Ambience.mark('breath');d.age++;d.years++;d.calm=min(100,d.calm+7);d.insight=min(100,d.insight+2);
         const n=min(cap()-xp(),round(cap()*.31*factor())+15);learn(n);
         note='Bế quan một năm · +'+round(n)+' tu vi';break
       }

@@ -10,6 +10,10 @@ Game khám phá 3D của người hâm mộ, lấy cảm hứng từ *Phàm Nhâ
 
 Nhân vật mới bắt đầu năm 16 tuổi. Chọn gia đình và linh căn, dùng **L** hái thuốc, theo dấu tới sân tập rồi dùng **J** ba lần. **F6** mở Đạo lộ để khảo hạch, bế quan, chuẩn bị hộ phù và phá tâm ma. Ô lưu Tự do vẫn ở đường dẫn cũ.
 
+### Phối đồ và đồng hành
+
+Mở **F8 → Ngoại hình** để chọn tóc, trâm, áo, đai, quần và giày. **B** xem toàn thân hoặc cận cảnh. Sau khi kết bạn đồng hành ở **F7**, tới gần đạo hữu ở Nhân Giới, chọn thuyền trong **F9**, mời khách rồi cất cánh. Bế quan, rèn đồ và lên thuyền có thêm phản hồi hình ảnh và âm thanh.
+
 ### Lịch thế sự
 
 Dùng **]** sau khi giao thuốc, hoặc vào **F6 → Lịch thế sự**. Theo chỉ dẫn tới đại hội, bí cảnh, linh mạch và nơi tu sĩ độ kiếp. Hạn chót, kho hàng, môn lực và các lần phi thăng được lưu trong ô Phàm Nhân.

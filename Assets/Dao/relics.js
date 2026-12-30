@@ -6,21 +6,22 @@ const Relics=(()=>{
  const {catalog,families,gates,manuals,weapons,laws,suits}=Treasury;
  const index=new Map(catalog.map(x=>[x.id,x]));
  const d={v:1,items:{},equip:'',soul:'',cool:0,study:[],progress:{},law:0,depth:Array(12).fill(0),weapon:0,
-    coat:0,trim:0,hair:0,crown:false,cape:false,pendant:true,saved:[]};
- const colors=new Float32Array(12);
+    coat:0,trim:0,hair:0,locks:0,boots:0,belt:0,trousers:0,noPin:false,noSword:false,ribbon:false,crown:false,cape:false,pendant:true,saved:[]};
+ const colors=new Float32Array(21);
  const rank=()=>Fate.early()?Fate.data.tier:23+dao.stage;
  const can=g=>rank()>=gates[g];
  const current=()=>index.get(d.equip);
  const currentWeapon=()=>weapons[d.weapon];
  const safe=(x,a,b)=>Number.isFinite(x)?min(b,max(a,floor(x))):a;
- const buttons=['coat','trim','hair','crown','cape','pendant'];
+ const buttons=Attire.parts;
  const rgb=hex=>hex.match(/../g).map(x=>parseInt(x,16)/255);
  function dye(){
    colors.set(rgb(suits[d.coat][1]),0);colors.set(rgb(suits[d.trim][2]),3);
-   colors.set(rgb(suits[d.trim][3]),6);colors.set(rgb(['171728','34202a','8390a5','adbbbb'][d.hair]),9)
+   colors.set(rgb(suits[d.trim][3]),6);colors.set(rgb(['171728','34202a','8390a5','adbbbb'][d.hair]),9);
+   for(const [i,k] of ['belt','trousers','boots'].entries())colors.set(rgb(Attire.fabrics[d[k]]),12+3*i)
  }
  function dress(o){
-   for(const k of buttons)d[k]=['coat','trim','hair'].includes(k)?safe(o[k],0,k==='hair'?3:11):!!o[k];
+   for(const k of buttons)d[k]=k in Attire.fields?safe(o[k],0,Attire.fields[k]):!!o[k];
    dye()
  }
  function restore(raw){
@@ -218,7 +219,7 @@ const Relics=(()=>{
    const count=[1,2,1,3][item.k];
    effects.push({item,origin:p,aim:q,forward:f,mag,start:clock,hitAt:-10,due:clock+delay,count:0,limit:count,arcs:[],p:q});
    if(!Discipline.trigger('cast'))r.wear--;d.cool=item.cd*(1-mod('recast'));
-   audioCue('swirl',.32);tell(item.name+' · '+Treasury.modes[item.k][0]);savePath();return true
+   Ambience.mark(item.k===2?'storm':'wake');audioCue('swirl',.32);tell(item.name+' · '+Treasury.modes[item.k][0]);savePath();return true
  }
  function bossHit(p,seen){
    let damage=0;
@@ -270,6 +271,9 @@ const Relics=(()=>{
  }
  function appearance(h,body,head,root,instance){
    if(!Fate.mode)return;
+   if(d.locks===2)instance('yunBun',head,W,0,45);
+   if(d.ribbon)instance('yunKnot',body,W,0,42);
+   instance('yunBelt',body,W,0,40);
    if(d.cape)instance('daoCape',root,[1,1,1],0,41);
    if(d.crown)instance('daoCrown',head,[1,1,1],0,45)
  }

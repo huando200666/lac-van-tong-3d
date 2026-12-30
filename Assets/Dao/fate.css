@@ -98,3 +98,13 @@ body.apprentice:has(#fQuick:not([hidden])) #orderAction{display:none!important}
  #fBook:has(.baoNav) .fRow small{max-width:72%}
  #fBook .baoNav button{font-size:11px;padding:7px 5px}
 }
+
+/* Character camera. Keep touch controls available while reading the silhouette. */
+#yunLens{display:none}
+#hud.yunLooking>:not(#yunLens){display:none!important}
+#hud.yunLooking #yunLens{position:fixed;z-index:30;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:4px;width:max-content;max-width:98vw;padding:5px;background:#0b1e23e6;border:1px solid #ba9f71ab;border-radius:25px;pointer-events:auto}
+#yunLens button{white-space:nowrap;padding:10px 14px;border:0;border-radius:20px;color:#fae7c5;font:500 14px system-ui}
+#yunLens button:is(:hover,:focus-visible){background:#365e57}
+#yunLens button:last-child{background:#ead3a4;color:#152629}
+@media(max-width:535px){#yunLens button{flex:1;padding:10px 4px;font-size:clamp(10px,3vw,13px)}}
+body:has(#hud.yunLooking)>nav,body:has(#hud.yunLooking)>.tools{display:none!important}

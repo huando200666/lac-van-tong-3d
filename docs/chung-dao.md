@@ -61,7 +61,8 @@ Mở **F9** hoặc **Đạo lộ → Du hành** sau khi giao thuốc. Chọn th�
 - Từ Trúc Cơ có thể cưỡi thú, nhận **Phi kiếm nhập môn** miễn phí, mua hoặc đóng thuyền. Mỗi loại có hệ số tốc độ và trần cao riêng. Trần chỉ ngăn bay lên thêm, không đẩy người chơi xuống khi xuất phát trên đỉnh cao.
 - Nạp linh thạch trước chuyến đi. Nhiên liệu tính theo giây bay. Thuyền có kho, kết giới, độ bền và ba lần nâng cấp. Muốn bán cần dỡ hàng, xử lý vận đơn và thu thuyền.
 - Tới **Vân Cảng** hoặc **Thiên Tinh Thành · Bến cảng** để nhận vận đơn. Tự lái chính chiếc thuyền đó hơn 3.000 m trên biển rồi đến cảng đối diện giao hàng. Thuyền thương hội nhận 48 linh thạch, các loại khác nhận 36. Đội tàu NPC tiếp tế kho khi hoàn thành chặng đường, mỗi cảng tối đa năm lô.
-- Tám phi kiếm dùng chung hai kiểu lưỡi với biến thể màu, kích cỡ, vệt sáng và đội hình. Tám thuyền dùng chung thân, các bộ cánh, đèn, mũi và phù hiệu. Tám thú dùng bộ khung động vật và rồng phân đốt, nhân vật đứng trên lưng khi bay. Chưa có khách NPC ngồi trên tàu cá nhân hay va chạm riêng cho thân tàu.
+- Tám phi kiếm dùng chung hai kiểu lưỡi với biến thể màu, kích cỡ, vệt sáng và đội hình. Tám thuyền dùng chung thân, các bộ cánh, đèn, mũi và phù hiệu. Tám thú dùng bộ khung động vật và rồng phân đốt, nhân vật đứng trên lưng khi bay. Va chạm tính theo nhân vật lái.
+- **Đón khách** ở Nhân Giới. Đến gần tu sĩ bình thường, nhấn L, mở F7, tặng quà để đạt 15 tín nhiệm rồi kết bạn đồng hành. Hạ cánh trong 12 m, mở F9, chọn thuyền đã sở hữu, **Mời lên thuyền** và **Sử dụng**. Khi rời thuyền, đạo hữu trở về chỗ ở. Chọn **Trả khách** để kết thúc lời mời. Lời mời không truyền sang đời sau hay sang Linh Giới.
 
 ## Tàng Bảo Các
 
@@ -87,7 +88,12 @@ Mỗi món mới rèn có 30 độ bền. Phí sửa là 6 linh thạch. Từ Tr
 - **Công pháp** cho phép phối hai trong chín môn, tùy cảnh giới và linh căn. Nhập định, đánh địch và dùng bảo vật để tăng lĩnh ngộ. Tại Linh Giới, chọn một trong 12 pháp tắc để vận dụng rồi dùng F6 để ngộ thêm ở thánh địa.
 - **Đạo tu** có 12 đường tu với cách tích lực riêng. Chọn Kiếm tu rồi dùng J trúng ba lần để gọi thêm phi kiếm. Chọn Trận tu thì cần đứng yên bốn giây để chuẩn bị hút địch bằng phép kế tiếp. Đổi trường phái sẽ làm mất phần tích lực.
 - **Võ khí** đổi mô hình và đòn J. Linh cung đòi hỏi ngắm thẳng. Trọng kiếm có tầm ngắn và hất địch, cổ kích kéo mục tiêu lại gần.
-- **Ngoại hình** phối 12 bảng màu lụa, viền và đai cùng bốn màu tóc, kim quan, ngọc bội và áo choàng. Có ba ô lưu phối đồ. Dùng **B** để xem nhân vật. Các bộ dùng chung khung xương và dáng áo cơ bản. Chưa có từng bộ quần, giày và kiểu tóc tách rời.
+- **Ngoại hình** phối 12 màu lụa và viền, bốn màu tóc, ba kiểu tóc, quần, đai, giày, trâm, dải lụa, kim quan, kiếm, ngọc bội và áo choàng. Búi tóc, đai, dải lụa và hộ thối có lưới 3D riêng. Các lớp khác đổi vật liệu hoặc cách tạo dáng trên cùng bộ xương. Tắt kiếm sau lưng vẫn cho phép rút kiếm chiến đấu.
+- **B** để ngắm toàn thân. Chọn cận cảnh, xoay từng góc, kéo chuột hoặc chạm để xem chi tiết. Nút Phối đồ quay về trang ngoại hình. Có ba ô lưu, độc lập với sức mạnh và thuộc tính vũ khí.
+
+## Hiệu ứng và âm thanh
+
+Bế quan có vòng tụ linh và luồng khí thu về nhân vật. Khi luyện đan, rèn, đón khách, thi triển bảo vật hay gặp tu sĩ cấp cao, các vệt sáng xuất hiện trong cảnh 3D. Bốn âm hiệu ngắn được tổng hợp tại máy bằng nhiễu lọc, giới hạn ba nguồn cùng lúc. Tắt tại mục âm thanh kỹ năng. Hình ảnh dùng lại hệ thống vẽ theo lô và giảm số hạt theo chất lượng. Hiệu ứng ngắn tự hết, không lưu qua lần tải trang.
 
 ## Dữ liệu và phạm vi
 
@@ -106,6 +112,7 @@ Từ Nguyên Anh tới Hợp Thể, viên mãn là mốc đầy tu vi cuối h�
 Dùng máy chủ HTTP tĩnh ở thư mục gốc, cài playwright-core ở thư mục cha hoặc trong dự án. Chạy trong hồ sơ trình duyệt riêng, ví dụ với Chromium đã cài sẵn.
 
 ```sh
+node tests/presentation.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/events.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/workshop.mjs http://localhost:8000/ /usr/bin/chromium
 node tests/chronicle.mjs http://localhost:8000/ /usr/bin/chromium
@@ -122,6 +129,5 @@ Bộ thử dùng phím và nút trong trình duyệt, tăng tốc đồng hồ m
 
 ## Lộ trình tiếp theo
 
-- Mở rộng lựa chọn ngoại hình và việc chở khách trên thuyền.
 - Bổ sung nội dung hậu kỳ.
-- Hoàn thiện hình ảnh, âm thanh, cân bằng và đo hiệu năng.
+- Cân bằng, kiểm thử tổng thể và đo hiệu năng.

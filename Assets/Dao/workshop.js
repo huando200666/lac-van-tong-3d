@@ -38,7 +38,7 @@ const Workshop=(()=>{
  }
  function spawn(id,color){
     puff={world:scene(),p:add(hero.p,[-sin(hero.yaw),cos(hero.yaw),0],1.47),time:clock,id,color};
-    audioCue('swirl',.22)
+    Ambience.mark('spark')
  }
  function brew(cmd){
    const a=market.player,b=a.bag,job=d.batch;

@@ -129,6 +129,7 @@ const KiemTu=(()=>{
    }
  }
  function send(pr){
+   gl.uniform1f(loc(pr,'daoHair'),Fate.mode?Relics.data.locks:0);
    gl.uniform1f(loc(pr,'daoDress'),+Fate.mode);
    if(Fate.mode)gl.uniform3fv(loc(pr,'daoTones[0]'),Relics.colors);
    gl.uniformMatrix4fv(loc(pr,'clothJoint[0]'),false,skin)}
@@ -139,7 +140,7 @@ const KiemTu=(()=>{
    instance(near?'jadeSilk':'jadeLite',root,W,0,41);
    if(near||dist<9){
      if(!Fate.mode||Relics.data.pendant)instance('bi',root,W,0,44);
-     instance('pin',H,W,0,45)
+     if(!Fate.mode||!Relics.data.noPin)instance('pin',H,W,0,45)
    }
  }
  function blade(h,t,hand,body,root,power,instance,glow,beam){
@@ -147,7 +148,9 @@ const KiemTu=(()=>{
    const axis=unit(blend(home[2],hand[2],k));
    const handle=add(blend(home[3],hand[3],k),body[0],.38*sin(k*3.14159));
    const weapon=compose(direct(handle,axis,Y),sc(.804+.196*k));
-   if(Fate.mode&&Relics.data.weapon){
+   if(Fate.mode&&Relics.data.noSword&&k<.02&&power<.02){
+     // The scabbard is hidden. The mount still renders below.
+   }else if(Fate.mode&&Relics.data.weapon){
      const i=Relics.data.weapon,scale=[1,1.25,1.53,1.35,.86,1.12][i];
      const m=compose(weapon,at([0,0,i===5?0:.38]),sc(scale));
      instance('dao'+Relics.currentWeapon()[5],m,Mint,.05,47)
@@ -190,7 +193,14 @@ const KiemTu=(()=>{
    float j=clamp((z0-V.z)/stepZ,0.,3.99998);
    int lo=5*g+int(j);
    mat4 skin=clothJoint[lo]*(1.-fract(j))+clothJoint[lo+1]*fract(j);
-   v=(skin*vec4(V,1.)).xyz;sn=mat3(skin)*N;
+   vec3 localV=V;
+   if(style==42&&daoHair>.5){
+     float low=1.-smoothstep(.7,1.79,V.z);
+     localV.x*=1.-.48*low;
+     localV.y+=.06*low;
+     localV.z+=.394*low;
+   }
+   v=(skin*vec4(localV,1.)).xyz;sn=mat3(skin)*N;
    float tip=j*.25;
    v.x+=tip*tip*.046*motion.z*sin(3.71*f+27.*V.x+V.z*5.);
  }
@@ -205,11 +215,11 @@ const KiemTu=(()=>{
    v.z+=t*.085*sin(f*4.74+19.*a-1.61*V.x);
  }
 `;
-   v=v.replace('out vec3 modelPt;', 'uniform mat4 clothJoint[20];\nout vec3 modelPt;')
+   v=v.replace('out vec3 modelPt;', 'uniform float daoHair;uniform mat4 clothJoint[20];\nout vec3 modelPt;')
       .replace(' float f=motion.x;', ' float f=motion.x;'+joints)
       .replace(' pigment=C;tone=tint;', ' if(style>=40){modelPt=V;normal=mat3(I,J,K)*sn;}\n pigment=C;tone=tint;');
    const material=`
- uniform vec3 daoTones[4];
+ uniform vec3 daoTones[7];
  uniform float daoDress;
  vec3 brocade(){
    vec3 V=normalize(eye-pt),N=normalize(normal);
@@ -281,7 +291,11 @@ const KiemTu=(()=>{
      metal=pigment.a>2.9?.31:.81;rough=.34;coat=.12;
      emissive=pigment.a>2.9?.14*tone.rgb:vec3(0.);
    }else if(daoDress>.5&&style!=46){
-     if(a<.3){
+     if(style==48||style==49){
+       if(a<1.4)c=daoTones[style==48?5:6]*(.86+.18*c.g);
+       else if(a<2.6)c=mix(c,daoTones[2],.5);
+     }else if(style==40&&p.z>1.03&&p.z<1.156&&a<.3)c=daoTones[4]*(.88+.18*c.r);
+     else if(a<.3){
        float b=dot(c,vec3(.299,.587,.114));
        c=mix(daoTones[1],daoTones[0],smoothstep(.28,.86,b))*(.79+.25*b);
      }else if(a<.8&&pigment.b<.23&&pigment.r<.32)c=daoTones[3]*(.74+1.85*c.b);

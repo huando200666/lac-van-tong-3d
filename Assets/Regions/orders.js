@@ -157,6 +157,7 @@ const Orders=(()=>{
  function pick(h){
    let best=null,score=1;
    for(const m of neighbors()){
+     if(m.life?.boarded)continue;
      const boss=m.type==='guardian';
      const d=(boss?here(m,h):distance(position(m,clock),h.p))/(boss?14:5.3);
      if(d>=score||boss&&cd(m))continue;
@@ -417,6 +418,7 @@ const Orders=(()=>{
      }
    }
    for(const m of neighbors()){
+     if(m.life?.boarded)continue;
      const p=m.type==='guardian'?local(m):m.life?.view||position(m,t),d=distance(p,eye);
      if(m.type==='guardian'){
        if(d>136||cd(m))continue;
@@ -514,6 +516,7 @@ const Orders=(()=>{
      const dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
      const items=[];
      for(const m of neighbors()){
+     if(m.life?.boarded)continue;
        const boss=m.type==='guardian',range=m.life?distance(position(m,clock),hero.p):here(m,hero);
        if(range>(boss?58:m.chief?33:16)||boss&&cd(m)||trial||!m.chief&&!boss&&hero.attack>=0)continue;
        const u=add(add(boss?local(m):position(m,clock),Z,boss?height(m)+5.34:2.22+.07*m.rank),eye,-1),d=dot(u,forward);

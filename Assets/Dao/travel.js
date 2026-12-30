@@ -25,7 +25,7 @@ const Travel=(()=>{
  ].map(([name,gate,price,speed,top,rig,place,temper,art,gift],id)=>({
    id,name,gate,price,speed,top,rig,place,temper,art,gift,group:floor(id/8),i:id%8,color:inks[id%8]
  }));
- const d={v:1,items:{},ride:-1,pet:-1,deliveries:0,stock:[2,2],cool:0};
+ const d={v:1,items:{},guest:null,ride:-1,pet:-1,deliveries:0,stock:[2,2],cool:0};
  const clamp=(v,n)=>Number.isFinite(v)?min(n,max(0,v)):0;
  const valid=i=>Number.isInteger(i)&&list[i]&&d.items[i]&&Relics.can(list[i].gate);
  const current=()=>list[d.ride],friend=()=>list[d.pet],record=o=>d.items[o.id];
@@ -42,6 +42,10 @@ const Travel=(()=>{
        k.ore=floor(clamp(r.ore,cap(o)));k.herb=floor(clamp(r.herb,cap(o)-k.ore));
      }
      if(o.group===2){k.bond=clamp(r.bond,100);k.xp=clamp(r.xp,120)}
+   }
+   const g=raw.guest;
+   if(g&&valid(g.ship)&&list[g.ship].group===1&&typeof g.id==='string'&&g.id.length<=60&&Number.isInteger(g.gen)&&g.gen>=0){
+     d.guest={id:g.id,gen:g.gen,ship:g.ship}
    }
    d.pet=valid(raw.pet)&&raw.pet>=16?raw.pet:-1;
    d.ride=valid(raw.ride)&&(raw.ride<16||raw.ride===d.pet)?raw.ride:-1;
@@ -63,6 +67,48 @@ const Travel=(()=>{
  const ceiling=o=>min(462,o.top+max(0,Relics.rank()-15)*4+record(o).level*8);
  const multiplier=o=>o.speed*(1+record(o).level*.05+max(0,Relics.rank()-15)*.003);
  const slots=o=>record(o).ore+record(o).herb;
+ // The passenger keeps their stable id and home. Suspend their local copy
+ // during the trip. A successor cannot inherit a ticket or its trust.
+ let seated=null;
+ function guest(){
+   const g=d.guest;if(!g||Spirit.active)return;
+   const m=Society.find(g.id),r=m?.life.r;
+   if(r&&r.gen===g.gen&&r.trust>=15&&r.partner&&r.hp>=45)return m
+ }
+ function board(o){
+   if(Spirit.active)return 'Đón khách tại Nhân Giới';
+   if(d.guest)return 'Mời khách cũ xuống trước';
+   if(hero.flying||Society.battle)return 'Hạ cánh và kết thúc tỉ thí trước';
+   let best,range=12;
+   for(const m of Society.active){
+     const r=m.life.r;
+     if(!r.partner||r.trust<15||r.hp<45||Almanac.pending(m))continue;
+     const v=distance(m.life.p);if(v<range){best=m;range=v}
+   }
+   if(!best)return 'Mời đạo hữu đồng hành bằng F7, rồi đến gần trong 12 m';
+   d.guest={ship:o.id,id:best.id,gen:best.life.r.gen};
+   Society.recordLetter(best,'Nhận lời đi cùng trên '+o.name,1);
+   return best.name+' sẽ lên thuyền khi cất cánh'
+ }
+ function disembark(){
+   if(seated)seated.life.boarded=false;
+   seated=null;d.guest=null
+ }
+ function seat(t,m,instance){
+    // The seated passenger uses the sect rig, with a foreshortened skirt
+    // over the cushion and bent arms resting across the knees.
+    if(!seated)return;
+    const c=seated.group.color,base=compose(m,at([.45,-1.13,.141]),RZ(.42));
+    const torso=compose(base,at([0,0,-.312]),RX(.038+.025*sin(t*2.3)),sc(.86));
+    const cloth=compose(base,sc(.94,1.12,.675));
+    const part=(shape,T)=>instance(shape,T,c,0,10);
+    part('sectbody',cloth);part('secthead',torso);part('sectgold',cloth);
+    instance('yunSeat',m,c,0,47);
+    for(const s of [-1,1]){
+       part('sectarm',compose(torso,at([.201*s,0,1.45]),RY(-s*.27),RX(.56+.08*sin(t*2.4))));
+       part('sectfoot',compose(base,at([s*.16,.33,.019]),RZ(-s*.63),sc(.71)))
+    }
+ }
  function order(o,cmd){
    const {bag:b}=market.player,a=market.player,r=record(o),id=o.id;
    if(Fate.data.step<3)return 'Hãy hoàn thành đơn thuốc ở Thanh Khê';
@@ -83,6 +129,11 @@ const Travel=(()=>{
      return 'Đã nhận '+o.name+' · Chọn Sử dụng để ra ngoài'
    }
    if(!r)return 'Chưa sở hữu';
+   if(o.group===1&&cmd==='invite')return board(o);
+   if(o.group===1&&cmd==='leave'&&d.guest?.ship===id){
+     if(seated)return 'Hãy hạ cánh để khách xuống';
+     disembark();return 'Đạo hữu đã trở về nơi cư trú'
+   }
    if(cmd==='ride'){
      if(Fate.early()&&Fate.data.tier<15)return 'Trúc Cơ mới đủ sức phi hành';
      if(o.group===1&&(!r.wear||!r.fuel))return 'Kiểm tra độ bền và nhiên liệu';
@@ -116,7 +167,7 @@ const Travel=(()=>{
    }
    if(o.group!==1)return '';
    if(cmd==='sell'){
-     if(slots(o)||r.freight>=0||d.ride===id)return 'Hãy dỡ hàng và thu thuyền trước';
+     if(slots(o)||r.freight>=0||d.ride===id||d.guest?.ship===id)return 'Hãy dỡ hàng, trả khách và thu thuyền trước';
      delete d.items[id];a.money+=floor(o.price*.4*r.wear/maxWear(r));return 'Đã chuyển nhượng thuyền'
    }
    if(cmd==='repair'){
@@ -182,6 +233,18 @@ const Travel=(()=>{
    if(!Spirit.active&&clock>=nextFleet){nextFleet=clock+.7;traffic()}
    d.cool=max(0,d.cool-dt);
    const o=active(h),r=o&&record(o);
+   if(d.guest){
+     const traveller=guest();
+     if(!traveller)disembark();
+     else{
+        const next=o&&o.id===d.guest.ship?traveller:null;
+        if(seated!==next){
+           if(seated)seated.life.boarded=false;
+           seated=next;
+           if(next){Society.embark(next);Ambience.mark('wake')}
+        }
+     }
+   }
    if(o&&o.group===0&&!Gameplay.spendMp(mpRate(o)*dt*(.6+.4*h.run)))unmount(h,'Cạn linh lực');
    if(o&&o.group===1){
      r.wear=max(0,r.wear-dt*.14);r.fuel=max(0,r.fuel-dt);
@@ -242,6 +305,10 @@ const Travel=(()=>{
        ring(0,.38,.225,.035,gold,.78);gem(0,.78,.38,.102,.102);
        for(const x of [-.19,.19])wire(t=>[x,.78,.36*t],.039,ink,3)
     });
+    mesh('yunSeat',()=>{
+      gem(.45,-1.13,.033,.335,.107,ink,16);
+      for(const z of [.047,.086])wire(t=>[.45+.321*cos(t*PI*2),-1.13+.321*sin(t*PI*2),z],.011,gold,20)
+    });
     mesh('cloudFin',()=>{
        const edge=(u,v)=>[.83+u*(.46+.76*sin(v*PI)),-1.45+v*2.42-.93*u,.024+.14*u+.37*u*u+.07*sin(v*PI)];
        patch(5,11,edge,(u,v)=>round(v*11)%3?jade:steel);
@@ -289,6 +356,7 @@ const Travel=(()=>{
     }
     const m=compose(root,sc((.8+.048*i+.049*r.level)*air));
     instance('cloudDeck',m,c,.1,47);
+    if(o.id===d.guest?.ship)seat(t,m,instance);
     for(const sign of [-1,1]){
        const side=compose(m,sc(sign,1,1));
        if(i>0)instance('cloudFin',compose(side,RY(-.12*sin(t*2.6)),sc(.86+.044*i,.86+.061*i,.91)),c,.1,47);
@@ -353,7 +421,7 @@ const Travel=(()=>{
     }
  }
  const handle=(o,cmd)=>{const result=order(o,cmd);savePath();return result};
- return {list,fee,data:d,restore,handle,tick,current,friend,build,deck,animals,protect,zoom,dz,factor,npc,dock,ceiling,multiplier,cap,maxWear,upkeep,ward,mpRate}
+ return {guest,get seated(){return seated},list,fee,data:d,restore,handle,tick,current,friend,build,deck,animals,protect,zoom,dz,factor,npc,dock,ceiling,multiplier,cap,maxWear,upkeep,ward,mpRate}
 })();
 const Hangar=(()=>{
  const {data:d,list,current,friend,fee}=Travel,{round,ceil,floor}=Math;
@@ -389,6 +457,9 @@ const Hangar=(()=>{
        act.unshift(pad('ride',current()===o?'Tiếp tục bay':'Sử dụng',o.group===2?'Cưỡi từ Trúc Cơ':'Tự cất cánh',current()===o));
        if(o.group===1){
          s+='<p>Phẩm '+(1+r.level)+' · Độ bền '+ceil(r.wear)+' / '+Travel.maxWear(r)+'<br>Kết giới giảm '+round(100*Travel.ward(o))+'% sát thương từ quái<br>Nhiên liệu '+ceil(r.fuel)+' giây · Kho '+(r.herb+r.ore)+' / '+Travel.cap(o)+'</p>';
+         const g=d.guest?.ship===o.id;
+         if(g)s+='<p>Khách trên thuyền · '+(Travel.guest()?.name||'Đã rời bến')+'</p>';
+         act.push(g?pad('leave','Trả khách','Khi đã hạ cánh'):pad('invite','Mời lên thuyền','F7 · Bạn đồng hành trong 12 m'));
          act.push(pad('fuel','Nạp '+Travel.upkeep(o)+' giây','1 linh thạch'),pad('upgrade','Nâng cấp','10 linh thạch · 2 huyền thiết'),pad('repair','Sửa','5 linh thạch'),pad('ore','Cất thiết ×1','Đang giữ '+r.ore),pad('herb','Cất thảo ×1','Đang giữ '+r.herb),pad('unload','Dỡ hết'),pad('sell','Bán tàu',floor(o.price*.4*r.wear/Travel.maxWear(r))+' linh thạch'))
        }
     }
